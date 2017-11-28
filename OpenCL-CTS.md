@@ -1,5 +1,3 @@
-# Tests
-
 Lists all [OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS/tree/cl12_trunk) test-cases and their status of support. Entries without any status are still untested.
 
 ### Computeinfo (computeinfo/computeinfo)

@@ -1,6 +1,4 @@
-## Cross Compilation
-
-### VC4C
+### VC4C / VC4CL
 
 Modify `CMakeLists.txt`:
 

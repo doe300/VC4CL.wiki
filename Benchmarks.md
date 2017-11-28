@@ -1,6 +1,3 @@
-
-## Benchmarks
-
 **TODO**
 Run benchmarks, compare results to other devices
 

@@ -1,11 +1,9 @@
-## Contributing
-
 Contributions are always welcome!
 
 There are several ways you can contribute to this project, even if you don't want to get into the internals of the compiler or runtime-library:
 
 ### Tickets
-The simplest way to contribute is to create a new ticket [here](https://github.com/doe300/VC4C/issues).
+The simplest way to contribute is to create a new ticket [here](https://github.com/doe300/VC4CL/issues).
 I accept bug-reports, remarks on how something is done, ideas for more performant code, etc.
 
 ### Pull Request

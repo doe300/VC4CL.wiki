@@ -1,7 +1,3 @@
-
-## Numerical Compliance
-
-
 ### Rounding modes
 **TODO** how does the VideoCore IV round?? Test for not representable floating-point numbers
 
