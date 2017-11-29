@@ -8,7 +8,8 @@ VC4CL stands for **V**ideo**C**ore **IV** Open**CL** and is an open-source OpenC
 * hardware-specific [[performance|Performance]] considerations
 * Current status of the [[OpenCL conformance test suite|OpenCL-CTS]]
 * List of tested [[libraries|Libraries]] and their status of support
-* List of available (and partially tested) [[benchmarks|Benchmarks]] 
+* List of available (and partially tested) [[benchmarks|Benchmarks]]
+* Collection of [[limitations|Limitations]] of the various parts of the implementation 
 
 ## Host-side pages
 

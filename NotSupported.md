@@ -1,7 +1,7 @@
 ### Types
 * 64-bit data-types (**long** and **double** via `cl_khr_fp64`) are unsupported, since the VideoCore IV GPU only provides 32-bit instructions.
 * The `cl_khr_fp16` **half** floating-point type is also not supported.
-* Images and any associated feature (e.g. samplers) are not supported.
+* Images and any associated feature (e.g. samplers) are not supported. 
 
 ### Structure
 Inclusion of method from other files is not supported, unless their bodies are `#include`d into the compilation unit.

@@ -215,17 +215,17 @@ Run with work-size of 8
 | simple_static_compile_only                             | PASSED ||
 | simple_extern_compile_only                             | PASSED ||
 | simple_compile_with_callback                           | PASSED ||
-| simple_embedded_header_compile                         | FAILED | include path (embedded) not found |
+| simple_embedded_header_compile                         | FAILED | only compiles partially (not all functions defined, "There should be no more function-calls: void CopyBuffer(..)") |
 | simple_link_only                                       | FAILED ||
 | two_file_regular_variable_access
 | two_file_regular_struct_access
 | two_file_regular_function_access
 | simple_link_with_callback                              | PASSED ||
-| simple_embedded_header_link                            | FAILED ||
-| execute_after_simple_compile_and_link                  | FAILED | result value mismatch |
-| execute_after_simple_compile_and_link_no_device_info
-| execute_after_simple_compile_and_link_with_defines
-| execute_after_simple_compile_and_link_with_callbacks
+| simple_embedded_header_link                            | FAILED | only compiles partially (not all functions defined, "There should be no more function-calls: void CopyBuffer(..)") |
+| execute_after_simple_compile_and_link                  | PASSED ||
+| execute_after_simple_compile_and_link_no_device_info   | PASSED ||
+| execute_after_simple_compile_and_link_with_defines     | PASSED ||
+| execute_after_simple_compile_and_link_with_callbacks   | PASSED ||
 | execute_after_simple_library_with_link
 | execute_after_two_file_link
 | execute_after_embedded_header_link                     | FAILED | Unable to compile a simple program with embedded header! (CL_COMPILER_NOT_AVAILABLE) |
@@ -615,7 +615,7 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| -l (link check only)            | crashes  | corrupted doubly-linked list, preventSleep not supported |
+| -l (link check only)            | crashes | corrupted doubly-linked list, preventSleep not supported |
 | -w (Wimpy mode, only check few) |||
 
 ### Integer Ops (integer_ops/test_integer_ops)
@@ -679,43 +679,43 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 | char_shift
 | char_compare
 | uchar_math
-| uchar_logic
+| uchar_logic                     | error | "double free or corruption" in "&" test |
 | uchar_shift
 | uchar_compare
-| popcount                           | PASSED ||
-| quick_long_math                    | skipped ||
-| quick_long_logic                   | skipped ||
-| quick_long_shift                   | skipped ||
-| quick_long_compare                 | skipped ||
-| quick_ulong_math                   | skipped ||
-| quick_ulong_logic                  | skipped ||
-| quick_ulong_shift                  | skipped ||
-| quick_ulong_compare                | skipped ||
-| quick_int_math                     | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
-| quick_int_logic                    | PASSED ||
-| quick_int_shift                    | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_int_compare                  | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uint_math                    | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
-| quick_uint_logic                   | PASSED ||
-| quick_uint_shift                   | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_uint_compare                 | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_short_math                   | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
-| quick_short_logic                  | PASSED ||
+| popcount                        | PASSED ||
+| quick_long_math                 | skipped ||
+| quick_long_logic                | skipped ||
+| quick_long_shift                | skipped ||
+| quick_long_compare              | skipped ||
+| quick_ulong_math                | skipped ||
+| quick_ulong_logic               | skipped ||
+| quick_ulong_shift               | skipped ||
+| quick_ulong_compare             | skipped ||
+| quick_int_math                  | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
+| quick_int_logic                 | PASSED ||
+| quick_int_shift                 | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
+| quick_int_compare               | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_uint_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
+| quick_uint_logic                | PASSED ||
+| quick_uint_shift                | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
+| quick_uint_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_short_math                | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
+| quick_short_logic               | PASSED ||
 | quick_short_shift
-| quick_short_compare                | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_ushort_math                  | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
-| quick_ushort_logic                 | PASSED ||
+| quick_short_compare             | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_ushort_math               | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
+| quick_ushort_logic              | PASSED ||
 | quick_ushort_shift
-| quick_ushort_compare               | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_char_math                    | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
-| quick_char_logic                   | PASSED ||
+| quick_ushort_compare            | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_char_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
+| quick_char_logic                | PASSED ||
 | quick_char_shift
-| quick_char_compare                 | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uchar_math                   | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
-| quick_uchar_logic                  | PASSED ||
-| quick_uchar_shift                  | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_uchar_compare                | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| vector_scalar                      | FAILED | result value mismatch |
+| quick_char_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_uchar_math                | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
+| quick_uchar_logic               | PASSED ||
+| quick_uchar_shift               | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
+| quick_uchar_compare             | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
+| vector_scalar                   | FAILED | result value mismatch |
 
 
 ### Half Ops (half/Test_half)
