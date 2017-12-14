@@ -30,6 +30,7 @@
 
 * All QPUs share the same VPM (vertex pipeline memory), thus heavy I/O activity greatly dampens performance on parallel tasks.
 * To prevent race conditions, all read/write access to the VPM is guarded by a hardware-mutex shared between all QPUs
+* Since memory reads are executed via the TMU which does not require any synchronization, heavy load activity does not block the other QPUs!
 
 **&rArr; Only access the memory to get the arguments and to store the result. Use local variables for all temporary results**
 

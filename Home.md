@@ -4,6 +4,7 @@ VC4CL stands for **V**ideo**C**ore **IV** Open**CL** and is an open-source OpenC
 
 ## General information
 
+* Download and installation [[instructions|How-to-get]]
 * A short overview of the [[hardware components|Hardware]] in the VideoCore IV GPU
 * hardware-specific [[performance|Performance]] considerations
 * Current status of the [[OpenCL conformance test suite|OpenCL-CTS]]

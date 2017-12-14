@@ -62,7 +62,7 @@ Run with work-size of 8
 | vload_private                       | FAILED | compilation error (compiles successfully on host machine?!) |
 | vstore_global                       | FAILED | result value mismatch (only gentype3 tests) |
 | vstore_local                        | FAILED | result value mismatch (only gentype2 tests, alignment?) |
-| vstore_private                      | FAILED | compilation error (number of bytes written are not correct for (u)char), value mismatch for (u)short |
+| vstore_private                      | FAILED | compilation error (number of bytes written are not correct for (u)char, int2 is loaded as long), value mismatch for (u)short |
 | createkernelsinprogram              | PASSED ||
 | imagedim_pow2                       | skipped ||
 | imagedim_non_pow2                   | skipped ||

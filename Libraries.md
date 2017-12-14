@@ -91,6 +91,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
   *NOTE: requires DRM library*
   
 * [sycl-gtx](https://github.com/ProGTX/sycl-gtx/): open SYCL implementation
+* [FFmpeg](https://github.com/FFmpeg/FFmpeg): multimedia codecs
 
 
 ### Won't work

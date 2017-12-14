@@ -24,3 +24,9 @@ See also [[hardware limitations|Hardware]] and [[performance limitations|Perform
   This also means, the VC4C compiler is not able to **link** functions from several source files into one executable. (see [issue](https://github.com/doe300/VC4C/issues/1)).
 * Compiling with the "standard" CLang is very very slow (see [issue](https://github.com/doe300/VC4C/issues/7)), **using the SPIRV-LLVM compiler is recommended**
 * if the CLang used is updated, the PCH-file (target `vc4cl-stdlib`) needs to be rebuilt (see [here](https://github.com/doe300/VC4C/blob/master/Readme.md#known-issues)).
+
+## Machine code module
+
+* Supports modules (compilation units) with up to 1024 kernels, 8 MB of global data and 512 kB maximum stack-frame
+* Kernels support names with up to 1024 characters, 32 MB of code size and a maximum code offset of 128 MB
+* Parameters support a maximum of 64k characters for both parameter-name and type-name

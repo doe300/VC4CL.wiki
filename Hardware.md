@@ -54,10 +54,9 @@
 - accessed RAM via DMA (no MMU between GPU and RAM)
 - shared between all QPUs
 - very flexible configuration for accessing the internal cache and RAM
-- used for general purpose I/O
+- used for general purpose memory writes
 - rates up to 1GB/s (write, [source](http://imrc.noip.me/blog/vc4/QV53/)) and 700MB/s (read, [source](http://imrc.noip.me/blog/vc4/QV52/)) with 16-way 4 Byte vectors; 300MB/s (write) and 200MB/s (read) for single 32-bit values (between RAM and VPM)
-- DMA access to RAM inserts a delay of at least 5 instructions ([source](http://imrc.noip.me/blog/vc4/QV56/))
-- accessing the VPM cache introduces no extra delay
+- reading from the VPM cache introduces a delay of at least 5 instructions ([source](http://imrc.noip.me/blog/vc4/QV56/))
 
 ### TMU
 
@@ -65,9 +64,9 @@
 - can be used to read 16 separate values (4 Byte) from 16 separate memory addresses at once!
 - supports image lookup (calculation of coordinates, image-format, interpolation)
 - no write-access to RAM, very simple read access
-- used to read images
+- used to read images and for general purpose memory reads
 - internal cache
-- per-QPU request pipeline, no synchronization required?
-- much slower than VPM (about 28MB/s)
+- per-QPU request pipeline with up to 4 requests, no synchronization required
 - reading RAM takes 9 to 20 instructions, depending on whether the data is read from TMU cache, L2 or RAM
-- two TMUs per slice, automatically configured for QPU0 and QPU1 to use TMU0, QPU1 and QPU2 to use TMU1
+- two TMUs per slice, every QPU has access to both TMUs
+- automatically configured for QPU0 and QPU1 to use TMU0, QPU1 and QPU2 to use TMU1, can be disabled
