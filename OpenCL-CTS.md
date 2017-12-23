@@ -695,7 +695,7 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 | quick_int_logic                 | PASSED ||
 | quick_int_shift                 | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
 | quick_int_compare               | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uint_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
+| quick_uint_math                 | freezes at "+"/FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
 | quick_uint_logic                | PASSED ||
 | quick_uint_shift                | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
 | quick_uint_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
@@ -711,7 +711,7 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 | quick_char_logic                | PASSED ||
 | quick_char_shift
 | quick_char_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uchar_math                | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
+| quick_uchar_math                | PASSED/FAILED | passes "+", "-", "\*", "/", "fails in "%" |
 | quick_uchar_logic               | PASSED ||
 | quick_uchar_shift               | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
 | quick_uchar_compare             | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |

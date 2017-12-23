@@ -31,3 +31,11 @@ VC4CL stands for **V**ideo**C**ore **IV** Open**CL** and is an open-source OpenC
 * [[Cross compilation|CrossCompile]] instructions
 * [[Draft|Images]] of a concept to support the various OpenCL image-types
 * [[Thanks|Thanks]] to all the people providing the required information for me to create this implementation
+
+## Specifications and papers
+
+* [OpenCL 1.2 specification](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2.pdf)
+* [OpenCL 1.2 extensions](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2-extensions.pdf) specification
+* [SPIR-V 1.2](https://www.khronos.org/registry/spir-v/specs/1.2/SPIRV.html) specification
+* The [VideoCore IV](https://docs.broadcom.com/docs/12358545) specification
+* The original [Master's thesis](https://github.com/doe300/VC4C/blob/master/doc/thesis.pdf) this project was created for

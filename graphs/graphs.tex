@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{report} 
+\usepackage{hyphsubst}
+\usepackage[ngerman]{babel} % deutsch und deutsche Rechtschreibung
+\usepackage[utf8]{inputenc} % Unicode Text 
+\usepackage[T1]{fontenc} % Umlaute und deutsches Trennen
+\usepackage{textcomp} % Sonderzeichen wie Euro, Copyright, etc.
+\usepackage[hyphens]{url} % Hyperlinks, eMail-Adressen, Pfadangaben
+\usepackage{amssymb} % mathmatische Symbole
+\usepackage{amsmath} % mathmatische Umgebung
+\usepackage{microtype} % reguliert Abstände zwischen Buchstaben
+\usepackage{graphicx} % wir wollen Bilder einfügen
+\usepackage{float} % Umgebung die sich automatisch im Dokument an passenden Positionen bewegen (floaten)
+\usepackage{emptypage} % Wirklich leer bei leeren Seiten
+\usepackage[hidelinks]{hyperref} % Automatisches Verlinken
+\usepackage[toc]{glossaries}
+\usepackage{color}
+\usepackage[german=quotes]{csquotes} % Für deutsche Anführungsstriche
+\usepackage{appendix}
+\usepackage[width=\textwidth]{svg}
+\graphicspath{{images/}}
+\usepackage{tabularx} % Tabular mit mehr Optionen (z.B: `X' Spaltenbreite)
+\usepackage{makecell} % Für Zeilenumbrüche in Tabellenzellen
+\usepackage[shortlabels]{enumitem} % Auflistungen ohne Spacing
+\setlength\extrarowheight{1pt} % Zusätzliches Padding (oben) in Tabellen-Zellen, v.a. um hochgestellte Zahlen nicht abzuschneiden
+\usepackage{hyphenat} %Nicht-trennbare Hyphens, z.B: \hyp{}
+\usepackage{xspace} % Benötigt für Macros unten
+
+% Geschützte Leerzeichen für Abkürzungen
+\newcommand{\zB}{z.\,B.\xspace}
+\newcommand{\ua}{u.\,a.\xspace} % Anwendung dann mit „\zB“ etc.
+\newcommand{\uU}{u.\,U.\xspace}
+\newcommand{\su}{s.\,u.\xspace}
+\renewcommand{\dh}{d.\,h.\xspace} % redefines \dh, an icelandic letter from latex-document
+\newcommand{\Dh}{D.\,h.\xspace}
+\newcommand{\va}{v.\,a.\xspace}
+
+%Beides zum Erstellen von Graphen:
+% https://www.sharelatex.com/learn/TikZ_package
+% https://www.sharelatex.com/learn/Pgfplots_package
+\usepackage{tikz}
+\usepackage{pgfplots} 
+\pgfplotsset{width=\textwidth,compat=1.11}
+
+\usepackage{listings} % schöne Quellcode-Listings
+% ein paar Einstellungen für akzeptable Listings
+\lstset{basicstyle=\ttfamily, columns=[l]flexible, mathescape=true, showstringspaces=false, numbers=left, numberstyle=\tiny}
+\lstset{language=C++} % Set your language (you can change the language for each code-block optionally)
+% more information about listings: https://en.wikibooks.org/wiki/LaTeX/Source_Code_Listings
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\lstset{ %
+  %basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+  %basicstyle=\ttfamily,
+  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style
+  deletekeywords={...},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*)},          % if you want to add LaTeX within your code - need to enclose latex-command with %* and *)
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+  frame=lines,                    % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  keywordstyle=\color{blue},       % keyword style
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=5pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+  rulecolor=\color{mygray},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  stepnumber=1,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=2,                       % sets default tabsize to 2 spaces
+  title=\lstname,                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+  literate=			%Special character encoding
+  {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+  {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
+  {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
+  {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+  {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+  {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
+  {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
+  {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
+  {ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
+  {€}{{\EUR}}1 {£}{{\pounds}}1
+}
+
+% Spezialpakete
+%\usepackage{epigraph} % Zum Positionieren von Bemerkungen links, rechts, oben und unten vom Text
+%\setlength{\epigraphrule}{0pt} % kein Trennstrich
+
+% Seitenlayout
+\usepackage[paper=a4paper,width=14cm,left=35mm,height=22cm,bottom=35mm,top=35mm,right=35mm]{geometry}
+\usepackage{setspace}
+\linespread{1.15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em} % im Deutschen Einrückung nicht üblich, leider
+
+%Entfernt ``Kapitel'' aus den Kapitel-Titeln und schreibt Nummer in Text in eine Zeile
+\usepackage{titlesec}
+\titleformat{\chapter}{\normalfont\huge}{\thechapter.}{20pt}{\Huge\bf}
+% this alters "before" spacing (the second length argument) to 0
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\newcommand{\phv}{\fontfamily{phv}\fontseries{m}\fontsize{9}{11}\selectfont}
+\usepackage{fancyhdr} % ermöglicht schickere Header und Footer
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+%\fancyhead[L]{\phv \leftmark}
+%\fancyhead[RE,LO]{\phv \nouppercase{\leftmark}}
+%\fancyhead[LE,RO]{\phv \thepage}
+\renewcommand{\headrulewidth}{0pt}
+% Unten besser auf alles Verzichten
+%\fancyfoot[L]{\textsf{\small \kurztitel}}
+%\fancyfoot[C]{\ } % keine Seitenzahl unten
+%\fancyfoot[R]{\textsf{\small Medieninformatik}}
+
+% Quellen aufteilen z.B. in Online-Quellen und Literaturverzeichnis
+\usepackage{bibtopic} 
+
+% Config 1: Times New Roman, gewohnter Font, ok tt und serifenlos
+%\usepackage{mathptmx} 
+%\usepackage[scaled=.95]{helvet}
+%\usepackage{courier}
+
+% Config 2: Palatino mit guten Fonts für tt und serifenlos
+\usepackage{mathpazo} % Palatino, mal was anderes
+\usepackage[scaled=.95]{helvet}
+\usepackage{palatino }
+
+% Config 3: New Century Schoolbook sieht auch nett aus (macht auch tt und serifenlos)
+%\usepackage{newcent}
+
+% Mehr Informationen zu Fonts: https://de.sharelatex.com/learn/Font_typefaces
+
+% Float-Objekte sollen die Section nicht verlassen in der sie eingefügt worden sind
+\usepackage[section]{placeins}
+\usepackage{pdfpages}
+
+% --- fix float positioning
+% Make sure that floats page shows pictures on top instead of centering them. Default: center
+% Source: https://tex.stackexchange.com/questions/28556/
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% Damit man inline-Code auch als solchen erkennt und Formattierung einfach (DRY) ändern kann
+\newcommand{\inlinecode}{\texttt} 
+
+%Ignoriert Warnungen von fancyhdr, dass \headheight zu klein
+\setlength{\headheight}{14pt}
+\begin{document}
+\pagenumbering{arabic} 
+\include{clpeak}
+
+\end{document}

@@ -1,1 +1,8 @@
 /.project
+
+#LaTeX
+*.aux
+*.log
+*.glo
+*.out
+*.synctex.gz
