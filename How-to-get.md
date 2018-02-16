@@ -7,16 +7,31 @@ Download the latest (stable) debian packages and install on your Raspbian via `s
 
 ### Nightly builds
 
-**TODO**: How to get them, need a way to extract the URL from the CircleCI artifacts file. Or at least provide script to do so (e.g. script from CircleCI build)
+* Download the python script from [here](https://github.com/doe300/VC4CL/blob/master/.circleci/get_url.py).
+* Execute the following lines: 
+
+> curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C/latest/artifacts?branch=master&filter=successful" --output /tmp/dump
+
+> wget -O /tmp/vc4cl-stdlib.deb $(python get_url.py "vc4cl-stdlib-" "/tmp/dump")
+
+> wget -O /tmp/vc4c.deb $(python get_url.py "vc4c-" "/tmp/dump")
+
+> curl "https://circleci.com/api/v1.1/project/github/doe300/VC4CL/latest/artifacts?branch=master&filter=successful" --output /tmp/dump
+
+> wget -O /tmp/vc4cl.deb $(python get_url.py "vc4cl-" "/tmp/dump")
+
+* Now you can install the packages `/tmp/vc4cl-stdlib.deb`, `/tmp/vc4c.deb` and `/tmp/vc4cl.deb` via `sudo dpkg -i <package>`
 
 
 ### Latest releases
 
 Download the debian package for the latest release for [VC4CLStdLib](https://github.com/doe300/VC4CLStdLib/releases), [Vc4C](https://github.com/doe300/VC4C/releases) and [VC4CL](https://github.com/doe300/VC4CL/releases).
 
+**NOTE**: Since the projects are still under heavy development, there no releases yet!
+
 
 ### Updating
-Since the nightly builds all share the same package number, on update a previous removal of the old package may be required. This can be done via `sudo dpkg -r PACKAGE_NAME`, where `PACKAGE_NAME` is `vc4cl-stdlib`, `vc4c` or `vc4cl`. 
+Since nightly builds created on a single day share the same package number, on update a previous removal of the old package may be required. This can be done via `sudo dpkg -r PACKAGE_NAME`, where `PACKAGE_NAME` is `vc4cl-stdlib`, `vc4c` or `vc4cl`. 
 
 ## Built it yourself
 

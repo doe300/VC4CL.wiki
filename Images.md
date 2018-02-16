@@ -125,7 +125,7 @@ Addressing offset within micro-tile for 4-Byte pixels:
 | 4 | 5 | 6 | 7 |
 | 0 | 1 | 2 | 3 |
 
-## T-format
+### T-format
 "T-format is based around 4 Kbyte tiles of 2D image data, formed from 1 Kbyte sub-tiles of data. As an example, for 32bpp pixel mode, 1 Kbyte equates to a block of 16 × 16 image pixels. 
 A 4 Kbyte tile therefore contains 32 × 32 pixels."
 The data needs to be padded to multiples of 4KB in width and height. 
@@ -156,16 +156,56 @@ The order of the 4-k tiles themselves is left-to-right for odd rows and right-to
 
 See also Mesa VC4 driver [here](https://github.com/anholt/mesa/blob/master/src/gallium/drivers/vc4/vc4_tiling.c) and [here](https://github.com/anholt/mesa/blob/master/src/gallium/drivers/vc4/vc4_tiling_lt.c).
 
-## LT-format
+### LT-format
 "Linear-tile format is typically used for small textures that are smaller than a full T-format 4K tile, to avoid wasting memory in padding the image out to be a multiple of tiles in size. 
 This format is also micro-tile based but simply stores micro-tiles in a standard raster order." (Broadcom specification, page 107)
 
 The LT-format is automatically selected for smaller size. (Broadcom specification, page 39)
 "The hardware assumes a level is in T-format unless either the width or height for the level is less than one T-format tile. In this case use the hardware assumes the level is stored in LT-format." (Broadcom specification, page 40)
 
-## Raster format
+### Raster format
 The texture-types RGBA32R and YUYV422R are in raster format, meaning all pixels in a row are in consecutive memory, followed by the next row and the next and so on. This allows for easier access host-side, e.g. pixels are a simple 1D/2D/3D array in memory, no custom order required, allows for memcpy instruction.
 
 Though not officially supported as texture-format by the VideoCore IV architecture, the general 32-bit TMU read could be used to read raster-images of arbitrary size. For this to work, the address would need to be calculated from the image width and height. Instead of the general 32-bit TMU read, VPM could be used too (is more complicated to set up and requires the hardware-mutex to be locked, but way faster).
 
 Another trick to read 4 components with 32-bit each (e.g. for CL_RGBA with CL_FLOAT) would be, to set the image-width to 4x the original width, read 4 pixels and combine into one vector. This only works for original image-widths up to 512 pixels (since 4 * 512 = 2048). Similar for 2 components with 32-bit each or 4 components with 16-bit each, could imitate an image twice the size, read 2 pixels and rearrange to correct components. Interpolations are not supported by this kind of image-access.
+
+## Image attribute storage
+When using the TMU for texture-lookup, the TMU automatically loads 2 or 3 UNIFORMs from the current UNIFORM_POINTER to containing the configuration for the texture to be read. Whether the third UNIFORM is read depends on the settings in the first two.
+
+The first UNIFORM contains following useful information:
+
+- The texture base pointer (the address to the image-data) in multiples of 4K
+- The lower 4 bits of the texture data type (see [VideoCore IV texture types](#videocore-iv-texture-types))
+
+The second UNIFORM contains following useful information:
+
+- The high bit of the texture data type
+- The image-height modulo 2048
+- The image-width modulo 2048
+- The magnification filter: bilinear or nearest pixel
+- The minification filter: bilinear or nearest pixel
+- The vertical wrap mode: repeat, clamp, mirror, use border color
+- The horizontal wrap mode: repeat, clamp, mirror, use border color
+
+The third UNIFORM contains following useful information:
+
+- Type: UNIFORM contains cube-map stride, child-image offset or child-image size information
+- If cube-map stride: The cube-map stride (slice-pitch?) in multiples of 4KB
+- If child-image offset: The horizontal and vertical offset (in pixels) of the child-image to query
+- If child-image size: The width and height of the child-image to query
+
+The image attributes (for reading image-data via TMU as well as querying image-info in the corresponding OpenCL C standard-library functions) are stored in a part of the global data as follows:
+
+1. First UNIFORM for TMU configuration (32 bit)
+2. Second UNIFORM for TMU configuration (32 bit)
+3. Third UNIFORM for TMU configuration, empty if not used (32 bit)
+4. OpenCL channel-order and channel-type information for image query functions (2 x 16 bit)
+5. **TODO** Additional info for image-arrays, 3D images?
+
+The following steps are executed to read image-data from given coordinates:
+
+0. The coordinate parameter is normalized within the image area, the TMU accepts normalized image coordinates
+1. The second UNIFORM is modified in-place to represent the wrap- and filter-modes of the (default) sampler used
+2. The UNIFORM_POINTER is set to the address of the first UNIFORM containing the TMU configuration for this image
+3. The values read from the TMU are converted to the channel-type and -order of the query-function

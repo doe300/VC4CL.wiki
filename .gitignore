@@ -6,3 +6,6 @@
 *.glo
 *.out
 *.synctex.gz
+
+#HTML preview
+.*.md.html

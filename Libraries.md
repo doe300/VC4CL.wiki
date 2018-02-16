@@ -121,3 +121,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 * [WeeChess](https://github.com/EwanC/WeeChess): OpenCL chess engine
 
   *Reason: compilation errors in C++ code*
+  
+* [CLSmith](https://github.com/ChrisLidbury/CLSmith)
+
+  *Reason: compilation errors in asm code (not compatible with ARM?)*

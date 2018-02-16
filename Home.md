@@ -19,6 +19,7 @@ VC4CL stands for **V**ideo**C**ore **IV** Open**CL** and is an open-source OpenC
 ## Compiler pages
 
 * [[Unsupported|NotSupported]] OpenCL C language features
+* Comparison of the implemented [[front-ends|Frontends]]
 
 ## Device-side pages
 
