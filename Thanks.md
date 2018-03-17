@@ -5,3 +5,4 @@
 * Eric Anholt, [here](http://anholt.livejournal.com/) (old stuff) and [here](https://anholt.github.io/twivc4/) (newer stuff, mostly VC5)
 * [Akane](https://www.raspberrypi.org/forums/memberlist.php?mode=viewprofile&u=110968) for him answering all my questions [here](https://www.raspberrypi.org/forums/viewtopic.php?f=67&t=169576) with good explanations
 * [nomaddo](https://github.com/nomaddo) for the CircleCI build, debian packaging and pushing me to read memory via TMU
+* [pierremoreau](https://github.com/pierremoreau) for adding partial linking to [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) allowing VC4C to link SPIR-V modules

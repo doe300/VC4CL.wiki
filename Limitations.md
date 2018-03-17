@@ -20,9 +20,7 @@ See also [[hardware limitations|Hardware]] and [[performance limitations|Perform
 ## Compiler
 
 * The data-types `double` (`cl_khr_fp64`), `half` (`cl_khr_fp16`) and `long` are unsupported, since the VideoCore IV GPU only provides 32-bit instructions.
-* Inclusion of method from other files is not supported, unless their bodies are `#include`d into the compilation unit. 
-  This also means, the VC4C compiler is not able to **link** functions from several source files into one executable. (see [issue](https://github.com/doe300/VC4C/issues/1)).
-* Compiling with the "standard" CLang is very very slow (see [issue](https://github.com/doe300/VC4C/issues/7)), **using the SPIRV-LLVM compiler is recommended**
+* Compiling with the "standard" CLang and the default LLVM IR front-end is very very slow (see [issue](https://github.com/doe300/VC4C/issues/7)), **using the SPIRV-LLVM compiler (or the LLVM library front-end) is recommended**
 * if the CLang used is updated, the PCH-file (target `vc4cl-stdlib`) needs to be rebuilt (see [here](https://github.com/doe300/VC4C/blob/master/Readme.md#known-issues)).
 
 ## Machine code module

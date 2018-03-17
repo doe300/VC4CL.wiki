@@ -78,7 +78,7 @@ Since access to the memory (shared with the CPU), is always synchronized among a
 * **clReleaseProgram** - supported, releases program and all its resources automatically
 * **clBuildProgram** - only supported, when compiled with the VC4C compiler
 * **clCompileProgram** - only supported, when compiled with the VC4C compiler
-* **clLinkProgram** - supported. **NOTE**: Linking of OpenCL programs is not supported, internally this method extracts the kernels from the binary
+* **clLinkProgram** - only supported, when compiled with the VC4C compiler. **NOTE** linking of programs is only supported with the SPIR-V front-end of the VC4C compiler
 * **clUnloadPlatformCompiler** - supported, but no-op
 * **clGetProgramInfo** - supports all parameters specified in OpenCL 1.2
 * **clGetProgramBuildInfo** - supported
@@ -125,6 +125,9 @@ See [ICD loader specification](https://www.khronos.org/registry/OpenCL/extension
 * **clIcdGetPlatformIDsKHR** - supported, returns the 1 global platform
 * **clGetExtensionFunctionAddress** - supported, but there are no extension functions
 
+### SPIR Binaries (cl_khr_spir)
+See [SPIR Binaries](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2-extensions.pdf#page=135) for details.
+
 ### Intermediate Language Programs (cl_khr_il_program)
 See [Intermediate Language Programs](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2-extensions.pdf#page=153) for details.
 
@@ -138,3 +141,6 @@ See [extension specification](https://www.khronos.org/registry/OpenCL/extensions
 
 * **clTrackLiveObjectsAltera** - supported, but no-op, since objects are always tracked
 * **clReportLiveObjectsAltera** - supported
+
+### Local and Private Memory Initialization (cl_khr_initialize_memory)
+See [Local and Private Memory Initialization](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2-extensions.pdf#page=131) for details.

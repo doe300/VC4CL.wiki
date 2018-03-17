@@ -3,10 +3,6 @@
 * The `cl_khr_fp16` **half** floating-point type is also not supported.
 * Images and any associated feature (e.g. samplers) are not supported. 
 
-### Structure
-Inclusion of method from other files is not supported, unless their bodies are `#include`d into the compilation unit.
-This also means, the VC4C compiler is not able to **link** functions from several source files into one executable.
-
 ### Applications
 **Any application which requires a work-group with more than 12 work-items**. Among others,
 BulletCL, since some parts require 64 work-items to be executed in parallel (per work-group). 
