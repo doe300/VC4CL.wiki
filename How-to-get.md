@@ -7,20 +7,32 @@ Download the latest (stable) debian packages and install on your Raspbian via `s
 
 ### Nightly builds
 
-* Download the python script from [here](https://github.com/doe300/VC4CL/blob/master/.circleci/get_url.py).
+* Download the python scripts from [here](https://github.com/doe300/VC4CL/blob/master/.circleci/get_url.py) and [here](https://github.com/doe300/VC4CL/blob/master/.circleci/build_num.py). E.g. by
+
+> wget https://raw.githubusercontent.com/doe300/VC4CL/master/.circleci/get_url.py
+> wget https://raw.githubusercontent.com/doe300/VC4CL/master/.circleci/build_num.py
+
 * Execute the following lines: 
 
-> curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C/latest/artifacts?branch=master&filter=successful" --output /tmp/dump
-
+> curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C" --output /tmp/json
+>
+> curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C/$(python ./build_num.py /tmp/json)/artifacts" --output /tmp/dump
+>
 > wget -O /tmp/vc4cl-stdlib.deb $(python get_url.py "vc4cl-stdlib-" "/tmp/dump")
-
+>
 > wget -O /tmp/vc4c.deb $(python get_url.py "vc4c-" "/tmp/dump")
-
+>
 > curl "https://circleci.com/api/v1.1/project/github/doe300/VC4CL/latest/artifacts?branch=master&filter=successful" --output /tmp/dump
-
+>
 > wget -O /tmp/vc4cl.deb $(python get_url.py "vc4cl-" "/tmp/dump")
 
-* Now you can install the packages `/tmp/vc4cl-stdlib.deb`, `/tmp/vc4c.deb` and `/tmp/vc4cl.deb` via `sudo dpkg -i <package>`
+* Now you can install the packages `/tmp/vc4cl-stdlib.deb`, `/tmp/vc4c.deb` and `/tmp/vc4cl.deb` via `sudo dpkg -i <package>`. E.g. by
+
+> sudo dpkg -i /tmp/vc4cl-stdlib.deb
+>
+> sudo dpkg -i /tmp/vc4c.deb
+>
+> sudo dpkg -i /tmp/vc4cl.deb
 
 
 ### Latest releases
