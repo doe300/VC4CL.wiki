@@ -36,7 +36,6 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 
   *NOTE: clFFT uses too large work-group sizes*
   *NOTE: clRNG throws compilation errors: `#error "This code has only been tested on x86 and powerpc platforms."`*
-  *NOTE: clBLAS fails to compile test-programs, undefined references*
 * [libCL](https://github.com/jochenstier/libcl)
 
   *NOTE: Visual Studio only project*

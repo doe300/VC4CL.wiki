@@ -23,10 +23,10 @@ Run with work-size of 8
 | sizeof                              | PASSED | *skipped image, sampler* |
 | loop                                | PASSED ||
 | pointer_cast                        | PASSED ||
-| local_arg_def                       | PASSED ||
-| local_kernel_def                    | PASSED ||
-| local_kernel_scope                  | FAILED | local work-size exceeds maximum |
-| constant                            | PASSED ||
+| local_arg_def                       | PASSED/FAILED | hangs |
+| local_kernel_def                    | PASSED/FAILED | hangs |
+| local_kernel_scope                  | FAILED | "Local max validation failed!" |
+| constant                            | PASSED/FAILED ||
 | constant_source                     | FAILED | value mismatch |
 | readimage                           | skipped ||
 | readimage_int16                     | skipped ||
@@ -56,9 +56,9 @@ Run with work-size of 8
 | arrayimagecopy                      | skipped ||
 | arrayimagecopy3d                    | skipped ||
 | imagenpot                           | skipped ||
-| vload_global                        | PASSED ||
+| vload_global                        | PASSED/FAILED | result value mismatch |
 | vload_local                         | FAILED | result value mismatch |
-| vload_constant                      | PASSED ||
+| vload_constant                      | PASSED/FAILED | result value mismatch |
 | vload_private                       | FAILED | compilation error (compiles successfully on host machine?!) |
 | vstore_global                       | FAILED | result value mismatch (only gentype3 tests) |
 | vstore_local                        | FAILED | result value mismatch (only gentype2 tests, alignment?) |
@@ -70,20 +70,20 @@ Run with work-size of 8
 | image_multipass_integer_coord       | skipped ||
 | image_multipass_float_coord         | skipped ||
 | explicit_s2v_bool                   | skipped ||
-| explicit_s2v_char                   | PASSED ||
-| explicit_s2v_uchar                  | PASSED ||
-| explicit_s2v_short                  | PASSED ||
-| explicit_s2v_ushort                 | PASSED ||
-| explicit_s2v_int                    | PASSED ||
-| explicit_s2v_uint                   | PASSED ||
+| explicit_s2v_char                   | PASSED/FAILED | result value mismatch |
+| explicit_s2v_uchar                  | PASSED/FAILED | result value mismatch |
+| explicit_s2v_short                  | PASSED/FAILED | result value mismatch |
+| explicit_s2v_ushort                 | PASSED/FAILED | result value mismatch |
+| explicit_s2v_int                    | PASSED/FAILED | result value mismatch |
+| explicit_s2v_uint                   | PASSED/FAILED | result value mismatch |
 | explicit_s2v_long                   | skipped ||
 | explicit_s2v_ulong                  | skipped ||
-| explicit_s2v_float                  | PASSED ||
+| explicit_s2v_float                  | PASSED/FAILED | result value mismatch |
 | explicit_s2v_double                 | skipped ||
 | enqueue_map_buffer                  | PASSED ||
 | enqueue_map_image                   | skipped ||
 | work_item_functions                 | FAILED | return value mismatch ("get_global_size(0) did not return proper value for 1 dimensions (expected 11, got 0)") |
-| astype                              | PASSED ||
+| astype                              | PASSED/FAILED | result value mismatch, same type-width only |
 | async_copy_global_to_local          | FAILED | compilation error (" error: used type 'event_t' where arithmetic or pointer type is required" in call of async_copy) |
 | async_copy_local_to_global          | FAILED | compilation error |
 | async_strided_copy_global_to_local  | FAILED | compilation error |
@@ -100,8 +100,8 @@ Run with work-size of 8
 | kernel_memory_alignment_local       | PASSED ||
 | kernel_memory_alignment_global      | PASSED ||
 | kernel_memory_alignment_constant    | PASSED ||
-| kernel_memory_alignment_private     | FAILED | compilation error |
-| global_work_offsets                 | FAILED | result value mismatch, hangs |
+| kernel_memory_alignment_private     | PASSED ||
+| global_work_offsets                 | FAILED | result value mismatch |
 | get_global_offset                   | PASSED ||
 
 
@@ -117,7 +117,7 @@ Run with work-size of 8
 | get_device_info                     | PASSED ||
 | enqueue_task                        | PASSED ||
 | binary_get                          | PASSED ||
-| binary_create                       | FAILED | "Program binary is different when loaded from binary!" |
+| binary_create                       | PASSED ||
 | kernel_required_group_size          | PASSED ||
 | release_kernel_order                | PASSED ||
 | release_during_execute              | PASSED ||
@@ -126,7 +126,7 @@ Run with work-size of 8
 | load_two_kernels_in_one             | PASSED ||
 | load_two_kernels_manually           | PASSED ||
 | get_program_info_kernel_names       | PASSED ||
-| get_kernel_arg_info                 | FAILED | "Unable to get program info num kernels!" (CL_INVALID_PROGRAM_EXECUTABLE), "Unable to get argument address qualifier!" |
+| get_kernel_arg_info                 | FAILED | "Unable to get argument address qualifier!" |
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
 | execute_kernel_local_sizes          | PASSED ||
@@ -206,42 +206,42 @@ Run with work-size of 8
 | options_include_directory                              | FAILED | include path not found |
 | options_denorm_cache                                   | PASSED ||
 | preprocessor_define_udef                               | PASSED ||
-| preprocessor_include                                   | FAILED | include path not found |
+| preprocessor_include                                   | FAILED | include path not found, wrong relative directory |
 | preprocessor_line_error                                | FAILED | wrong status returned? |
 | preprocessor_pragma                                    | PASSED ||
-| compiler_defines_for_extensions                        | FAILED ||
+| compiler_defines_for_extensions                        | FAILED | "Extension cl_khr_initialize_memory is not in the list of approved Khronos extensions" |
 | image_macro                                            | FAILED ||
 | simple_compile_only                                    | PASSED ||
 | simple_static_compile_only                             | PASSED ||
 | simple_extern_compile_only                             | PASSED ||
 | simple_compile_with_callback                           | PASSED ||
-| simple_embedded_header_compile                         | FAILED | only compiles partially (not all functions defined, "There should be no more function-calls: void CopyBuffer(..)") |
-| simple_link_only                                       | FAILED ||
-| two_file_regular_variable_access
-| two_file_regular_struct_access
-| two_file_regular_function_access
+| simple_embedded_header_compile                         | PASSED ||
+| simple_link_only                                       | PASSED ||
+| two_file_regular_variable_access                       | FAILED ||
+| two_file_regular_struct_access                         | FAILED ||
+| two_file_regular_function_access                       | FAILED ||
 | simple_link_with_callback                              | PASSED ||
 | simple_embedded_header_link                            | FAILED | only compiles partially (not all functions defined, "There should be no more function-calls: void CopyBuffer(..)") |
-| execute_after_simple_compile_and_link                  | PASSED ||
-| execute_after_simple_compile_and_link_no_device_info   | PASSED ||
+| execute_after_simple_compile_and_link                  | FAILED | result value mismatch in execution |
+| execute_after_simple_compile_and_link_no_device_info   | FAILED | result value mismatch in execution |
 | execute_after_simple_compile_and_link_with_defines     | PASSED ||
-| execute_after_simple_compile_and_link_with_callbacks   | PASSED ||
-| execute_after_simple_library_with_link
-| execute_after_two_file_link
+| execute_after_simple_compile_and_link_with_callbacks   | FAILED | result value mismatch in execution |
+| execute_after_simple_library_with_link                 | FAILED ||
+| execute_after_two_file_link                            | FAILED ||
 | execute_after_embedded_header_link                     | FAILED | Unable to compile a simple program with embedded header! (CL_COMPILER_NOT_AVAILABLE) |
 | execute_after_included_header_link                     | FAILED | "Unable to create directory foo!" |
-| execute_after_serialize_reload_object                  | PASSED ||
-| execute_after_serialize_reload_library                 | FAILED | compilation error, linking not supported |
-| simple_library_only
-| simple_library_with_callback
-| simple_library_with_link
-| two_file_link
-| multi_file_libraries
-| multiple_files
-| multiple_libraries
-| multiple_files_multiple_libraries
+| execute_after_serialize_reload_object                  | FAILED | result value mismatch in execution |
+| execute_after_serialize_reload_library                 | FAILED ||
+| simple_library_only                                    | PASSED ||
+| simple_library_with_callback                           | PASSED ||
+| simple_library_with_link                               | FAILED ||
+| two_file_link                                          | FAILED ||
+| multi_file_libraries                                   | FAILED ||
+| multiple_files                                         | FAILED ||
+| multiple_libraries                                     | FAILED ||
+| multiple_files_multiple_libraries                      | FAILED ||
 | multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
-| program_binary_type                                    | FAILED | compilation error, linking not supported |
+| program_binary_type                                    | FAILED ||
 | compile_and_link_status_options_log                    | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
 
 
