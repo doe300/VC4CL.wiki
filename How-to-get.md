@@ -40,7 +40,7 @@ Download the latest (stable) debian packages and install on your Raspbian via `s
 
 Download the debian package for the latest release for [VC4CLStdLib](https://github.com/doe300/VC4CLStdLib/releases), [Vc4C](https://github.com/doe300/VC4C/releases) and [VC4CL](https://github.com/doe300/VC4CL/releases).
 
-**NOTE**: Since the projects are still under heavy development, there no releases yet!
+**NOTE**: Since the projects are still under heavy development, there are no releases yet!
 
 
 ### Updating

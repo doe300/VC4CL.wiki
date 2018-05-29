@@ -1,9 +1,11 @@
 ### VC4C / VC4CL
 
-Modify `CMakeLists.txt`:
+Configure CMake:
 
 * Set `CROSS_COMPILE` to `ON`
-* In the `if(CROSS_COMPILE)` section, adjust the path to the [Raspberry Pi cross-compiler](https://github.com/raspberrypi/tools)
+* Set `SYSROOT_CROSS` to the path containing your library for the target platform
+* Set `CROSS_COMPILER_PATH` to the path containing the cross-compiler (e.g. `usr/bin`)
+* Set `CROSS_COMPILER_PREFIX` to the prefix all command of the cross-compiler have (e.g. `armv6-rpi-linux-gnueabihf-`) or set to empty for no prefix
 
 ### Khronos SPIRV-LLVM
 [Source](http://llvm.org/docs/HowToCrossCompileLLVM.html)
