@@ -1,5 +1,5 @@
-
 Possible compilation work-flows:
+
 | Source language        | compilation work-flows       | comparison | comments            |
 |------------------------|------------------------------|------------|---------------------|
 | *SPIR-V* (binary/text) | SPIR-V front-end             | fast       | only for SPIRV-LLVM |
