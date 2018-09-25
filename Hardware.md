@@ -39,7 +39,7 @@
 
 - 16 global semaphores, all QPUs share access to
 - special instruction to increment/decrement semaphore
-- 4 bit counting, blocks if decremented beneath zero, incremented above 15
+- 4 bit counting, blocks if decremented beneath zero or incremented above 15
 
 ### Mutex
 
@@ -65,8 +65,8 @@
 - supports image lookup (calculation of coordinates, image-format, interpolation)
 - no write-access to RAM, very simple read access
 - used to read images and for general purpose memory reads
-- internal cache
-- per-QPU request pipeline with up to 4 requests, no synchronization required
+- internal cache -> cannot read values written by VPM (since cache is not updated)
+- per-QPU request pipeline with up to 4 requests (per QPU per TMU), no synchronization required
 - reading RAM takes 9 to 20 instructions, depending on whether the data is read from TMU cache, L2 or RAM
 - two TMUs per slice, every QPU has access to both TMUs
 - automatically configured for QPU0 and QPU1 to use TMU0, QPU1 and QPU2 to use TMU1, can be disabled

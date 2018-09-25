@@ -36,6 +36,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 
   *NOTE: clFFT uses too large work-group sizes*
   *NOTE: clRNG throws compilation errors: `#error "This code has only been tested on x86 and powerpc platforms."`*
+  *NOTE: clBLAS fails to compile for some examples, rebuilds clBLAS on every make invokation. Kernel compilation fails with "unknown argument '-g'"*
 * [libCL](https://github.com/jochenstier/libcl)
 
   *NOTE: Visual Studio only project*
@@ -76,7 +77,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 
 * [VexCL](https://github.com/ddemidov/vexcl): C++ vector expression library
 * [clnn](https://github.com/hughperkins/clnn): OpenCL backend for torch NN framework
-* [Wolfram](https://www.wolfram.com/raspberry-pi/]: mathematical computation library with optional OpenCL support, [OpenCL library](https://reference.wolfram.com/language/OpenCLLink/guide/OpenCLLink.html)
+* [Wolfram](https://www.wolfram.com/raspberry-pi/): mathematical computation library with optional OpenCL support, [OpenCL library](https://reference.wolfram.com/language/OpenCLLink/guide/OpenCLLink.html)
 * [Halide](https://github.com/halide/Halide): image processing DSL
 * [EasyCL](https://github.com/hughperkins/EasyCL): wrapper around OpenCL for easier usage
 * [Bolt](https://github.com/HSA-Libraries/Bolt): C++ template library for hetegerogeneous computing
@@ -90,7 +91,11 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
   *NOTE: requires DRM library*
   
 * [sycl-gtx](https://github.com/ProGTX/sycl-gtx/): open SYCL implementation
+
+  *NOTE: passes some test cases, others hang GPU, fails to clean up some VC4CL objects*
 * [FFmpeg](https://github.com/FFmpeg/FFmpeg): multimedia codecs
+* [SyclParallelSTL](https://github.com/KhronosGroup/SyclParallelSTL): OpenCL based implementation of parallel STL C++ Technical Specification
+* [OpenCL test-suite](https://github.com/elhigu/opencl-testsuite)
 
 
 ### Won't work

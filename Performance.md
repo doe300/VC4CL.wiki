@@ -24,7 +24,7 @@
 ### Floating Performance
 
 * Division is not natively supported, but is emulated in software taking 24 cycles.
-* Special functions (RECIP, RECIP_SQRT, EXP and LOG) are handled via a SFU (special function unit) and take 4 clock cycles. These functions have a very bad accuracy and can be accessed via the *native_xxx* OpenCL math-functions.  
+* Special functions (RECIP, RECIP_SQRT, EXP and LOG) are handled via a SFU (special function unit) and take 4 clock cycles. These functions have a very bad accuracy and can be accessed via the *native_xxx* OpenCL math-functions.
 
 ### Memory Performance
 

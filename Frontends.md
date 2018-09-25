@@ -21,21 +21,16 @@ SPIRV-LLVM
 * OpenCL C: `clang` (with PCH) + `llvm-spirv` + SPIR-V front-end or `clang` (with PCH) + LLVM library front-end
 
 
-| Frontend         | LLVM IR parser        | SPIR-V reader    | LLVM library                     |
-|------------------|-----------------------|------------------|----------------------------------|
-| Input formats    | LLVM IR text          | SPIR-V text/bin  | LLVM IR text/bin                 |
-| Speed            | slow                  | fast             | faster                           |
-| Supported LLVMs  | Standard / SPIRV      | SPIRV            | Standard / SPIRV                 |
-| Runtime deps     | any supported CLang   | SPIRV-LLVM CLang | any CLang, matching LLVM library |
-| Development deps | -                     | SPIRV-Tools      | LLVM headers                     |
-| Configuration    | `LLVMIR_FRONTEND` set | `SPIRV_FRONTEND` set, <br> `SPIRV_COMPILER_ROOT` found | `LLVMLIB_FRONTEND` set, <br> `LLVM_CONFIG_PATH` found |
-| Supports linking | no                    | yes              | no                               |
+| Frontend         | SPIR-V reader    | LLVM library                     |
+|------------------|------------------|----------------------------------|
+| Input formats    | SPIR-V text/bin  | LLVM IR text/bin                 |
+| Speed            | fast             | faster                           |
+| Supported LLVMs  | SPIRV            | Standard / SPIRV                 |
+| Runtime deps     | SPIRV-LLVM CLang | any CLang, matching LLVM library |
+| Development deps | SPIRV-Tools      | LLVM headers                     |
+| Configuration    | `SPIRV_FRONTEND` set, <br> `SPIRV_COMPILER_ROOT` found | `LLVMLIB_FRONTEND` set, <br> `LLVM_CONFIG_PATH` found |
+| Supports linking | yes              | yes                              |
 
-
-### LLVM IR parser
-- Parses textual representation of LLVM IR module
-- Poor performance due to 1) textual parsing and 2) huge amounts of text (e.g. "standard" CLang outputs all functions into module, resulting in > 7MB of file to parse)
-- Supports both versions of CLang/LLVM by accepting both version of LLVM IR
 
 ### SPIR-V reader
 - Uses [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) to parse SPIR-V module, which is automatically downloaded/built and statically shared into VC4C
