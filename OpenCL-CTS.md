@@ -18,16 +18,16 @@ Run with work-size of 8
 | intmath_long                        | skipped ||
 | intmath_long2                       | skipped ||
 | intmath_long4                       | skipped ||
-| hiloeo                              | PASSED/FAILED | fails in trying to compile long-tests |
+| hiloeo                              | FAILED | long tests (takes some time) |
 | if                                  | PASSED ||
-| sizeof                              | PASSED | *skipped image, sampler* |
+| sizeof                              | PASSED | *skipped long, image, sampler* |
 | loop                                | PASSED ||
 | pointer_cast                        | PASSED ||
-| local_arg_def                       | PASSED/FAILED | hangs |
-| local_kernel_def                    | PASSED/FAILED | hangs |
+| local_arg_def                       | FAILED | result value mismatch (PASSES on emulator) |
+| local_kernel_def                    | FAILED | result value mismatch (PASSES on emulator) |
 | local_kernel_scope                  | FAILED | "Local max validation failed!" |
-| constant                            | PASSED/FAILED ||
-| constant_source                     | FAILED | value mismatch |
+| constant                            | FAILED ||
+| constant_source                     | PASSED ||
 | readimage                           | skipped ||
 | readimage_int16                     | skipped ||
 | readimage_fp32                      | skipped ||
@@ -45,7 +45,7 @@ Run with work-size of 8
 | readimage3d                         | skipped ||
 | readimage3d_int16                   | skipped ||
 | readimage3d_fp32                    | skipped ||
-| bufferreadwriterect                 | FAILED | value mismatch, hangs in CPU on clean-up |
+| bufferreadwriterect                 | FAILED | "clEnqueueCopyBufferRect failed" for input/output the same buffer |
 | arrayreadwrite                      | PASSED ||
 | arraycopy                           | PASSED ||
 | imagearraycopy                      | skipped ||
@@ -56,13 +56,13 @@ Run with work-size of 8
 | arrayimagecopy                      | skipped ||
 | arrayimagecopy3d                    | skipped ||
 | imagenpot                           | skipped ||
-| vload_global                        | PASSED/FAILED | result value mismatch |
-| vload_local                         | FAILED | result value mismatch |
-| vload_constant                      | PASSED/FAILED | result value mismatch |
-| vload_private                       | FAILED | compilation error (compiles successfully on host machine?!) |
-| vstore_global                       | FAILED | result value mismatch (only gentype3 tests) |
-| vstore_local                        | FAILED | result value mismatch (only gentype2 tests, alignment?) |
-| vstore_private                      | FAILED | compilation error (number of bytes written are not correct for (u)char, int2 is loaded as long), value mismatch for (u)short |
+| vload_global                        | PASSED ||
+| vload_local                         | PASSED ||
+| vload_constant                      | PASSED ||
+| vload_private                       | PASSED ||
+| vstore_global                       | PASSED ||
+| vstore_local                        | PASSED ||
+| vstore_private                      | PASSED ||
 | createkernelsinprogram              | PASSED ||
 | imagedim_pow2                       | skipped ||
 | imagedim_non_pow2                   | skipped ||
@@ -70,38 +70,38 @@ Run with work-size of 8
 | image_multipass_integer_coord       | skipped ||
 | image_multipass_float_coord         | skipped ||
 | explicit_s2v_bool                   | skipped ||
-| explicit_s2v_char                   | PASSED/FAILED | result value mismatch |
-| explicit_s2v_uchar                  | PASSED/FAILED | result value mismatch |
-| explicit_s2v_short                  | PASSED/FAILED | result value mismatch |
-| explicit_s2v_ushort                 | PASSED/FAILED | result value mismatch |
-| explicit_s2v_int                    | PASSED/FAILED | result value mismatch |
-| explicit_s2v_uint                   | PASSED/FAILED | result value mismatch |
+| explicit_s2v_char                   | PASSED ||
+| explicit_s2v_uchar                  | PASSED ||
+| explicit_s2v_short                  | PASSED ||
+| explicit_s2v_ushort                 | PASSED ||
+| explicit_s2v_int                    | PASSED ||
+| explicit_s2v_uint                   | PASSED ||
 | explicit_s2v_long                   | skipped ||
 | explicit_s2v_ulong                  | skipped ||
-| explicit_s2v_float                  | PASSED/FAILED | result value mismatch |
+| explicit_s2v_float                  | PASSED ||
 | explicit_s2v_double                 | skipped ||
 | enqueue_map_buffer                  | PASSED ||
 | enqueue_map_image                   | skipped ||
-| work_item_functions                 | FAILED | return value mismatch ("get_global_size(0) did not return proper value for 1 dimensions (expected 11, got 0)") |
-| astype                              | PASSED/FAILED | result value mismatch, same type-width only |
-| async_copy_global_to_local          | FAILED | compilation error (" error: used type 'event_t' where arithmetic or pointer type is required" in call of async_copy) |
-| async_copy_local_to_global          | FAILED | compilation error |
-| async_strided_copy_global_to_local  | FAILED | compilation error |
-| async_strided_copy_local_to_global  | FAILED | compilation error |
-| prefetch                            | FAILED | result value mismatch (got unexpected 0, all vector-types) |
-| kernel_call_kernel_function         | FAILED | result value mismatch |
+| work_item_functions                 | PASSED ||
+| astype                              | FAILED | result value mismatch, same type-width only. compilation error (as_xxx "not normalized instruction found") |
+| async_copy_global_to_local          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
+| async_copy_local_to_global          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
+| async_strided_copy_global_to_local  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
+| async_strided_copy_local_to_global  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
+| prefetch                            | PASSED | *prefetch is no-op* |
+| kernel_call_kernel_function         | PASSED ||
 | host_numeric_constants              | PASSED ||
-| kernel_numeric_constants            | FAILED | "GPUs are required to support images in OpenCL 1.1 and later." |
-| kernel_limit_constants              | PASSED | *Skipping INFINITY and NAN tests on embedded device (INF/NAN not supported on this device)* | 
+| kernel_numeric_constants            | PASSED ||
+| kernel_limit_constants              | PASSED | *Skipping INFINITY and NAN tests on embedded device (INF/NAN not supported on this device)* |
 | kernel_preprocessor_macros          | PASSED ||
 | parameter_types                     | PASSED ||
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
 | vec_type_hint                       | PASSED ||
-| kernel_memory_alignment_local       | PASSED ||
-| kernel_memory_alignment_global      | PASSED ||
-| kernel_memory_alignment_constant    | PASSED ||
+| kernel_memory_alignment_local       | FAILED | Vector size 32 not aligned properly for parameter (actually is vector size 16, which is not checked for local/constant memory. Also, buffer itself is 4kB aligned...) |
+| kernel_memory_alignment_global      | FAILED | Vector size 32 not aligned properly for parameter (... in test result check, the result data is ulong on host, but uint on device. Bug in test?) |
+| kernel_memory_alignment_constant    | FAILED | Vector size 32 not aligned properly for parameter |
 | kernel_memory_alignment_private     | PASSED ||
-| global_work_offsets                 | FAILED | result value mismatch |
+| global_work_offsets                 | PASSED ||
 | get_global_offset                   | PASSED ||
 
 
@@ -126,7 +126,7 @@ Run with work-size of 8
 | load_two_kernels_in_one             | PASSED ||
 | load_two_kernels_manually           | PASSED ||
 | get_program_info_kernel_names       | PASSED ||
-| get_kernel_arg_info                 | FAILED | "Unable to get argument address qualifier!" |
+| get_kernel_arg_info                 | PASSED ||
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
 | execute_kernel_local_sizes          | PASSED ||
@@ -168,7 +168,7 @@ Run with work-size of 8
 | platform_extensions                 | PASSED ||
 | get_platform_ids                    | PASSED ||
 | bool_type                           | PASSED ||
-| repeated_setup_cleanup              | FAILED | result value mismatch |
+| repeated_setup_cleanup              | PASSED ||
 | retain_queue_single                 | PASSED ||
 | retain_queue_multiple               | PASSED ||
 | retain_mem_object_single            | PASSED ||
@@ -200,7 +200,7 @@ Run with work-size of 8
 | get_program_info                                       | PASSED ||
 | large_compile                                          | PASSED ||
 | async_build                                            | PASSED | *not really run asynchronously* |
-| options_build_optimizations                            | FAILED | -cl-finite-math-only not in PCH |
+| options_build_optimizations                            | FAILED | -werror fails (some warnings in compilation |
 | options_build_macro                                    | PASSED ||
 | options_build_macro_existence                          | PASSED ||
 | options_include_directory                              | FAILED | include path not found |
@@ -209,29 +209,29 @@ Run with work-size of 8
 | preprocessor_include                                   | FAILED | include path not found, wrong relative directory |
 | preprocessor_line_error                                | FAILED | wrong status returned? |
 | preprocessor_pragma                                    | PASSED ||
-| compiler_defines_for_extensions                        | FAILED | "Extension cl_khr_initialize_memory is not in the list of approved Khronos extensions" |
-| image_macro                                            | FAILED ||
+| compiler_defines_for_extensions                        | PASSED ||
+| image_macro                                            | PASSED ||
 | simple_compile_only                                    | PASSED ||
 | simple_static_compile_only                             | PASSED ||
 | simple_extern_compile_only                             | PASSED ||
 | simple_compile_with_callback                           | PASSED ||
 | simple_embedded_header_compile                         | PASSED ||
 | simple_link_only                                       | PASSED ||
-| two_file_regular_variable_access                       | FAILED ||
-| two_file_regular_struct_access                         | FAILED ||
-| two_file_regular_function_access                       | FAILED ||
+| two_file_regular_variable_access                       | FAILED | "Unable to compile a program that tries to access a regular variable!" |
+| two_file_regular_struct_access                         | FAILED | "Unable to compile a program that tries to access a regular struct!" |
+| two_file_regular_function_access                       | FAILED | "Unable to compile a program that tries to access a regular function!" |
 | simple_link_with_callback                              | PASSED ||
-| simple_embedded_header_link                            | FAILED | only compiles partially (not all functions defined, "There should be no more function-calls: void CopyBuffer(..)") |
-| execute_after_simple_compile_and_link                  | FAILED | result value mismatch in execution |
-| execute_after_simple_compile_and_link_no_device_info   | FAILED | result value mismatch in execution |
+| simple_embedded_header_link                            | FAILED | compilation error |
+| execute_after_simple_compile_and_link                  | PASSED ||
+| execute_after_simple_compile_and_link_no_device_info   | PASSED ||
 | execute_after_simple_compile_and_link_with_defines     | PASSED ||
-| execute_after_simple_compile_and_link_with_callbacks   | FAILED | result value mismatch in execution |
-| execute_after_simple_library_with_link                 | FAILED ||
+| execute_after_simple_compile_and_link_with_callbacks   | PASSED ||
+| execute_after_simple_library_with_link                 | FAILED | "unable to create an executable from a binary and a library" |
 | execute_after_two_file_link                            | FAILED ||
 | execute_after_embedded_header_link                     | FAILED | Unable to compile a simple program with embedded header! (CL_COMPILER_NOT_AVAILABLE) |
 | execute_after_included_header_link                     | FAILED | "Unable to create directory foo!" |
-| execute_after_serialize_reload_object                  | FAILED | result value mismatch in execution |
-| execute_after_serialize_reload_library                 | FAILED ||
+| execute_after_serialize_reload_object                  | PASSED ||
+| execute_after_serialize_reload_library                 | FAILED | "unable to create an executable from a binary and a library" |
 | simple_library_only                                    | PASSED ||
 | simple_library_with_callback                           | PASSED ||
 | simple_library_with_link                               | FAILED ||
@@ -241,7 +241,7 @@ Run with work-size of 8
 | multiple_libraries                                     | FAILED ||
 | multiple_files_multiple_libraries                      | FAILED ||
 | multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
-| program_binary_type                                    | FAILED ||
+| program_binary_type                                    | FAILED | "unable to create an executable from a binary and a library" |
 | compile_and_link_status_options_log                    | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
 
 
@@ -251,7 +251,7 @@ Run with work-size of 8
 | Test name       | Status | Reason |
 |-----------------|--------|--------|
 | clamp           | PASSED ||
-| degrees         | PASSED ||
+| degrees         | FAILED | result value mismatch (ULP) |
 | fmax            | PASSED ||
 | fmaxf           | PASSED ||
 | fmin            | PASSED ||
@@ -259,11 +259,11 @@ Run with work-size of 8
 | max             | PASSED ||
 | maxf            | PASSED ||
 | min             | PASSED ||
-| minf            | FAILED | result value mismatch (min(0x1.8fe16p+25, 0x1.7c4aap+26) = *0x1.8fe16p+25 vs 0x1.7c4aap+26) |
+| minf            | PASSED ||
 | mix             | PASSED ||
-| radians         | PASSED ||
-| step            | PASSED ||
-| stepf           | PASSED ||
+| radians         | FAILED | result value mismatch (ULP) |
+| step            | FAILED | float2 test failed |
+| stepf           | FAILED | float2 test failed |
 | smoothstep      | PASSED ||
 | smoothstepf     | PASSED ||
 | sign            | PASSED ||
@@ -274,13 +274,13 @@ Run with work-size of 8
 
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
-| geom_cross            | FAILED | result value mismatch, got 0 where not expected (vloadn?) |
-| geom_dot              | FAILED | result value mismatch, single failing test-case in dot3 |
-| geom_distance         | FAILED | value mismatch, got -inf where not expected (sqrt?) |
-| geom_fast_distance    | FAILED | value mismatch, single failing test-case in fast_distance3, failed to create vector B for 4-element test |
-| geom_length           | FAILED | value mismatch, got -inf where not expected |
-| geom_fast_length      | FAILED | value mismatch, single failing test-case in fast_length3 (ULP?? native_sqrt to inaccurate?), failed to create vector B for 4-element test |
-| geom_normalize        | FAILED | value mismatch for 1.9p-145 -> denormal value? |
+| geom_cross            | PASSED ||
+| geom_dot              | PASSED ||
+| geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
+| geom_fast_distance    | PASSED ||
+| geom_length           | FAILED | value mismatch |
+| geom_fast_length      | PASSED ||
+| geom_normalize        | PASSED ||
 | geom_fast_normalize   | PASSED ||
 
  
@@ -289,23 +289,23 @@ Run with work-size of 8
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| relational_any                  | FAILED | result value mismatch (for all types) |
-| relational_all                  | FAILED | result value mismatch (for all types with less than 16 elements) |
-| relational_bitselect            | FAILED | value mismatch |
-| relational_select_signed        | FAILED | value mismatch (for all types) |
-| relational_select_unsigned      | FAILED | value mismatch (for all types) |
+| relational_any                  | FAILED | compilation error for long tests |
+| relational_all                  | FAILED | compilation error for long tests |
+| relational_bitselect            | FAILED | compilation error for long tests |
+| relational_select_signed        | FAILED | value mismatch (for all types), compilation error for long tests |
+| relational_select_unsigned      | FAILED | value mismatch (for all types), compilation error for long tests |
 | relational_isequal              | FAILED | fails for NaN (does not recognize as equal) |
 | relational_isnotequal           | FAILED | fails for NaN (does not recognize as equal) |
 | relational_isgreater            | FAILED | fails for comparisons with NaN |
 | relational_isgreaterequal       | FAILED | fails for comparisons with NaN |
-| relational_isless
-| relational_islessequal
-| relational_islessgreater
-| shuffle_copy                    | PASSED ||
-| shuffle_function_call           | PASSED ||
-| shuffle_array_cast              | PASSED ||
+| relational_isless               | FAILED | fails for comparisons with NaN |
+| relational_islessequal          | FAILED | fails for comparisons with NaN |
+| relational_islessgreater        | FAILED | fails for comparisons with NaN |
+| shuffle_copy                    | FAILED | value mismatch (uchar3 -> uchar3), runs long |
+| shuffle_function_call           | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4) |
+| shuffle_array_cast              | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4), register association error |
 | shuffle_built_in                | PASSED ||
-| shuffle_built_in_dual_input     | FAILED | value mismatch (only short8 -> short2, int8 -> int2, int16 -> int2, uint8 -> uint2), compilation error (uint2 -> uint4) |
+| shuffle_built_in_dual_input     | FAILED | value mismatch (char16 -> char2), compilation error (verification, writing to source of vector rotation in previous instruction)  |
 
 ### Thread Dimensions (thread_dimensions/test_thread_dimensions)
 Run with work-size of 8
@@ -330,22 +330,21 @@ Run with work-size of 8
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| atomic_add                      | FAILED | value mismatch |
-| atomic_sub                      | FAILED | value mismatch |
+| atomic_add                      | PASSED ||
+| atomic_sub                      | PASSED ||
 | atomic_xchg                     | PASSED ||
-| atomic_min                      | FAILED | value mismatch |
-| atomic_max
+| atomic_min                      | PASSED ||
+| atomic_max                      | PASSED ||
 | atomic_inc                      | PASSED ||
 | atomic_dec                      | PASSED ||
 | atomic_cmpxchg                  | PASSED ||
-| atomic_and                      | FAILED | compilation error (long constant) |
-| atomic_or                       | FAILED | compilation error (long constant) |
-| atomic_xor
+| atomic_and                      | PASSED ||
+| atomic_or                       | PASSED ||
+| atomic_xor                      | PASSED ||
 | atomic_add_index                | PASSED ||
 | atomic_add_index_bin            | PASSED ||
 
 ### Profiling (profiling/test_profiling)
-PASSES all for 8 work-items
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
@@ -376,7 +375,7 @@ PASSES all for 8 work-items
 | write_image_char                | skipped ||
 | write_image_uchar               | skipped ||
 | copy_array                      | PASSED ||
-| copy_partial_array              | PASSED/FAILED | copy size exceeds buffer size (for size < 8) | 
+| copy_partial_array              | PASSED ||
 | copy_image                      | skipped ||
 | copy_array_to_image             | skipped ||
 | execute                         | skipped ||
@@ -393,7 +392,7 @@ PASSES all for 8 work-items
 | event_wait_for_array                                               | PASSED ||
 | event_flush                                                        | PASSED ||
 | event_finish_execute                                               | PASSED ||
-| event_finish_array                                                 | FAILED | "Incorrect status returned from clGetErrorStatus after array write complete (1:CL_RUNNING)" |
+| event_finish_array                                                 | PASSED ||
 | event_release_before_done                                          | PASSED ||
 | event_enqueue_marker                                               | PASSED ||
 | event_enqueue_marker_with_event_list                               | PASSED ||
@@ -409,17 +408,17 @@ PASSES all for 8 work-items
 | out_of_order_event_enqueue_marker_multi_queue_multi_device         | skipped ||
 | out_of_order_event_enqueue_barrier_single_queue                    | skipped ||
 | waitlists                                                          | skipped ||
-| test_userevents                                                    | FAILED | "clGetEventInfo 0 returned wrong status before user event" |
-| callbacks                                                          | segfault | error -14 in wait list |
-| callbacks_simultaneous                                             | FAILED | error -14 in wait-list |
-| userevents_multithreaded                                           | FAILED | "Unable to create user gate event!" |
+| test_userevents                                                    | PASSED ||
+| callbacks                                                          | PASSED ||
+| callbacks_simultaneous                                             | PASSED ||
+| userevents_multithreaded                                           | PASSED ||
 
 ### Allocations (allocations/test_allocations)
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| single 5 all                    | FAILED | allocation failed |
-| multiple 5 all
+| single 5 all                    | PASSED ||
+| multiple 5 all                  | PASSED ||
 
 
 ### Printf (printf/test_printf)
@@ -459,7 +458,7 @@ Run with work-size of 8
 | buffer_read_char                        | PASSED ||
 | buffer_read_uchar                       | PASSED ||
 | buffer_read_struct                      | PASSED ||
-| buffer_read_random_size                 | PASSED |
+| buffer_read_random_size                 | PASSED ||
 | buffer_map_read_int                     | PASSED ||
 | buffer_map_read_uint                    | PASSED ||
 | buffer_map_read_long                    | skipped ||
@@ -469,7 +468,7 @@ Run with work-size of 8
 | buffer_map_read_char                    | PASSED ||
 | buffer_map_read_uchar                   | PASSED ||
 | buffer_map_read_float                   | PASSED ||
-| buffer_map_read_struct                  | FAILED | fails for all cases |
+| buffer_map_read_struct                  | PASSED ||
 | buffer_map_write_int                    | PASSED ||
 | buffer_map_write_uint                   | PASSED ||
 | buffer_map_write_long                   | skipped ||
@@ -573,7 +572,19 @@ SKIPPED
 SKIPPED
 
 ### Mem (Host Flags) (mem_host_flags/test_mem_host_flags)
-Test does not exist
+
+| Test name                          | Status | Reason |
+|------------------------------------|--------|--------|
+| test_mem_host_read_only_buffer     | PASSED ||
+| test_mem_host_read_only_subbuffer  | FAILED ||
+| test_mem_host_write_only_buffer    | SEGFAULT ||
+| test_mem_host_write_only_subbuffer | SEGFAULT ||
+| test_mem_host_no_access_buffer     | PASSED ||
+| test_mem_host_no_access_subbuffer  | PASSED ||
+| test_mem_host_read_only_image      | SKIPPED ||
+| test_mem_host_write_only_image     | SKIPPED ||
+| test_mem_host_no_access_image      | SKIPPED ||
+
 
 ### Headers (cl_typen) (headers/test_headers)
 ??
@@ -585,69 +596,82 @@ PASSED
 PASSED
 
 ### Headers (cl_gl.h standalone) (headers/test_cl_gl_h)
-not supported
+PASSED (not supported)
 
 ### Headers (opencl.h standalone) (headers/test_opencl_h)
 PASSED
 
 ### Headers (cl.h standalone C99) (headers/test_cl_h_c99)
-Test does not exist
+PASSED
 
 ### Headers (cl_platform.h standalone C99) (headers/test_cl_platform_h_c99)
-Test does not exist
+PASSED
 
 ### Headers (cl_gl.h standalone C99) (headers/test_cl_gl_h_c99)
-not supported
+PASSED (not supported)
 
 ### Headers (opencl.h standalone C99) (headers/test_opencl_h_c99)
-Test does not exist
+PASSED
 
 ### OpenCL-GL Sharing (gl/test_gl)
 not supported
 
 ### Select (select/test_select)
-FAILED (value mismatch for every scalar type)
+| Test name            | Status | Reason |
+|----------------------|--------|--------|
+| select_uchar_uchar   | FAILED | result, value mismatch, vector 2 |
+| select_uchar_char    | FAILED | result, value mismatch, vector 2 |
+| select_char_uchar    | FAILED | result, value mismatch, vector 2 |
+| select_char_char     | FAILED | result, value mismatch, vector 3 |
+| select_ushort_ushort | FAILED | result, value mismatch, vector 2 |
+| select_ushort_short  | FAILED | result, value mismatch, vector 2 |
+| select_short_ushort  | FAILED | result, value mismatch, vector 2 |
+| select_short_short   |        | runs very long, hangs? |
+| select_uint_uint     | FAILED | result, value mismatch, vector 3 |
+| select_uint_int      | FAILED | result, value mismatch, vector 3 |
+| select_int_uint      | FAILED | result, value mismatch, vector 3 |
+| select_int_int       | FAILED | result, value mismatch, vector 3 |
 
 ### Contractions (contractions/contractions)
-FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
+PASSED
 
-### Math (math_brute_force/bruteforce)
+### Math (math_brute_force/test_bruteforce)
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
 | -l (link check only)            | crashes | corrupted doubly-linked list, preventSleep not supported |
-| -w (Wimpy mode, only check few) |||
+| -w (Wimpy mode, only check few) | crashes | corrupted doubly-linked list, preventSleep not supported |
 
 ### Integer Ops (integer_ops/test_integer_ops)
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
 | integer_clz                     | PASSED ||
-| integer_hadd                    | FAILED | value mismatch (only for short test-cases and int3) |
-| integer_rhadd                   | FAILED | value mismatch (only for short test-cases and int3) |
-| integer_mul_hi                  | FAILED | value mismatch (only for char, short, int when negative number involved and uint) |
+| integer_hadd                    | PASSED ||
+| integer_rhadd                   | PASSED ||
+| integer_mul_hi                  | FAILED | value mismatch (only for short with one factor being SHORT_MIN) |
 | integer_rotate                  | PASSED ||
-| integer_clamp                   | FAILED | value mismatch (only short and uint test-cases) |
-| integer_mad_sat                 | FAILED | value mismatch |
-| integer_mad_hi                  | FAILED | value mismatch |
-| integer_min                     | FAILED | value mismatch (only for short, uint) |
-| integer_max                     | FAILED | value mismatch (only for short, uint) |
+| integer_clamp                   | PASSED ||
+| integer_mad_sat                 | FAILED | value mismatch (intn, uintn only), does not saturate multiplication |
+| integer_mad_hi                  | FAILED | value mismatch (only for short, int, uint) |
+| integer_min                     | PASSED ||
+| integer_max                     | PASSED ||
 | integer_upsample                | PASSED ||
 | integer_abs                     | PASSED ||
-| integer_abs_diff                | FAILED | value mismatch |
-| integer_add_sat                 | FAILED | value mismatch (only for short, uint only for saturation exceeded) |
-| integer_sub_sat                 | FAILED | value mismatch (only for short, int, uint test-cases; for int/uint only for saturation exceeded) |
-| integer_addAssign               | FAILED | value mismatch (for gentype3, test-sample 8) |
-| integer_subtractAssign
-| integer_multiplyAssign          | FAILED | value mismatch (for gentype3, test-sample 8) |
+| integer_abs_diff                | PASSED ||
+| integer_add_sat                 | FAILED | value mismatch (only for short, int only for saturation exceeded) |
+| integer_sub_sat                 | FAILED | value mismatch (only for short, int test-cases; for int only for saturation exceeded) |
+| integer_addAssign               | PASSED ||
+| integer_subtractAssign          | PASSED ||
+| integer_multiplyAssign          | PASSED ||
 | integer_divideAssign            | FAILED | value mismatch (often for small numbers (0-2), actual result is negative) |
 | integer_moduloAssign            | FAILED | value mismatch (char, short, ushort, int and uint test-cases) when high-order bit set (negative number) |
 | integer_andAssign               | PASSED ||
 | integer_orAssign                | PASSED ||
-| integer_exclusiveOrAssign       | FAILED | value mismatch (for gentype3, test-sample 8) |
-| unary_ops_increment             | FAILED | value mismatch |
-| unary_ops_decrement
-| unary_ops_full
+| integer_exclusiveOrAssign       | PASSED ||
+| unary_ops_increment             | FAILED | value mismatch, compilation error for long types |
+| unary_ops_decrement             | FAILED | value mismatch, compilation error for long types |
+| unary_ops_full                  | FAILED | compilation error for long types |
 | integer_mul24                   | PASSED ||
 | integer_mad24                   | PASSED ||
 | long_math                       | skipped ||
@@ -659,7 +683,7 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 | ulong_shift                     | skipped ||
 | ulong_compare                   | skipped ||
 | int_math                        | error | "+" passed, "double free or corruption" in "-" test |
-| int_logic
+| int_logic                       | SEGFAULT | in test code cleanup |
 | int_shift
 | int_compare
 | uint_math
@@ -691,32 +715,110 @@ FAILED (value mismatch: unexpected zero/nan, where nan/zero is expected)
 | quick_ulong_logic               | skipped ||
 | quick_ulong_shift               | skipped ||
 | quick_ulong_compare             | skipped ||
-| quick_int_math                  | FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
+| quick_int_math                  | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
 | quick_int_logic                 | PASSED ||
-| quick_int_shift                 | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_int_compare               | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uint_math                 | freezes at "+"/FAILED | passes "+", "-", "\*", fails in "/" and "%" for edge-cases (combinations of numerators 0, INT_MAX, INT_MIN, -1 and denominators INT_MAX, INT_MIN, -1) |
+| quick_int_shift                 | PASSED ||
+| quick_int_compare               | PASSED ||
+| quick_uint_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
 | quick_uint_logic                | PASSED ||
-| quick_uint_shift                | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_uint_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_short_math                | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
+| quick_uint_shift                | PASSED ||
+| quick_uint_compare              | PASSED ||
+| quick_short_math                | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
 | quick_short_logic               | PASSED ||
-| quick_short_shift
-| quick_short_compare             | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_short_shift               | PASSED ||
+| quick_short_compare             | PASSED ||
 | quick_ushort_math               | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
 | quick_ushort_logic              | PASSED ||
-| quick_ushort_shift
-| quick_ushort_compare            | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_char_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" |
+| quick_ushort_shift              | PASSED ||
+| quick_ushort_compare            | PASSED |
+| quick_char_math                 | PASSED ||
 | quick_char_logic                | PASSED ||
-| quick_char_shift
-| quick_char_compare              | FAILED | verification errors in "?:" (all vector-types), passes "<", ">", "<=", ">=", "==", "!=" |
-| quick_uchar_math                | PASSED/FAILED | passes "+", "-", "\*", "/", "fails in "%" |
+| quick_char_shift                | PASSED ||
+| quick_char_compare              | PASSED ||
+| quick_uchar_math                | PASSED ||
 | quick_uchar_logic               | PASSED ||
-| quick_uchar_shift               | FAILED | passes ">>", "<<" by vector, verification errors in ">>", "<<" by scalars |
-| quick_uchar_compare             | FAILED | verification errors in "?:" (only 3-element vector), passes "<", ">", "<=", ">=", "==", "!=" |
+| quick_uchar_shift               | PASSED ||
+| quick_uchar_compare             | PASSED ||
 | vector_scalar                   | FAILED | result value mismatch |
 
 
 ### Half Ops (half/Test_half)
 PASSED, but has error with not enough space to allocate
+
+### Conversions (conversions/test_conversions)
+passes all (u)char tests, takes long for shorts
+
+### Device partition (device_partition/test_device_partition)
+SKIPPED
+
+### Multiple device (multiple_device_context/test_multiples)
+
+| Test name                             | Status | Reason |
+|---------------------------------------|--------|--------|
+| context_multiple_contexts_same_device |        | takes long, hangs? |
+| context_two_contexts_same_device      | PASSED ||
+| context_three_contexts_same_device    | PASSED ||
+| context_four_contexts_same_device     | PASSED ||
+| two_devices                           | SKIPPED | *no second device* |
+| max_devices                           | PASSED | *single device* |
+| hundred_queues                        | PASSED ||
+
+### Vector alignment (vec_align/test_vecalign)
+
+| Test name                   | Status | Reason |
+|-----------------------------|--------|--------|
+| vec_align_array             | FAILED | 64-bit parameter (long) |
+| vec_align_struct            | FAILED | 64-bit parameter (long) |
+| vec_align_packed_struct     | FAILED | 64-bit parameter (long) |
+| vec_align_struct_arr        | FAILED | 64-bit parameter (long) |
+| vec_align_packed_struct_arr | FAILED | 64-bit parameter (long) |
+
+
+### Vector step (vec_step/test_vecstep)
+corrupted double-linked list on exit/clean up
+| Test name         | Status | Reason |
+|-------------------|--------|--------|
+| step_type         | PASSED ||
+| step_var          | PASSED ||
+| step_typedef_type | PASSED ||
+| step_typedef_var  | PASSED ||
+
+### SPIR IR (spir/test_spir)
+Run with w32 option set
+
+| Test name                | Status | Reason |
+|--------------------------|--------|--------|
+| api                      | FAILED ||
+| api_double               | skipped ||
+| atomics                  | PASSED ||
+| basic                    | FAILED | "Invalid local type for memory area" for vstore_local (e.g. <16 x f32>*); "Memory copy with non-constant size is not yet supported" (async_copy_xxx errors); Unhandled value (literal 0) in code generator ("register - = register elem_num, bool 0 (setf)") (runs a lot of tests) |
+| basic_double             | skipped ||
+| commonfns                | PASSED ||
+| commonfns_double         | skipped ||
+| conversions              | FAILED | "LLVM ERROR: Unexpected end of file" (PASSED on emulator) (runs a lot of tests) |
+| conversions_double       | skipped ||
+| geometrics               | PASSED ||
+| geometrics_double        | skipped ||
+| half                     | FAILED | a lot of "Not normalized instruction found: xxx" for all vstore_half/vload_half |
+| half_double              | skipped ||
+| kernel_image_methods     | skipped ||
+| images_kernel_read_write | skipped ||
+| images_samplerlessRead   | skipped ||
+| integer_ops              | FAILED | SEGFAULT in integer_mad_sat_char3 (runs a lot of tests) |
+| math_brute_force         | FAILED | "Error parsing LLVM module: Corrupted bitcode!" in half_exp10_float8 |
+| math_brute_force_double  | skipped ||
+| printf                   | FAILED | "Not normalized instruction found" (printf function) |
+| profiling                | skipped ||
+| relationals              | FAILED | "Error parsing LLVM module: Corrupted bitcode!" in sample_test.relational_bitselect_ushort2 |
+| relationals_double       | skipped ||
+| select                   | PASSED ||
+| select_double            | skipped ||
+| vec_align                | PASSED ||
+| vec_align_double         | skipped ||
+| vec_step                 | PASSED ||
+| vec_step_double          | skipped ||
+| compile_and_link         | FAILED ||
+| sampler_enumeration      | skipped ||
+| enum_values              | skipped ||
+| kernel_attributes        | FAILED | "expected work_group_size_hint(64,1,1) attribute not found" |
+| binary_type              | FAILED | "binary type is 1 as opposed to 16609 which is the expected value" |

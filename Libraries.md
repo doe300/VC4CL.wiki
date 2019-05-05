@@ -14,6 +14,8 @@ Lists all (fully) working libraries, which have been tested in productive use.
 
   *NOTE: `double`, `half` and `integer` benchmarks not supported*
 
+*[sycl-gtx](https://github.com/ProGTX/sycl-gtx): Open-source implementation of SYCL 1.2
+
 ### Runs the tests
 Lists all libraries for which all OpenCL relevant test-cases run successfully. 
 
@@ -89,13 +91,11 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 * [libxcam](https://github.com/01org/libxcam): image quality improvement library
 
   *NOTE: requires DRM library*
-  
-* [sycl-gtx](https://github.com/ProGTX/sycl-gtx/): open SYCL implementation
 
-  *NOTE: passes some test cases, others hang GPU, fails to clean up some VC4CL objects*
 * [FFmpeg](https://github.com/FFmpeg/FFmpeg): multimedia codecs
 * [SyclParallelSTL](https://github.com/KhronosGroup/SyclParallelSTL): OpenCL based implementation of parallel STL C++ Technical Specification
 * [OpenCL test-suite](https://github.com/elhigu/opencl-testsuite)
+* [parallelSTL](https://github.com/KhronosGroup/SyclParallelSTL): Parallel STL implementation based on SYCL
 
 
 ### Won't work

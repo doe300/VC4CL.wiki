@@ -40,6 +40,10 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | cos | 4 | 2 | |
 | cosh | 4 | 2 | |
 | cospi | 4 | |
+| cross | impl.-defined | 0 |
+| degrees | 2 | 2 |
+| distance | impl.-defined | 4 |
+| dot | impl.-defined | 0 |
 | erfc | 16 | |
 | erf | 16 | 1 | |
 | exp | 4 | 1 | |
@@ -57,6 +61,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | frexp | 0 | |
 | hypot | 4 | |
 | ilogb | 0 | |
+| length | impl.-defined | 4 |
 | ldexp | correctly rounded | |
 | log | 4 | 4 |
 | log2 | 4 | |
@@ -64,25 +69,33 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | log1p | 4 | |
 | logb | 0 | |
 | mad | infinite | |
+| max | 0 | 0 |
 | maxmag | 0 | |
+| min | 0 | 0 |
 | minmag | 0 | |
+| mix | 0 | 0 |
 | modf | 0 | |
 | nan | 0 | |
 | nextafter | 0 | 0 |
+| normalize | impl.-defined | 7 |
 | pow | 16 | |
 | pown | 16 | |
 | powr | 16 | |
+| radians | 2 | 2 |
 | remainder | 0 | |
 | remquo | 0 | |
 | rint | correclty rounded | 0 |
 | rootn | 16 | |
 | round | correclty rounded | 0 |
 | rsqrt | 4 | 1 |
+| sign | 0 | 0 |
 | sin | 4 | 1 |
 | sincos | 4 (both) | 2 |
 | sinh | 4 | 2 |
 | sinpi | 4 | |
+| smoothstep | impl.-defined | |
 | sqrt | 4 | 1 |
+| step | 0 | 0 |
 | tan | 5 | |
 | tanh | 5 | |
 | tanpi | 6 | |
@@ -102,6 +115,9 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | half_sin | 8192 | |
 | half_sqrt | 8192 | |
 | half_tan | 8192 | |
+| fast_distance | impl.-defined | |
+| fast_length | impl.-defined | |
+| fast_normalize | impl.-defined | |
 | native_cos | impl.-defined | |
 | native_divide | impl.-defined | 8192 |
 | native_exp | impl.-defined | 8192 |

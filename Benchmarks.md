@@ -15,3 +15,4 @@ Run benchmarks, compare results to other devices
 * [Bullet benchmark](https://openbenchmarking.org/test/pts/bullet)
 * [chai](https://github.com/chai-benchmarks/chai)
 * [uCLbench](https://github.com/PeterTh/uCLbench): `buffer_bandwidth` succeeds, others fail in compilation/loading source code, `arith_speed` fails for some values (e.g. `inf`)
+* [OpenCL STREAM](https://github.com/jodavies/opencl-stream)

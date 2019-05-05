@@ -26,4 +26,5 @@ See also [[hardware limitations|Hardware]] and [[performance limitations|Perform
 
 * Supports modules (compilation units) with up to 1024 kernels, 8 MB of global data and 512 kB maximum stack-frame
 * Kernels support names with up to 1024 characters, 32 MB of code size and a maximum code offset of 128 MB (e.g. the last kernel starting at position 128 MB)
-* Parameters support a maximum of 64k characters for both parameter-name and type-name
+* Parameters support a maximum of 4k characters for both parameter-name and type-name
+* Parameters support types (i.e. structs) with up to 4KB of size

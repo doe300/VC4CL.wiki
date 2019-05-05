@@ -1,0 +1,174 @@
+\begin{figure}
+\resizebox{\textwidth}{!}{
+\begin{tikzpicture}
+\pgfplotsset{ybar stacked, xtick=data}
+\begin{axis}[
+	bar shift=-.5cm,
+	ylabel=GFLOPS,	% Label y-Achse
+	ymajorgrids = true,		% Linien y-Achse durchziehen
+	ymin = 0,
+	ymax = 5,
+	axis y line*=left,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xtick=\empty,	% Ein x-Achsen Tick pro Datensatz
+	legend style={legend columns=3, at={(0.5,-0.1)},anchor=north, /tikz/every even column/.append style={column sep=0.5cm}}	% Legendeneinträge nebeneinander anzeigen, unter der Grafik, Abstand zwischen den Einträgen
+]
+
+
+% Zeigt Legende aller Achsen kombiniert an
+\addlegendimage{ybar legend, orange, draw=orange, fill=orange}
+\addlegendimage{ybar legend, purple, draw=purple, fill=purple}
+\addlegendimage{ybar legend, violet, draw=violet, fill=violet}
+\addlegendentry{Pocl (values thanks to \href{https://www.raspberrypi.org/forums/viewtopic.php?f=67\&t=194952\&start=50\#p1274420}{@mogu})}
+\addlegendentry{VC4CL (without mutex lock)}
+\addlegendentry{VC4CL (with mutex lock)}
+
+\addplot[ybar, orange, draw=orange, fill=orange] coordinates {
+	(Floating point, 2.58)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+\addplot[ybar, orange, draw=orange, fill=orange!30] coordinates {
+	(Floating point, 0.89)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+\end{axis}
+
+\begin{axis}[
+	bar shift=+0cm,
+	ylabel={},
+	yticklabels={,,},			%Ticks verstecken
+	ytick=\empty,
+	ymin = 0,
+	ymax = 5,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xlabel={},
+	xtick= data % Ein x-Achsen Tick pro Datensatz
+]
+\addplot+[ybar, purple, draw=purple, fill=purple] coordinates {
+	(Floating point, 2.008) %1.80788)
+%	(Ganzzahltest, 0.0) +- (0.0, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+
+\addplot+[ybar, purple, draw=purple, fill=purple!30] coordinates {
+	(Floating point, 2.522) %2.20493)
+%	(Ganzzahltest, 0.0) +- (0.0, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+\end{axis}
+
+\begin{axis}[
+	bar shift=+.5cm,
+	ylabel={},
+	yticklabels={,,},			%Ticks verstecken
+	ytick=\empty,
+	ymin = 0,
+	ymax = 5,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xlabel={},
+	xtick=\empty % Ein x-Achsen Tick pro Datensatz
+]
+
+\addplot+[ybar, violet, draw=violet, fill=violet] coordinates {
+	(Floating point, 1.65262)
+%	(Ganzzahltest, 0.0) +- (0.0, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+
+\addplot+[ybar, violet, draw=violet, fill=violet!30] coordinates {
+	(Floating point, 1.96555)
+%	(Ganzzahltest, 0.0) +- (0.0, 0.0)
+	(Global bandwidth, 0.0)
+	(Transfer bandwidth, 0.0)
+};
+
+\end{axis}
+\begin{axis}[
+	bar shift=-.5cm,
+	ylabel=MB/s,	% Label y-Achse
+	ymin = 0,
+	ymax = 900,
+	axis y line*=right,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xtick=\empty % Ein x-Achsen Tick pro Datensatz
+]
+\addplot[ybar, orange, draw=orange, fill=orange] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 808)
+	(Transfer bandwidth, 717.5)
+};
+
+\addplot[ybar, orange, draw=orange, fill=orange!30] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 6)
+	(Transfer bandwidth, 5)
+};
+
+\end{axis}
+\begin{axis}[
+	bar shift=+0cm,
+	ylabel={},
+	yticklabels={,,},			%Ticks verstecken
+	ytick=\empty,
+	ymin = 0,
+	ymax = 900,
+	axis y line*=right,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xtick=\empty % Ein x-Achsen Tick pro Datensatz
+]
+
+\addplot+[ybar, purple, draw=purple, fill=purple] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 254)
+	(Transfer bandwidth, 577.5)
+};
+
+\addplot+[ybar, purple, draw=purple, fill=purple!30] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 256)
+	(Transfer bandwidth, 242.5)
+};
+
+\end{axis}
+\begin{axis}[
+	bar shift=+.5cm,
+	ylabel={},
+	yticklabels={,,},			%Ticks verstecken
+	ytick=\empty,
+	ymin = 0,
+	ymax = 900,
+	axis y line*=right,
+	symbolic x coords={Floating point, Global bandwidth, Transfer bandwidth},	% Symbole für x-Koordinaten
+	xtick=\empty % Ein x-Achsen Tick pro Datensatz
+]
+
+\addplot+[ybar, violet, draw=violet, fill=violet] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 213.02)
+	(Transfer bandwidth, 298.7)
+};
+
+\addplot+[ybar, violet, draw=violet, fill=violet!30] coordinates {
+	(Floating point, 0.0)
+%	(Ganzzahltest, 0.0)
+	(Global bandwidth, 200.882)
+	(Transfer bandwidth, 171.258)
+};
+
+\end{axis}
+\end{tikzpicture}}
+\label{fig:clpeakComparison}
+\caption{Comparison of results of the clpeak benchmark}
+\end{figure}
