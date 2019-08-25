@@ -36,14 +36,15 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | atanh | 5 |  |
 | cbrt | 4 | |
 | ceil | correctly rounded | 0 |
+| clamp | 0 | 0 |
 | copysign | 0 | 0 |
 | cos | 4 | 2 | |
 | cosh | 4 | 2 | |
 | cospi | 4 | |
-| cross | impl.-defined | 0 |
+| cross | 3 | 0 |
 | degrees | 2 | 2 |
 | distance | impl.-defined | 4 |
-| dot | impl.-defined | 0 |
+| dot | 2 * len(vector) - 1 | 0 |
 | erfc | 16 | |
 | erf | 16 | 1 | |
 | exp | 4 | 1 | |
@@ -61,7 +62,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | frexp | 0 | |
 | hypot | 4 | |
 | ilogb | 0 | |
-| length | impl.-defined | 4 |
+| length | 3 + 0.5 * ((0.5 * n) + (0.5 * (n - 1))) where n is len(vector) | 4 |
 | ldexp | correctly rounded | |
 | log | 4 | 4 |
 | log2 | 4 | |
@@ -73,11 +74,11 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | maxmag | 0 | |
 | min | 0 | 0 |
 | minmag | 0 | |
-| mix | 0 | 0 |
+| mix | absolute error of 1e-3 | 0 |
 | modf | 0 | |
 | nan | 0 | |
 | nextafter | 0 | 0 |
-| normalize | impl.-defined | 7 |
+| normalize | 2.5 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | 7 |
 | pow | 16 | |
 | pown | 16 | |
 | powr | 16 | |
@@ -93,7 +94,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | sincos | 4 (both) | 2 |
 | sinh | 4 | 2 |
 | sinpi | 4 | |
-| smoothstep | impl.-defined | |
+| smoothstep | absolute error of 1e-5 | |
 | sqrt | 4 | 1 |
 | step | 0 | 0 |
 | tan | 5 | |
@@ -115,9 +116,9 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | half_sin | 8192 | |
 | half_sqrt | 8192 | |
 | half_tan | 8192 | |
-| fast_distance | impl.-defined | |
-| fast_length | impl.-defined | |
-| fast_normalize | impl.-defined | |
+| fast_distance | 8192 + (1.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
+| fast_length | 8192 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
+| fast_normalize | 8192.5 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
 | native_cos | impl.-defined | |
 | native_divide | impl.-defined | 8192 |
 | native_exp | impl.-defined | 8192 |

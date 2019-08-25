@@ -83,25 +83,25 @@ Run with work-size of 8
 | enqueue_map_buffer                  | PASSED ||
 | enqueue_map_image                   | skipped ||
 | work_item_functions                 | PASSED ||
-| astype                              | FAILED | result value mismatch, same type-width only. compilation error (as_xxx "not normalized instruction found") |
+| astype                              | PASSED ||
 | async_copy_global_to_local          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
 | async_copy_local_to_global          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
 | async_strided_copy_global_to_local  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
 | async_strided_copy_local_to_global  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
-| prefetch                            | PASSED | *prefetch is no-op* |
+| prefetch                            | PASSED ||
 | kernel_call_kernel_function         | PASSED ||
 | host_numeric_constants              | PASSED ||
 | kernel_numeric_constants            | PASSED ||
-| kernel_limit_constants              | PASSED | *Skipping INFINITY and NAN tests on embedded device (INF/NAN not supported on this device)* |
+| kernel_limit_constants              | PASSED/FAILED | compilation error, *Skipping INFINITY and NAN tests on embedded device (INF/NAN not supported on this device)* |
 | kernel_preprocessor_macros          | PASSED ||
 | parameter_types                     | PASSED ||
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
 | vec_type_hint                       | PASSED ||
-| kernel_memory_alignment_local       | FAILED | Vector size 32 not aligned properly for parameter (actually is vector size 16, which is not checked for local/constant memory. Also, buffer itself is 4kB aligned...) |
+| kernel_memory_alignment_local       | PASSED ||
 | kernel_memory_alignment_global      | FAILED | Vector size 32 not aligned properly for parameter (... in test result check, the result data is ulong on host, but uint on device. Bug in test?) |
 | kernel_memory_alignment_constant    | FAILED | Vector size 32 not aligned properly for parameter |
 | kernel_memory_alignment_private     | PASSED ||
-| global_work_offsets                 | PASSED ||
+| global_work_offsets                 | FAILED ||
 | get_global_offset                   | PASSED ||
 
 
@@ -164,7 +164,7 @@ Run with work-size of 8
 | kernel_arg_changes                  | PASSED ||
 | kernel_arg_multi_setup_random       | PASSED ||
 | native_kernel                       | PASSED ||
-| create_context_from_type            | PASSED |
+| create_context_from_type            | PASSED ||
 | platform_extensions                 | PASSED ||
 | get_platform_ids                    | PASSED ||
 | bool_type                           | PASSED ||
@@ -174,7 +174,7 @@ Run with work-size of 8
 | retain_mem_object_single            | PASSED ||
 | retain_mem_object_multiple          | PASSED ||
 | min_data_type_align_size_alignment  | PASSED ||
-| mem_object_destructor_callback      | FAILED | wrong order, somehow there is an offset of 1 to the correct order (1 and 3 instead of 0 and 2) |
+| mem_object_destructor_callback      | PASSED ||
 | null_buffer_arg                     | FAILED | compilation error (long in kernel code) |
 | get_buffer_info                     | PASSED ||
 | get_image2d_info                    | skipped ||
@@ -200,7 +200,7 @@ Run with work-size of 8
 | get_program_info                                       | PASSED ||
 | large_compile                                          | PASSED ||
 | async_build                                            | PASSED | *not really run asynchronously* |
-| options_build_optimizations                            | FAILED | -werror fails (some warnings in compilation |
+| options_build_optimizations                            | FAILED | -werror fails (some warnings in compilation) |
 | options_build_macro                                    | PASSED ||
 | options_build_macro_existence                          | PASSED ||
 | options_include_directory                              | FAILED | include path not found |
@@ -262,8 +262,8 @@ Run with work-size of 8
 | minf            | PASSED ||
 | mix             | PASSED ||
 | radians         | FAILED | result value mismatch (ULP) |
-| step            | FAILED | float2 test failed |
-| stepf           | FAILED | float2 test failed |
+| step            | PASSED ||
+| stepf           | PASSED ||
 | smoothstep      | PASSED ||
 | smoothstepf     | PASSED ||
 | sign            | PASSED ||
@@ -292,17 +292,17 @@ Run with work-size of 8
 | relational_any                  | FAILED | compilation error for long tests |
 | relational_all                  | FAILED | compilation error for long tests |
 | relational_bitselect            | FAILED | compilation error for long tests |
-| relational_select_signed        | FAILED | value mismatch (for all types), compilation error for long tests |
-| relational_select_unsigned      | FAILED | value mismatch (for all types), compilation error for long tests |
-| relational_isequal              | FAILED | fails for NaN (does not recognize as equal) |
-| relational_isnotequal           | FAILED | fails for NaN (does not recognize as equal) |
-| relational_isgreater            | FAILED | fails for comparisons with NaN |
-| relational_isgreaterequal       | FAILED | fails for comparisons with NaN |
-| relational_isless               | FAILED | fails for comparisons with NaN |
-| relational_islessequal          | FAILED | fails for comparisons with NaN |
-| relational_islessgreater        | FAILED | fails for comparisons with NaN |
-| shuffle_copy                    | FAILED | value mismatch (uchar3 -> uchar3), runs long |
-| shuffle_function_call           | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4) |
+| relational_select_signed        | FAILED | compilation error for long tests |
+| relational_select_unsigned      | FAILED | compilation error for long tests |
+| relational_isequal              | PASSED ||
+| relational_isnotequal           | PASSED ||
+| relational_isgreater            | PASSED ||
+| relational_isgreaterequal       | PASSED ||
+| relational_isless               | PASSED ||
+| relational_islessequal          | PASSED ||
+| relational_islessgreater        | PASSED ||
+| shuffle_copy                    | FAILED | value mismatch (only uchar3 -> uchar3!), runs long |
+| shuffle_function_call           | FAILED | value mismatch (only uchar3 -> uchar3!), runs long |
 | shuffle_array_cast              | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4), register association error |
 | shuffle_built_in                | PASSED ||
 | shuffle_built_in_dual_input     | FAILED | value mismatch (char16 -> char2), compilation error (verification, writing to source of vector rotation in previous instruction)  |
@@ -408,7 +408,7 @@ Run with work-size of 8
 | out_of_order_event_enqueue_marker_multi_queue_multi_device         | skipped ||
 | out_of_order_event_enqueue_barrier_single_queue                    | skipped ||
 | waitlists                                                          | skipped ||
-| test_userevents                                                    | PASSED ||
+| test_userevents                                                    | FAILED | "clGetEventInfo 0 returned wrong status 0003 after unsuccessful user event" |
 | callbacks                                                          | PASSED ||
 | callbacks_simultaneous                                             | PASSED ||
 | userevents_multithreaded                                           | PASSED ||
@@ -617,16 +617,19 @@ PASSED
 not supported
 
 ### Select (select/test_select)
+Selection tests (e.g. select_short_short) seem to be a very good benchmark, since they highly utilize the QPU and TMU
+All tests run very long, since they test the whole range of possible values!
+
 | Test name            | Status | Reason |
 |----------------------|--------|--------|
-| select_uchar_uchar   | FAILED | result, value mismatch, vector 2 |
+| select_uchar_uchar   | FAILED | runs very very long (aborted after 45min) |
 | select_uchar_char    | FAILED | result, value mismatch, vector 2 |
 | select_char_uchar    | FAILED | result, value mismatch, vector 2 |
 | select_char_char     | FAILED | result, value mismatch, vector 3 |
-| select_ushort_ushort | FAILED | result, value mismatch, vector 2 |
+| select_ushort_ushort | FAILED | result, value mismatch, vector 2 at index 0 |
 | select_ushort_short  | FAILED | result, value mismatch, vector 2 |
 | select_short_ushort  | FAILED | result, value mismatch, vector 2 |
-| select_short_short   |        | runs very long, hangs? |
+| select_short_short   | FAILED | runs a lot longer than the other tests! result value mismatch for vector 1 at index 0x36300 (and value -1) |
 | select_uint_uint     | FAILED | result, value mismatch, vector 3 |
 | select_uint_int      | FAILED | result, value mismatch, vector 3 |
 | select_int_uint      | FAILED | result, value mismatch, vector 3 |

@@ -7,3 +7,4 @@
 * [nomaddo](https://github.com/nomaddo) for the CircleCI build, debian packaging, pushing me to read memory via TMU and many more improvements
 * [pierremoreau](https://github.com/pierremoreau) for adding partial linking to [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) allowing VC4C to link SPIR-V modules
 * [long-long-float](https://github.com/long-long-float) for various PRs and improvements to the VC4C compiler
+* [Andrew Duncan](https://github.com/AndrewFromMelbourne] for his very useful utility to [detect the Raspberry Pi model](https://github.com/AndrewFromMelbourne/raspberry_pi_revision)

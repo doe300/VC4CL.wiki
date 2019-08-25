@@ -9,6 +9,7 @@
 * L2 cache, separate instruction and uniform cache
 * 1 shared VPM
 * 6 TMU
+* 2 Threads per QPU
 
 
 ### QPU
@@ -70,3 +71,13 @@
 - reading RAM takes 9 to 20 instructions, depending on whether the data is read from TMU cache, L2 or RAM
 - two TMUs per slice, every QPU has access to both TMUs
 - automatically configured for QPU0 and QPU1 to use TMU0, QPU1 and QPU2 to use TMU1, can be disabled
+
+### Threads
+
+- 2 hardware threads per QPU
+- thread switching purely cooperative via signal
+- threaded program can only use registers 0-15 on both physical register files, registers 16-31 are the backup of the other thread
+- accumulators and flags are not automatically preserved on thread switch
+- programs need to be marked "threadable" via host-side control list
+- threading is only available for shader programs via Control Lists
+- TMU is shared across threads, e.g. a thread should only use half of the TMU queue and texture fetching is continued while after thread switch
