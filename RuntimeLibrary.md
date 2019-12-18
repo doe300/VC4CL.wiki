@@ -78,7 +78,7 @@ Since access to the memory (shared with the CPU), is always synchronized among a
 * **clReleaseProgram** - supported, releases program and all its resources automatically
 * **clBuildProgram** - only supported, when compiled with the VC4C compiler
 * **clCompileProgram** - only supported, when compiled with the VC4C compiler
-* **clLinkProgram** - only supported, when compiled with the VC4C compiler. **NOTE** linking of programs is only supported with the SPIR-V front-end of the VC4C compiler
+* **clLinkProgram** - only supported, when compiled with the VC4C compiler
 * **clUnloadPlatformCompiler** - supported, but no-op
 * **clGetProgramInfo** - supports all parameters specified in OpenCL 1.2
 * **clGetProgramBuildInfo** - supported
@@ -123,7 +123,7 @@ Since access to the memory (shared with the CPU), is always synchronized among a
 See [ICD loader specification](https://www.khronos.org/registry/OpenCL/extensions/khr/cl_khr_icd.txt) for details.
 
 * **clIcdGetPlatformIDsKHR** - supported, returns the 1 global platform
-* **clGetExtensionFunctionAddress** - supported, but there are no extension functions
+* **clGetExtensionFunctionAddress** - supported
 
 ### SPIR Binaries (cl_khr_spir)
 See [SPIR Binaries](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2-extensions.pdf#page=135) for details.

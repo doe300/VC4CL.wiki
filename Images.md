@@ -1,3 +1,5 @@
+NOTE: Images are NOT supported, this page simply lists possibly ways to access the different OpenCL image types!
+
 ### OpenCL supported image types
 
 List of all OpenCL 1.2 supported channel types and their allowed channel order types (OpenCL 1.2 specification, tables 5.6 and 5.7).

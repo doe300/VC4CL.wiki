@@ -20,7 +20,7 @@ See also [[hardware limitations|Hardware]] and [[performance limitations|Perform
 ## Compiler
 
 * The data-types `double` (`cl_khr_fp64`), `half` (`cl_khr_fp16`) and `long` are unsupported, since the VideoCore IV GPU only provides 32-bit instructions.
-* if the CLang used is updated, the PCH-file (target `vc4cl-stdlib`) needs to be rebuilt (see [here](https://github.com/doe300/VC4C/blob/master/Readme.md#known-issues)).
+* if the CLang used is updated, the PCH and modules file (target `vc4cl-stdlib`) need to be rebuilt (see [here](https://github.com/doe300/VC4C/blob/master/Readme.md#known-issues)).
 
 ## Machine code module
 

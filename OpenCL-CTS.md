@@ -1,4 +1,7 @@
-Lists all [OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS/tree/cl12_trunk) test-cases and their status of support. Entries without any status are still untested.
+Lists all
+[OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS/tree/cl12_trunk)
+test-cases and their status of support. Entries without any status are still
+untested.
 
 ### Computeinfo (computeinfo/computeinfo)
 PASSED
@@ -23,8 +26,8 @@ Run with work-size of 8
 | sizeof                              | PASSED | *skipped long, image, sampler* |
 | loop                                | PASSED ||
 | pointer_cast                        | PASSED ||
-| local_arg_def                       | FAILED | result value mismatch (PASSES on emulator) |
-| local_kernel_def                    | FAILED | result value mismatch (PASSES on emulator) |
+| local_arg_def                       | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
+| local_kernel_def                    | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
 | local_kernel_scope                  | FAILED | "Local max validation failed!" |
 | constant                            | FAILED ||
 | constant_source                     | PASSED ||
@@ -37,7 +40,7 @@ Run with work-size of 8
 | mri_one                             | skipped ||
 | mri_multiple                        | skipped ||
 | image_r8                            | skipped ||
-| barrier                             | FAILED ||
+| barrier                             | FAILED | (arithmetic overflow on emulator) |
 | int2float                           | PASSED ||
 | float2int                           | PASSED ||
 | imagereadwrite                      | skipped ||
@@ -84,15 +87,15 @@ Run with work-size of 8
 | enqueue_map_image                   | skipped ||
 | work_item_functions                 | PASSED ||
 | astype                              | PASSED ||
-| async_copy_global_to_local          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
-| async_copy_local_to_global          | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
-| async_strided_copy_global_to_local  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
-| async_strided_copy_local_to_global  | FAILED | compilation error ("filling dynamically sized memory is not yet implemented") |
+| async_copy_global_to_local          | PASSED ||
+| async_copy_local_to_global          | PASSED ||
+| async_strided_copy_global_to_local  | PASSED ||
+| async_strided_copy_local_to_global  | PASSED ||
 | prefetch                            | PASSED ||
 | kernel_call_kernel_function         | PASSED ||
 | host_numeric_constants              | PASSED ||
 | kernel_numeric_constants            | PASSED ||
-| kernel_limit_constants              | PASSED/FAILED | compilation error, *Skipping INFINITY and NAN tests on embedded device (INF/NAN not supported on this device)* |
+| kernel_limit_constants              | PASSED ||
 | kernel_preprocessor_macros          | PASSED ||
 | parameter_types                     | PASSED ||
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
@@ -155,7 +158,7 @@ Run with work-size of 8
 | min_max_address_bits                | PASSED ||
 | min_max_single_fp_config            | PASSED ||
 | min_max_double_fp_config            | PASSED ||
-| min_max_local_mem_size              | FAILED | CL_OUT_OF_RESOURCES | 
+| min_max_local_mem_size              | FAILED | CL_OUT_OF_RESOURCES |
 | min_max_kernel_preferred_work_group_size_multiple | PASSED ||
 | min_max_execution_capabilities      | PASSED ||
 | min_max_queue_properties            | PASSED ||
@@ -175,7 +178,7 @@ Run with work-size of 8
 | retain_mem_object_multiple          | PASSED ||
 | min_data_type_align_size_alignment  | PASSED ||
 | mem_object_destructor_callback      | PASSED ||
-| null_buffer_arg                     | FAILED | compilation error (long in kernel code) |
+| null_buffer_arg                     | PASSED ||
 | get_buffer_info                     | PASSED ||
 | get_image2d_info                    | skipped ||
 | get_image3d_info                    | skipped ||
@@ -199,7 +202,7 @@ Run with work-size of 8
 | get_program_build_info                                 | PASSED ||
 | get_program_info                                       | PASSED ||
 | large_compile                                          | PASSED ||
-| async_build                                            | PASSED | *not really run asynchronously* |
+| async_build                                            | PASSED ||
 | options_build_optimizations                            | FAILED | -werror fails (some warnings in compilation) |
 | options_build_macro                                    | PASSED ||
 | options_build_macro_existence                          | PASSED ||
@@ -207,7 +210,7 @@ Run with work-size of 8
 | options_denorm_cache                                   | PASSED ||
 | preprocessor_define_udef                               | PASSED ||
 | preprocessor_include                                   | FAILED | include path not found, wrong relative directory |
-| preprocessor_line_error                                | FAILED | wrong status returned? |
+| preprocessor_line_error                                | PASSED ||
 | preprocessor_pragma                                    | PASSED ||
 | compiler_defines_for_extensions                        | PASSED ||
 | image_macro                                            | PASSED ||
@@ -217,30 +220,30 @@ Run with work-size of 8
 | simple_compile_with_callback                           | PASSED ||
 | simple_embedded_header_compile                         | PASSED ||
 | simple_link_only                                       | PASSED ||
-| two_file_regular_variable_access                       | FAILED | "Unable to compile a program that tries to access a regular variable!" |
-| two_file_regular_struct_access                         | FAILED | "Unable to compile a program that tries to access a regular struct!" |
-| two_file_regular_function_access                       | FAILED | "Unable to compile a program that tries to access a regular function!" |
+| two_file_regular_variable_access                       | PASSED ||
+| two_file_regular_struct_access                         | PASSED ||
+| two_file_regular_function_access                       | PASSED ||
 | simple_link_with_callback                              | PASSED ||
-| simple_embedded_header_link                            | FAILED | compilation error |
+| simple_embedded_header_link                            | PASSED ||
 | execute_after_simple_compile_and_link                  | PASSED ||
 | execute_after_simple_compile_and_link_no_device_info   | PASSED ||
 | execute_after_simple_compile_and_link_with_defines     | PASSED ||
 | execute_after_simple_compile_and_link_with_callbacks   | PASSED ||
 | execute_after_simple_library_with_link                 | FAILED | "unable to create an executable from a binary and a library" |
-| execute_after_two_file_link                            | FAILED ||
-| execute_after_embedded_header_link                     | FAILED | Unable to compile a simple program with embedded header! (CL_COMPILER_NOT_AVAILABLE) |
-| execute_after_included_header_link                     | FAILED | "Unable to create directory foo!" |
+| execute_after_two_file_link                            | PASSED ||
+| execute_after_embedded_header_link                     | PASSED ||
+| execute_after_included_header_link                     | PASSED ||
 | execute_after_serialize_reload_object                  | PASSED ||
 | execute_after_serialize_reload_library                 | FAILED | "unable to create an executable from a binary and a library" |
 | simple_library_only                                    | PASSED ||
 | simple_library_with_callback                           | PASSED ||
 | simple_library_with_link                               | FAILED ||
-| two_file_link                                          | FAILED ||
+| two_file_link                                          | PASSED ||
 | multi_file_libraries                                   | FAILED ||
 | multiple_files                                         | FAILED ||
 | multiple_libraries                                     | FAILED ||
 | multiple_files_multiple_libraries                      | FAILED ||
-| multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
+| multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILE_PROGRAM_FAILURE), uses include path with subdirectories |
 | program_binary_type                                    | FAILED | "unable to create an executable from a binary and a library" |
 | compile_and_link_status_options_log                    | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
 
@@ -251,7 +254,7 @@ Run with work-size of 8
 | Test name       | Status | Reason |
 |-----------------|--------|--------|
 | clamp           | PASSED ||
-| degrees         | FAILED | result value mismatch (ULP) |
+| degrees         | PASSED | *issues messages for mismatches, even if < the limit of 2 ULP, but still passes* |
 | fmax            | PASSED ||
 | fmaxf           | PASSED ||
 | fmin            | PASSED ||
@@ -261,7 +264,7 @@ Run with work-size of 8
 | min             | PASSED ||
 | minf            | PASSED ||
 | mix             | PASSED ||
-| radians         | FAILED | result value mismatch (ULP) |
+| radians         | PASSED | *issues messages for mismatches, even if < the limit of 2 ULP, but still passes* |
 | step            | PASSED ||
 | stepf           | PASSED ||
 | smoothstep      | PASSED ||
@@ -278,12 +281,12 @@ Run with work-size of 8
 | geom_dot              | PASSED ||
 | geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
 | geom_fast_distance    | PASSED ||
-| geom_length           | FAILED | value mismatch |
+| geom_length           | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
 | geom_fast_length      | PASSED ||
 | geom_normalize        | PASSED ||
 | geom_fast_normalize   | PASSED ||
 
- 
+
 ### Relationals (relationals/test_relationals)
 Run with work-size of 8
 
@@ -309,23 +312,23 @@ Run with work-size of 8
 
 ### Thread Dimensions (thread_dimensions/test_thread_dimensions)
 Run with work-size of 8
+NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 2.0+)
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| quick_1d_explicit_local         | FAILED | error in CTS source, identifier final_x_size is split up (final_x_    size) |
-| quick_2d_explicit_local
-| quick_3d_explicit_local
-| quick_1d_implicit_local
-| quick_2d_implicit_local
-| quick_3d_implicit_local
+| quick_1d_explicit_local         | FAILED | *runs a lot of work-items* |
+| quick_2d_explicit_local         | FAILED ||
+| quick_3d_explicit_local         | FAILED ||
+| quick_1d_implicit_local         | PASSED ||
+| quick_2d_implicit_local         | FAILED ||
+| quick_3d_implicit_local         | FAILED ||
 | full_1d_explicit_local
 | full_2d_explicit_local
 | full_3d_explicit_local
 | full_1d_implicit_local
 | full_2d_implicit_local
 | full_3d_implicit_local
-		
-		
+
 ### Atomics (atomics/test_atomics)
 
 | Test name                       | Status | Reason |
@@ -408,7 +411,7 @@ Run with work-size of 8
 | out_of_order_event_enqueue_marker_multi_queue_multi_device         | skipped ||
 | out_of_order_event_enqueue_barrier_single_queue                    | skipped ||
 | waitlists                                                          | skipped ||
-| test_userevents                                                    | FAILED | "clGetEventInfo 0 returned wrong status 0003 after unsuccessful user event" |
+| test_userevents                                                    | FAILED | "clGetEventInfo 0 returned wrong status before user event" + hangs right after! |
 | callbacks                                                          | PASSED ||
 | callbacks_simultaneous                                             | PASSED ||
 | userevents_multithreaded                                           | PASSED ||
@@ -422,7 +425,7 @@ Run with work-size of 8
 
 
 ### Printf (printf/test_printf)
-Not supported 
+Not supported
 
 ### Buffers (buffers/test_buffers)
 Run with work-size of 8
@@ -433,7 +436,7 @@ Run with work-size of 8
 | buffer_read_async_uint                  | PASSED ||
 | buffer_read_async_long                  | skipped ||
 | buffer_read_async_ulong                 | skipped ||
-| buffer_read_async_short                 | PASSED || 
+| buffer_read_async_short                 | PASSED ||
 | buffer_read_async_ushort                | PASSED ||
 | buffer_read_async_char                  | PASSED ||
 | buffer_read_async_uchar                 | PASSED ||
@@ -488,8 +491,8 @@ Run with work-size of 8
 | buffer_write_float                      | PASSED ||
 | buffer_write_half                       | not implemented ||
 | buffer_write_long                       | skipped ||
-| buffer_write_ulong                      | skipped || 
-| buffer_write_struct                     | PASSED || 
+| buffer_write_ulong                      | skipped ||
+| buffer_write_struct                     | PASSED ||
 | buffer_write_async_int                  | PASSED ||
 | buffer_write_async_uint                 | PASSED ||
 | buffer_write_async_short                | PASSED ||
@@ -499,18 +502,18 @@ Run with work-size of 8
 | buffer_write_async_float                | PASSED ||
 | buffer_write_async_long                 | skipped ||
 | buffer_write_async_ulong                | skipped ||
-| buffer_copy                             | PASSED || 
+| buffer_copy                             | PASSED ||
 | buffer_partial_copy                     | PASSED ||
 | mem_read_write_flags                    | PASSED ||
 | mem_write_only_flags                    | PASSED ||
 | mem_read_only_flags                     | PASSED ||
 | mem_copy_host_flags                     | PASSED ||
 | mem_alloc_ref_flags                     | not implemented |
-| array_info_size                         | PASSED || 
-| sub_buffers_read_write                  | FAILED | compilation error, "Validation failure outside of a sub-buffer! (Shouldn't be possible, but it happened" *runs VERY long* |
+| array_info_size                         | PASSED ||
+| sub_buffers_read_write                  | FAILED | "Validation failure outside of a sub-buffer! (Shouldn't be possible, but it happened" |
 | sub_buffers_read_write_dual_devices     | skipped ||
-| sub_buffers_overlapping                 | FAILED | validation failed |
-| buffer_fill_int                         | PASSED || 
+| sub_buffers_overlapping                 | FAILED | CL_OUT_OF_RESOURCES |
+| buffer_fill_int                         | PASSED ||
 | buffer_fill_uint                        | PASSED ||
 | buffer_fill_short                       | PASSED ||
 | buffer_fill_ushort                      | PASSED ||
@@ -518,7 +521,7 @@ Run with work-size of 8
 | buffer_fill_uchar                       | PASSED ||
 | buffer_fill_long                        | skipped ||
 | buffer_fill_ulong                       | skipped ||
-| buffer_fill_float                       | PASSED || 
+| buffer_fill_float                       | PASSED ||
 | buffer_fill_struct                      | PASSED ||
 | buffer_migrate                          | PASSED ||
 | image_migrate                           | skipped ||
@@ -576,9 +579,9 @@ SKIPPED
 | Test name                          | Status | Reason |
 |------------------------------------|--------|--------|
 | test_mem_host_read_only_buffer     | PASSED ||
-| test_mem_host_read_only_subbuffer  | FAILED ||
-| test_mem_host_write_only_buffer    | SEGFAULT ||
-| test_mem_host_write_only_subbuffer | SEGFAULT ||
+| test_mem_host_read_only_subbuffer  | PASSED ||
+| test_mem_host_write_only_buffer    | PASSED ||
+| test_mem_host_write_only_subbuffer | PASSED ||
 | test_mem_host_no_access_buffer     | PASSED ||
 | test_mem_host_no_access_subbuffer  | PASSED ||
 | test_mem_host_read_only_image      | SKIPPED ||
@@ -587,7 +590,7 @@ SKIPPED
 
 
 ### Headers (cl_typen) (headers/test_headers)
-??
+PASSED
 
 ### Headers (cl.h standalone) (headers/test_cl_h)
 PASSED
@@ -617,8 +620,9 @@ PASSED
 not supported
 
 ### Select (select/test_select)
-Selection tests (e.g. select_short_short) seem to be a very good benchmark, since they highly utilize the QPU and TMU
-All tests run very long, since they test the whole range of possible values!
+Selection tests (e.g. select_short_short) seem to be a very good benchmark,
+since they highly utilize the QPU and TMU. All tests run very long, since they
+test the whole range of possible values!
 
 | Test name            | Status | Reason |
 |----------------------|--------|--------|
@@ -642,8 +646,9 @@ PASSED
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| -l (link check only)            | crashes | corrupted doubly-linked list, preventSleep not supported |
+| -l (link check only)            | crashes | race condition changing logger for multi-threaded runs (disable with -m), emulator uses huge amounts of memory for "fma" test, native runs long/hangs on ldexp test *preventSleep not supported* |
 | -w (Wimpy mode, only check few) | crashes | corrupted doubly-linked list, preventSleep not supported |
+| (full)                          ||
 
 ### Integer Ops (integer_ops/test_integer_ops)
 
@@ -770,11 +775,11 @@ SKIPPED
 
 | Test name                   | Status | Reason |
 |-----------------------------|--------|--------|
-| vec_align_array             | FAILED | 64-bit parameter (long) |
-| vec_align_struct            | FAILED | 64-bit parameter (long) |
-| vec_align_packed_struct     | FAILED | 64-bit parameter (long) |
-| vec_align_struct_arr        | FAILED | 64-bit parameter (long) |
-| vec_align_packed_struct_arr | FAILED | 64-bit parameter (long) |
+| vec_align_array             | PASSED | *runs long* |
+| vec_align_struct            | FAILED | *runs very long* |
+| vec_align_packed_struct     | FAILED | *runs very long* |
+| vec_align_struct_arr        | FAILED | *runs very long* |
+| vec_align_packed_struct_arr | FAILED | TODO retest, clCreateArray failed for output, 64-bit parameter (long) |
 
 
 ### Vector step (vec_step/test_vecstep)
