@@ -1,5 +1,22 @@
 ### Rounding modes
-**TODO** how does the VideoCore IV round?? Test for not representable floating-point numbers
+The floating point operations of the VideoCore IV QPU processors round using the IEEE 754 rount-to-zero rounding mode.
+The rounding mode corresponds with the OpenCL `CL_FP_ROUND_TO_ZERO` mode and is allowed as only supported rounding mode for OpenCL 1.2 embedded profiles.
+[[Source]](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2.pdf#page=352)
+
+**NOTE: The CPU uses the IEEE 754 round-to-nearest-even rounding mode, which means that the results for a CPU and GPU floating-point operation
+might not match!** To be exact, the result of the GPU operation is either the same or 1 ULP closer to zero as the result of the corresponding CPU operation.
+
+As an example, consider this calculation: `358.6662292480469 - 3.0502657890319824`:
+
+| Calculation | Rounding mode         | Result            | Bit-cast integer |
+|-------------|-----------------------|-------------------|------------------|
+| "Exact"     | double precision      | 355.6159634590149 |                  |
+| CPU         | round-to-nearest-even | 355.615966796875  | 0x43b1ced8       |
+| GPU         | round-to-zero         | 355.6159362792969 | 0x43b1ced7       |
+
+Neither of those results match the "exact" one, but both are "the closest value that can be represented" with single-precision floating point values using
+the corresponding rounding modes. Using the bit-cast integer representation, the difference of exactly 1 digit (corresponding to 1 ULP in floating-point)
+can be seen clearly.
 
 ### Inf, NaN, Denormals
 * Inf is supported (at least by SFU)
@@ -13,14 +30,15 @@
 
 [[Source]](https://www.khronos.org/registry/OpenCL/specs/opencl-1.2.pdf#page=319)
 
-The relative ULP is 2<sup>-24</sup> &approx; 5.96e<sup>-08</sup> [[1]](https://en.wikipedia.org/wiki/Machine_epsilon) for single-precision floating-point values.
+The relative ULP is 2<sup>-23</sup> &approx; 1.19e<sup>-07</sup> [[1]](https://en.wikipedia.org/wiki/Machine_epsilon) for single-precision floating-point values.
 So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2]](https://en.wikipedia.org/wiki/Single-precision_floating-point_format).
 
 ### Built-in Functions
 | Function	 | Allowed (in ULP) | Maximal error |
 |------------|------------------|---------------|
-| x + y | correctly rounded | 0 |
-| x - y | correctly rounded | 0 |
+| x + y | correctly rounded (round-to-zero) | 0 |
+| x - y | correctly rounded (round-to-zero) | 0 |
+| x * y | correctly rounded (round-to-zero) | 0 |
 | 1.0 / x | 3 | |
 | x / y | 3 | |
 | acos | 4 | |
@@ -43,7 +61,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | cospi | 4 | |
 | cross | 3 | 0 |
 | degrees | 2 | 2 |
-| distance | impl.-defined | 4 |
+| distance | 5.5 + 2 * len(vector) | 4 |
 | dot | 2 * len(vector) - 1 | 0 |
 | erfc | 16 | |
 | erf | 16 | 1 | |
@@ -62,7 +80,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | frexp | 0 | |
 | hypot | 4 | |
 | ilogb | 0 | |
-| length | 3 + 0.5 * ((0.5 * n) + (0.5 * (n - 1))) where n is len(vector) | 4 |
+| length | 5.5 + len(vector) | 4 |
 | ldexp | correctly rounded | |
 | log | 4 | 4 |
 | log2 | 4 | |
@@ -78,7 +96,7 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | modf | 0 | |
 | nan | 0 | |
 | nextafter | 0 | 0 |
-| normalize | 2.5 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | 7 |
+| normalize | 4.5 + len(vector) | 7 |
 | pow | 16 | |
 | pown | 16 | |
 | powr | 16 | |
@@ -116,9 +134,9 @@ So e.g. nextafter(1, 2) will return 1 + 2<sup>-23</sup> &approx; 1.000000119 [[2
 | half_sin | 8192 | |
 | half_sqrt | 8192 | |
 | half_tan | 8192 | |
-| fast_distance | 8192 + (1.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
-| fast_length | 8192 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
-| fast_normalize | 8192.5 + (0.5 * n) + (0.5 * (n - 1)) where n is len(vector) | |
+| fast_distance | 8192 + 2 * len(vector) | |
+| fast_length | 8192 + len(vector) | |
+| fast_normalize | 8192 + len(vector) | |
 | native_cos | impl.-defined | |
 | native_divide | impl.-defined | 8192 |
 | native_exp | impl.-defined | 8192 |

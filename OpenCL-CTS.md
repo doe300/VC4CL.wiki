@@ -1,10 +1,11 @@
-Lists all
-[OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS/tree/cl12_trunk)
-test-cases and their status of support. Entries without any status are still
-untested.
+Lists all [OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS) test-cases and their status of support.
+Entries without any status are still untested.
 
 ### Computeinfo (computeinfo/computeinfo)
-PASSED
+| Test name            | Status | Reason |
+|----------------------|--------|--------|
+| computeinfo          | PASSED ||
+| extended_versioning  | PASSED ||
 
 ### Basic (basic/test_basic)
 Run with work-size of 8
@@ -21,7 +22,7 @@ Run with work-size of 8
 | intmath_long                        | skipped ||
 | intmath_long2                       | skipped ||
 | intmath_long4                       | skipped ||
-| hiloeo                              | FAILED | long tests (takes some time) |
+| hiloeo                              | PASSED | *skipped long tests* |
 | if                                  | PASSED ||
 | sizeof                              | PASSED | *skipped long, image, sampler* |
 | loop                                | PASSED ||
@@ -29,7 +30,7 @@ Run with work-size of 8
 | local_arg_def                       | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
 | local_kernel_def                    | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
 | local_kernel_scope                  | FAILED | "Local max validation failed!" |
-| constant                            | FAILED ||
+| constant                            | PASSED ||
 | constant_source                     | PASSED ||
 | readimage                           | skipped ||
 | readimage_int16                     | skipped ||
@@ -41,6 +42,7 @@ Run with work-size of 8
 | mri_multiple                        | skipped ||
 | image_r8                            | skipped ||
 | barrier                             | FAILED | (arithmetic overflow on emulator) |
+| wg_barrier                          | PASSED ||
 | int2float                           | PASSED ||
 | float2int                           | PASSED ||
 | imagereadwrite                      | skipped ||
@@ -101,11 +103,22 @@ Run with work-size of 8
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
 | vec_type_hint                       | PASSED ||
 | kernel_memory_alignment_local       | PASSED ||
-| kernel_memory_alignment_global      | FAILED | Vector size 32 not aligned properly for parameter (... in test result check, the result data is ulong on host, but uint on device. Bug in test?) |
-| kernel_memory_alignment_constant    | FAILED | Vector size 32 not aligned properly for parameter |
+| kernel_memory_alignment_global      | PASSED ||
+| kernel_memory_alignment_constant    | PASSED ||
 | kernel_memory_alignment_private     | PASSED ||
-| global_work_offsets                 | FAILED ||
+| progvar_prog_scope_misc             | skipped ||
+| progvar_prog_scope_uninit           | skipped ||
+| progvar_prog_scope_init             | skipped ||
+| progvar_func_scope                  | skipped ||
+| global_work_offsets                 | PASSED ||
 | get_global_offset                   | PASSED ||
+| global_linear_id                    | skipped ||
+| local_linear_id                     | skipped ||
+| enqueued_local_size                 | skipped ||
+| simple_read_image_pitch             | skipped ||
+| simple_write_image_pitch            | skipped ||
+| get_linear_ids                      | skipped ||
+| rw_image_access_qualifier           | skipped ||
 
 
 ### API (api/test_api)
@@ -115,7 +128,9 @@ Run with work-size of 8
 |-------------------------------------|--------|--------|
 | get_platform_info                   | PASSED ||
 | get_sampler_info                    | skipped ||
-| get_command_queue_info              | PASSED ||
+| get_sampler_info_compatibility      | skipped ||
+| get_command_queue_info              | skipped ||
+| get_command_queue_info_compatibility| PASSED ||
 | get_context_info                    | PASSED ||
 | get_device_info                     | PASSED ||
 | enqueue_task                        | PASSED ||
@@ -129,7 +144,8 @@ Run with work-size of 8
 | load_two_kernels_in_one             | PASSED ||
 | load_two_kernels_manually           | PASSED ||
 | get_program_info_kernel_names       | PASSED ||
-| get_kernel_arg_info                 | PASSED ||
+| get_kernel_arg_info                 | FAILED | "ERROR: Bad type qualifier, kernel: "private_const_vector16_d", argument number: 6, expected "0x0", got "0x1"" |
+| get_kernel_arg_info_compatibility   | FAILED | "ERROR: Bad type qualifier, kernel: "private_const_vector16_d", argument number: 6, expected "0x0", got "0x1"" |
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
 | execute_kernel_local_sizes          | PASSED ||
@@ -176,6 +192,7 @@ Run with work-size of 8
 | retain_queue_multiple               | PASSED ||
 | retain_mem_object_single            | PASSED ||
 | retain_mem_object_multiple          | PASSED ||
+| retain_mem_object_set_kernel_arg    | PASSED ||
 | min_data_type_align_size_alignment  | PASSED ||
 | mem_object_destructor_callback      | PASSED ||
 | null_buffer_arg                     | PASSED ||
@@ -185,6 +202,11 @@ Run with work-size of 8
 | get_image1d_info                    | skipped ||
 | get_image1d_array_info              | skipped ||
 | get_image2d_array_info              | skipped ||
+| queue_hint                          | PASSED ||
+| queue_properties                    | PASSED ||
+| sub_group_dispatch                  | skipped ||
+| clone_kernel                        | skipped ||
+| zero_sized_enqueue                  | skipped ||
 
 
 ### Compiler (compiler/test_compiler)
@@ -203,13 +225,13 @@ Run with work-size of 8
 | get_program_info                                       | PASSED ||
 | large_compile                                          | PASSED ||
 | async_build                                            | PASSED ||
-| options_build_optimizations                            | FAILED | -werror fails (some warnings in compilation) |
+| options_build_optimizations                            | PASSED ||
 | options_build_macro                                    | PASSED ||
 | options_build_macro_existence                          | PASSED ||
-| options_include_directory                              | FAILED | include path not found |
+| options_include_directory                              | PASSED ||
 | options_denorm_cache                                   | PASSED ||
 | preprocessor_define_udef                               | PASSED ||
-| preprocessor_include                                   | FAILED | include path not found, wrong relative directory |
+| preprocessor_include                                   | PASSED ||
 | preprocessor_line_error                                | PASSED ||
 | preprocessor_pragma                                    | PASSED ||
 | compiler_defines_for_extensions                        | PASSED ||
@@ -229,24 +251,24 @@ Run with work-size of 8
 | execute_after_simple_compile_and_link_no_device_info   | PASSED ||
 | execute_after_simple_compile_and_link_with_defines     | PASSED ||
 | execute_after_simple_compile_and_link_with_callbacks   | PASSED ||
-| execute_after_simple_library_with_link                 | FAILED | "unable to create an executable from a binary and a library" |
+| execute_after_simple_library_with_link                 | PASSED ||
 | execute_after_two_file_link                            | PASSED ||
 | execute_after_embedded_header_link                     | PASSED ||
 | execute_after_included_header_link                     | PASSED ||
 | execute_after_serialize_reload_object                  | PASSED ||
-| execute_after_serialize_reload_library                 | FAILED | "unable to create an executable from a binary and a library" |
+| execute_after_serialize_reload_library                 | PASSED ||
 | simple_library_only                                    | PASSED ||
 | simple_library_with_callback                           | PASSED ||
-| simple_library_with_link                               | FAILED ||
+| simple_library_with_link                               | PASSED ||
 | two_file_link                                          | PASSED ||
-| multi_file_libraries                                   | FAILED ||
-| multiple_files                                         | FAILED ||
+| multi_file_libraries                                   | FAILED | hangs/deadlock at 128? in clLinkProgram?! |
+| multiple_files                                         | FAILED | hangs/deadlock at 128? |
 | multiple_libraries                                     | FAILED ||
 | multiple_files_multiple_libraries                      | FAILED ||
 | multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILE_PROGRAM_FAILURE), uses include path with subdirectories |
-| program_binary_type                                    | FAILED | "unable to create an executable from a binary and a library" |
-| compile_and_link_status_options_log                    | FAILED | Unable to compile a simple program! (CL_COMPILER_NOT_AVAILABLE) |
-
+| program_binary_type                                    | FAILED | serialized CL_PROGRAM_BINARY_TYPE_LIBRARY is not deserialized as such |
+| compile_and_link_status_options_log                    | FAILED | hangs/deadlock? |
+| pragma_unroll                                          | skipped | *OpenCL 2.0 feature* |
 
 ### Common Functions (commonfns/test_commonfns)
 Run with work-size of 8
@@ -277,9 +299,9 @@ Run with work-size of 8
 
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
-| geom_cross            | PASSED ||
+| geom_cross            | FAILED | "Creating output array failed!" with 64MB GPU memory, tries to allocate multiple 16MB buffers |
 | geom_dot              | PASSED ||
-| geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
+| geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for first vector very large and second vector zero) |
 | geom_fast_distance    | PASSED ||
 | geom_length           | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
 | geom_fast_length      | PASSED ||
@@ -292,11 +314,11 @@ Run with work-size of 8
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| relational_any                  | FAILED | compilation error for long tests |
-| relational_all                  | FAILED | compilation error for long tests |
-| relational_bitselect            | FAILED | compilation error for long tests |
-| relational_select_signed        | FAILED | compilation error for long tests |
-| relational_select_unsigned      | FAILED | compilation error for long tests |
+| relational_any                  | PASSED ||
+| relational_all                  | PASSED ||
+| relational_bitselect            | PASSED ||
+| relational_select_signed        | PASSED ||
+| relational_select_unsigned      | FAILED | result mismatch (uint vectors) |
 | relational_isequal              | PASSED ||
 | relational_isnotequal           | PASSED ||
 | relational_isgreater            | PASSED ||
@@ -304,7 +326,7 @@ Run with work-size of 8
 | relational_isless               | PASSED ||
 | relational_islessequal          | PASSED ||
 | relational_islessgreater        | PASSED ||
-| shuffle_copy                    | FAILED | value mismatch (only uchar3 -> uchar3!), runs long |
+| shuffle_copy                    | FAILED | compilation error (uchar3 -> uchar3, uchar4 -> uchar4, etc.!), runs long |
 | shuffle_function_call           | FAILED | value mismatch (only uchar3 -> uchar3!), runs long |
 | shuffle_array_cast              | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4), register association error |
 | shuffle_built_in                | PASSED ||
@@ -313,6 +335,7 @@ Run with work-size of 8
 ### Thread Dimensions (thread_dimensions/test_thread_dimensions)
 Run with work-size of 8
 NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 2.0+)
+NOTE: Skips some tests for not finding "cl_khr_global_int32_base_atomics" device extension, but it is reported and correctly found by other tests ...
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
@@ -330,6 +353,7 @@ NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 
 | full_3d_implicit_local
 
 ### Atomics (atomics/test_atomics)
+NOTE: Skips some tests for not finding "cl_khr_global_int32_base_atomics" device extension, but it is reported and correctly found by other tests ...
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
@@ -346,6 +370,9 @@ NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 
 | atomic_xor                      | PASSED ||
 | atomic_add_index                | PASSED ||
 | atomic_add_index_bin            | PASSED ||
+
+### C11 Atomics (c11_atomics/test_c11_atomics)
+SKIPPED, OpenCL 2.0 feature
 
 ### Profiling (profiling/test_profiling)
 
@@ -417,7 +444,7 @@ NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 
 | userevents_multithreaded                                           | PASSED ||
 
 ### Allocations (allocations/test_allocations)
-
+NOTE: Hangs/Fails afterwards with terminate
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
 | single 5 all                    | PASSED ||
@@ -512,7 +539,7 @@ Run with work-size of 8
 | array_info_size                         | PASSED ||
 | sub_buffers_read_write                  | FAILED | "Validation failure outside of a sub-buffer! (Shouldn't be possible, but it happened" |
 | sub_buffers_read_write_dual_devices     | skipped ||
-| sub_buffers_overlapping                 | FAILED | CL_OUT_OF_RESOURCES |
+| sub_buffers_overlapping                 | PASSED ||
 | buffer_fill_int                         | PASSED ||
 | buffer_fill_uint                        | PASSED ||
 | buffer_fill_short                       | PASSED ||
@@ -588,41 +615,11 @@ SKIPPED
 | test_mem_host_write_only_image     | SKIPPED ||
 | test_mem_host_no_access_image      | SKIPPED ||
 
-
-### Headers (cl_typen) (headers/test_headers)
-PASSED
-
-### Headers (cl.h standalone) (headers/test_cl_h)
-PASSED
-
-### Headers (cl_platform.h standalone) (headers/test_cl_platform_h)
-PASSED
-
-### Headers (cl_gl.h standalone) (headers/test_cl_gl_h)
-PASSED (not supported)
-
-### Headers (opencl.h standalone) (headers/test_opencl_h)
-PASSED
-
-### Headers (cl.h standalone C99) (headers/test_cl_h_c99)
-PASSED
-
-### Headers (cl_platform.h standalone C99) (headers/test_cl_platform_h_c99)
-PASSED
-
-### Headers (cl_gl.h standalone C99) (headers/test_cl_gl_h_c99)
-PASSED (not supported)
-
-### Headers (opencl.h standalone C99) (headers/test_opencl_h_c99)
-PASSED
-
-### OpenCL-GL Sharing (gl/test_gl)
-not supported
-
 ### Select (select/test_select)
 Selection tests (e.g. select_short_short) seem to be a very good benchmark,
 since they highly utilize the QPU and TMU. All tests run very long, since they
 test the whole range of possible values!
+NOTE: Completely hangs, so not even the reboot command works anymore!
 
 | Test name            | Status | Reason |
 |----------------------|--------|--------|
@@ -638,9 +635,35 @@ test the whole range of possible values!
 | select_uint_int      | FAILED | result, value mismatch, vector 3 |
 | select_int_uint      | FAILED | result, value mismatch, vector 3 |
 | select_int_int       | FAILED | result, value mismatch, vector 3 |
+| select_float_uint    |
+| select_float_int     |
+| select_ulong_ulong   |
+| select_ulong_long    |
+| select_long_ulong    |
+| select_long_long     |
+| select_double_ulong  |
+| select_double_long   |
+
 
 ### Contractions (contractions/contractions)
-PASSED
+| Test name             | Status | Reason |
+|-----------------------|--------|--------|
+| contractions_float_0  | PASSED ||
+| contractions_float_1  | PASSED ||
+| contractions_float_2  | PASSED ||
+| contractions_float_3  | PASSED ||
+| contractions_float_4  | PASSED ||
+| contractions_float_5  | PASSED ||
+| contractions_float_6  | PASSED ||
+| contractions_float_7  | PASSED ||
+| contractions_double_0 | skipped ||
+| contractions_double_1 | skipped ||
+| contractions_double_2 | skipped ||
+| contractions_double_3 | skipped ||
+| contractions_double_4 | skipped ||
+| contractions_double_5 | skipped ||
+| contractions_double_6 | skipped ||
+| contractions_double_7 | skipped ||
 
 ### Math (math_brute_force/test_bruteforce)
 
@@ -655,31 +678,32 @@ PASSED
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
 | integer_clz                     | PASSED ||
+| integer_ctz                     | skipped ||
 | integer_hadd                    | PASSED ||
 | integer_rhadd                   | PASSED ||
-| integer_mul_hi                  | FAILED | value mismatch (only for short with one factor being SHORT_MIN) |
+| integer_mul_hi                  | PASSED ||
 | integer_rotate                  | PASSED ||
 | integer_clamp                   | PASSED ||
-| integer_mad_sat                 | FAILED | value mismatch (intn, uintn only), does not saturate multiplication |
-| integer_mad_hi                  | FAILED | value mismatch (only for short, int, uint) |
+| integer_mad_sat                 | PASSED ||
+| integer_mad_hi                  | PASSED ||
 | integer_min                     | PASSED ||
 | integer_max                     | PASSED ||
 | integer_upsample                | PASSED ||
 | integer_abs                     | PASSED ||
 | integer_abs_diff                | PASSED ||
-| integer_add_sat                 | FAILED | value mismatch (only for short, int only for saturation exceeded) |
-| integer_sub_sat                 | FAILED | value mismatch (only for short, int test-cases; for int only for saturation exceeded) |
+| integer_add_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded) |
+| integer_sub_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded) |
 | integer_addAssign               | PASSED ||
 | integer_subtractAssign          | PASSED ||
 | integer_multiplyAssign          | PASSED ||
 | integer_divideAssign            | FAILED | value mismatch (often for small numbers (0-2), actual result is negative) |
-| integer_moduloAssign            | FAILED | value mismatch (char, short, ushort, int and uint test-cases) when high-order bit set (negative number) |
+| integer_moduloAssign            | PASSED ||
 | integer_andAssign               | PASSED ||
 | integer_orAssign                | PASSED ||
 | integer_exclusiveOrAssign       | PASSED ||
-| unary_ops_increment             | FAILED | value mismatch, compilation error for long types |
-| unary_ops_decrement             | FAILED | value mismatch, compilation error for long types |
-| unary_ops_full                  | FAILED | compilation error for long types |
+| unary_ops_increment             | PASSED ||
+| unary_ops_decrement             | PASSED ||
+| unary_ops_full                  | PASSED ||
 | integer_mul24                   | PASSED ||
 | integer_mad24                   | PASSED ||
 | long_math                       | skipped ||
@@ -750,8 +774,23 @@ PASSED
 | vector_scalar                   | FAILED | result value mismatch |
 
 
-### Half Ops (half/Test_half)
-PASSED, but has error with not enough space to allocate
+### Half Ops (half/test_half)
+| Test name             | Status | Reason |
+|-----------------------|--------|--------|
+| vload_half            | FAILED | compilation error, vload_half/vstore_half functions not implemented |
+| vloada_half
+| vstore_half
+| vstorea_half
+| vstore_half_rte
+| vstorea_half_rte
+| vstore_half_rtz
+| vstorea_half_rtz
+| vstore_half_rtp
+| vstorea_half_rtp
+| vstore_half_rtn
+| vstorea_half_rtn
+| roundTrip
+
 
 ### Conversions (conversions/test_conversions)
 passes all (u)char tests, takes long for shorts
@@ -796,7 +835,7 @@ Run with w32 option set
 
 | Test name                | Status | Reason |
 |--------------------------|--------|--------|
-| api                      | FAILED ||
+| api                      | FAILED | Subtests: "const_vector3_d" in clSetKernelArg, "LLVM ERROR: Unexpected end of file" |
 | api_double               | skipped ||
 | atomics                  | PASSED ||
 | basic                    | FAILED | "Invalid local type for memory area" for vstore_local (e.g. <16 x f32>*); "Memory copy with non-constant size is not yet supported" (async_copy_xxx errors); Unhandled value (literal 0) in code generator ("register - = register elem_num, bool 0 (setf)") (runs a lot of tests) |
@@ -830,3 +869,233 @@ Run with w32 option set
 | enum_values              | skipped ||
 | kernel_attributes        | FAILED | "expected work_group_size_hint(64,1,1) attribute not found" |
 | binary_type              | FAILED | "binary type is 1 as opposed to 16609 which is the expected value" |
+
+### SPIR-V (spirv_new/test_spirv_new)
+| Test name                             | Status | Reason |
+|---------------------------------------|--------|--------|
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_int
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_int
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_int
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_int
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fnegate_int
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_uint
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_uint
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_uint
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_uint
+| decorate_restrict                         |
+| decorate_aliased                          |
+| decorate_alignment                        |
+| decorate_constant                         |
+| decorate_cpacked                          |
+| decorate_saturated_conversion_char        |
+| decorate_saturated_conversion_uchar       |
+| decorate_saturated_conversion_short       |
+| decorate_saturated_conversion_ushort      |
+| decorate_saturated_conversion_int         |
+| decorate_saturated_conversion_uint        |
+| decorate_volatile                         |
+| decorate_coherent                         |
+| decorate_nonwritable                      |
+| decorate_nonreadable                      |
+| decorate_fp_rounding_mode_rte_float_int   |
+| decorate_fp_rounding_mode_rtz_float_int   |
+| decorate_fp_rounding_mode_rtp_float_int   |
+| decorate_fp_rounding_mode_rtn_float_int   |
+| decorate_fp_rounding_mode_rte_double_long |
+| decorate_fp_rounding_mode_rtz_double_long |
+| decorate_fp_rounding_mode_rtp_double_long |
+| decorate_fp_rounding_mode_rtn_double_long |
+| linkage_export_function_compile           |
+| linkage_import_function_compile           |
+| linkage_import_function_link              |
+| op_atomic_inc_global                      |
+| op_atomic_dec_global                      |
+| op_label_simple                           |
+| op_branch_simple                          |
+| op_unreachable_simple                     |
+| op_branch_conditional                     |
+| op_branch_conditional_weighted            |
+| op_composite_construct_int4               |
+| op_composite_construct_struct             |
+| op_constant_true_simple                   |
+| op_constant_false_simple                  |
+| op_constant_int_simple                    |
+| op_constant_uint_simple                   |
+| op_constant_char_simple                   |
+| op_constant_uchar_simple                  |
+| op_constant_ushort_simple                 |
+| op_constant_long_simple                   |
+| op_constant_ulong_simple                  |
+| op_constant_short_simple                  |
+| op_constant_float_simple                  |
+| op_constant_double_simple                 |
+| op_constant_int4_simple                   |
+| op_constant_int3_simple                   |
+| op_constant_struct_int_float_simple       |
+| op_constant_struct_int_char_simple        |
+| op_constant_struct_struct_simple          |
+| op_constant_half_simple                   |
+| op_copy_int_simple                        |
+| op_copy_uint_simple                       |
+| op_copy_char_simple                       |
+| op_copy_uchar_simple                      |
+| op_copy_ushort_simple                     |
+| op_copy_long_simple                       |
+| op_copy_ulong_simple                      |
+| op_copy_short_simple                      |
+| op_copy_float_simple                      |
+| op_copy_double_simple                     |
+| op_copy_int4_simple                       |
+| op_copy_int3_simple                       |
+| op_copy_struct_int_float_simple           |
+| op_copy_struct_int_char_simple            |
+| op_copy_struct_struct_simple              |
+| op_copy_half_simple                       |
+| op_fadd_float_regular                     |
+| op_fsub_float_regular                     |
+| op_fmul_float_regular                     |
+| op_fdiv_float_regular                     |
+| op_frem_float_regular                     |
+| op_fmod_float_regular                     |
+| op_fadd_float_fast                        |
+| op_fsub_float_fast                        |
+| op_fmul_float_fast                        |
+| op_fdiv_float_fast                        |
+| op_frem_float_fast                        |
+| op_fmod_float_fast                        |
+| op_fadd_double_regular                    |
+| op_fsub_double_regular                    |
+| op_fmul_double_regular                    |
+| op_fdiv_double_regular                    |
+| op_frem_double_regular                    |
+| op_fmod_double_regular                    |
+| op_fadd_double_fast                       |
+| op_fsub_double_fast                       |
+| op_fmul_double_fast                       |
+| op_fdiv_double_fast                       |
+| op_frem_double_fast                       |
+| op_fmod_double_fast                       |
+| op_fadd_float4_regular                    |
+| op_fsub_float4_regular                    |
+| op_fmul_float4_regular                    |
+| op_fdiv_float4_regular                    |
+| op_frem_float4_regular                    |
+| op_fmod_float4_regular                    |
+| op_fadd_float4_fast                       |
+| op_fsub_float4_fast                       |
+| op_fmul_float4_fast                       |
+| op_fdiv_float4_fast                       |
+| op_frem_float4_fast                       |
+| op_fmod_float4_fast                       |
+| op_fadd_double2_regular                   |
+| op_fsub_double2_regular                   |
+| op_fmul_double2_regular                   |
+| op_fdiv_double2_regular                   |
+| op_frem_double2_regular                   |
+| op_fmod_double2_regular                   |
+| op_fadd_double2_fast                      |
+| op_fsub_double2_fast                      |
+| op_fmul_double2_fast                      |
+| op_fdiv_double2_fast                      |
+| op_frem_double2_fast                      |
+| op_fmod_double2_fast                      |
+| op_fadd_half_regular                      |
+| op_fsub_half_regular                      |
+| op_fmul_half_regular                      |
+| op_fdiv_half_regular                      |
+| op_frem_half_regular                      |
+| op_fmod_half_regular                      |
+| op_fadd_half_fast                         |
+| op_fsub_half_fast                         |
+| op_fmul_half_fast                         |
+| op_fdiv_half_fast                         |
+| op_frem_half_fast                         |
+| op_fmod_half_fast                         |
+| function_none                             |
+| function_inline                           |
+| function_noinline                         |
+| function_pure                             |
+| function_const                            |
+| function_pure_ptr                         |
+| op_lifetime_simple                        |
+| op_loop_merge_branch_none                 |
+| op_loop_merge_branch_unroll               |
+| op_loop_merge_branch_dont_unroll          |
+| op_loop_merge_branch_conditional_none     |
+| op_loop_merge_branch_conditional_unroll   |
+| op_loop_merge_branch_conditional_dont_unroll |
+| op_neg_float                              |
+| op_neg_double                             |
+| op_neg_int                                |
+| op_neg_long                               |
+| op_not_int                                |
+| op_not_long                               |
+| op_neg_short                              |
+| op_not_short                              |
+| op_neg_float4                             |
+| op_neg_int4                               |
+| op_not_int4                               |
+| op_type_opaque_simple                     |
+| op_phi_2_blocks                           |
+| op_phi_3_blocks                           |
+| op_phi_4_blocks                           |
+| op_selection_merge_if_none                |
+| op_selection_merge_if_flatten             |
+| op_selection_merge_if_dont_flatten        |
+| op_selection_merge_swith_none             |
+| op_selection_merge_swith_flatten          |
+| op_selection_merge_swith_dont_flatten     |
+| op_undef_true_simple                      |
+| op_undef_false_simple                     |
+| op_undef_int_simple                       |
+| op_undef_uint_simple                      |
+| op_undef_char_simple                      |
+| op_undef_uchar_simple                     |
+| op_undef_ushort_simple                    |
+| op_undef_long_simple                      |
+| op_undef_ulong_simple                     |
+| op_undef_short_simple                     |
+| op_undef_float_simple                     |
+| op_undef_double_simple                    |
+| op_undef_int4_simple                      |
+| op_undef_int3_simple                      |
+| op_undef_struct_int_float_simple          |
+| op_undef_struct_int_char_simple           |
+| op_undef_struct_struct_simple             |
+| op_undef_half_simple                      |
+| op_vector_int4_extract                    |
+| op_vector_float4_extract                  |
+| op_vector_long2_extract                   |
+| op_vector_double2_extract                 |
+| op_vector_char16_extract                  |
+| op_vector_int4_insert                     |
+| op_vector_float4_insert                   |
+| op_vector_long2_insert                    |
+| op_vector_double2_insert                  |
+| op_vector_char16_insert                   |
+| op_vector_times_scalar_float              |
+| op_vector_times_scalar_double             |
+
+
+### Device execution (device_execution/test_device_execution)
+SKIPPED, OpenCL 2.0 feature
+
+### Device timer (device_timer/test_device_timer)
+SKIPPED, OpenCL 2.1 feature
+
+### Generic address space (generic_address_space/test_generic_address_space)
+SKIPPED, OpenCL 2.0 feature
+
+
+### Non Uniform Workgroup (non_uniform_work_group/test_non_uniform_work_group)
+SKIPPED, OpenCL 2.0 feature
+
+
+### Pipes (pipes/test_pipes)
+SKIPPED, OpenCL 2.0 feature
+
+### Subgroups (subgroups/test_subgroups)
+SKIPPED
+
+### Workgroups (workgroups/test_workgroups)
+SKIPPED, OpenCL 2.0 feature
