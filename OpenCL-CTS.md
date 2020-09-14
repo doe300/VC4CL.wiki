@@ -6,6 +6,7 @@ Entries without any status are still untested.
 |----------------------|--------|--------|
 | computeinfo          | PASSED ||
 | extended_versioning  | PASSED ||
+| device_uuid          | skipped ||
 
 ### Basic (basic/test_basic)
 Run with work-size of 8
@@ -27,9 +28,9 @@ Run with work-size of 8
 | sizeof                              | PASSED | *skipped long, image, sampler* |
 | loop                                | PASSED ||
 | pointer_cast                        | PASSED ||
-| local_arg_def                       | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
-| local_kernel_def                    | FAILED | result value mismatch (PASSES on emulator, but has some arithmetic overflow, this could be the issue) |
-| local_kernel_scope                  | FAILED | "Local max validation failed!" |
+| local_arg_def                       | PASSED ||
+| local_kernel_def                    | PASSED ||
+| local_kernel_scope                  | PASSED ||
 | constant                            | PASSED ||
 | constant_source                     | PASSED ||
 | readimage                           | skipped ||
@@ -41,7 +42,7 @@ Run with work-size of 8
 | mri_one                             | skipped ||
 | mri_multiple                        | skipped ||
 | image_r8                            | skipped ||
-| barrier                             | FAILED | (arithmetic overflow on emulator) |
+| barrier                             | PASSED ||
 | wg_barrier                          | PASSED ||
 | int2float                           | PASSED ||
 | float2int                           | PASSED ||
@@ -50,7 +51,7 @@ Run with work-size of 8
 | readimage3d                         | skipped ||
 | readimage3d_int16                   | skipped ||
 | readimage3d_fp32                    | skipped ||
-| bufferreadwriterect                 | FAILED | "clEnqueueCopyBufferRect failed" for input/output the same buffer |
+| bufferreadwriterect                 | PASSED ||
 | arrayreadwrite                      | PASSED ||
 | arraycopy                           | PASSED ||
 | imagearraycopy                      | skipped ||
@@ -74,7 +75,6 @@ Run with work-size of 8
 | image_param                         | skipped ||
 | image_multipass_integer_coord       | skipped ||
 | image_multipass_float_coord         | skipped ||
-| explicit_s2v_bool                   | skipped ||
 | explicit_s2v_char                   | PASSED ||
 | explicit_s2v_uchar                  | PASSED ||
 | explicit_s2v_short                  | PASSED ||
@@ -97,7 +97,7 @@ Run with work-size of 8
 | kernel_call_kernel_function         | PASSED ||
 | host_numeric_constants              | PASSED ||
 | kernel_numeric_constants            | PASSED ||
-| kernel_limit_constants              | PASSED ||
+| kernel_limit_constants              | FAILED | "isnormal( MAXFLOAT ) = true (bitwise value is 0x7f7fffff)" |
 | kernel_preprocessor_macros          | PASSED ||
 | parameter_types                     | PASSED ||
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
@@ -144,8 +144,8 @@ Run with work-size of 8
 | load_two_kernels_in_one             | PASSED ||
 | load_two_kernels_manually           | PASSED ||
 | get_program_info_kernel_names       | PASSED ||
-| get_kernel_arg_info                 | FAILED | "ERROR: Bad type qualifier, kernel: "private_const_vector16_d", argument number: 6, expected "0x0", got "0x1"" |
-| get_kernel_arg_info_compatibility   | FAILED | "ERROR: Bad type qualifier, kernel: "private_const_vector16_d", argument number: 6, expected "0x0", got "0x1"" |
+| get_kernel_arg_info                 | PASSED ||
+| get_kernel_arg_info_compatibility   | PASSED ||
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
 | execute_kernel_local_sizes          | PASSED ||
@@ -168,8 +168,8 @@ Run with work-size of 8
 | min_max_image_buffer_size           | skipped ||
 | min_max_parameter_size              | PASSED ||
 | min_max_samplers                    | skipped ||
-| min_max_constant_buffer_size        | FAILED | CL_OUT_OF_RESOURCES (is there a maximum size the mailbox can allocate?) |
-| min_max_constant_args               | FAILED | compilation error (register-allocation, since kernel has 64 args) |
+| min_max_constant_buffer_size        | PASSED ||
+| min_max_constant_args               | PASSED ||
 | min_max_compute_units               | PASSED ||
 | min_max_address_bits                | PASSED ||
 | min_max_single_fp_config            | PASSED ||
@@ -214,7 +214,7 @@ Run with work-size of 8
 | Test name                                              | Status | Reason |
 |--------------------------------------------------------|--------|--------|
 | load_program_source                                    | PASSED ||
-| load_multistring_source                                | PASSED ||
+| load_multistring_source                                | SEGFAULT | passes on other Raspberry Pi... |
 | load_two_kernel_source                                 | PASSED ||
 | load_null_terminated_source                            | PASSED ||
 | load_null_terminated_multi_line_source                 | PASSED ||
@@ -261,7 +261,7 @@ Run with work-size of 8
 | simple_library_with_callback                           | PASSED ||
 | simple_library_with_link                               | PASSED ||
 | two_file_link                                          | PASSED ||
-| multi_file_libraries                                   | FAILED | hangs/deadlock at 128? in clLinkProgram?! |
+| multi_file_libraries                                   | FAILED | hangs/deadlock at 128? very little activity on main/Command Queue threads, no QPU activity |
 | multiple_files                                         | FAILED | hangs/deadlock at 128? |
 | multiple_libraries                                     | FAILED ||
 | multiple_files_multiple_libraries                      | FAILED ||
@@ -299,7 +299,7 @@ Run with work-size of 8
 
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
-| geom_cross            | FAILED | "Creating output array failed!" with 64MB GPU memory, tries to allocate multiple 16MB buffers |
+| geom_cross            | PASSED ||
 | geom_dot              | PASSED ||
 | geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for first vector very large and second vector zero) |
 | geom_fast_distance    | PASSED ||
@@ -318,7 +318,7 @@ Run with work-size of 8
 | relational_all                  | PASSED ||
 | relational_bitselect            | PASSED ||
 | relational_select_signed        | PASSED ||
-| relational_select_unsigned      | FAILED | result mismatch (uint vectors) |
+| relational_select_unsigned      | PASSED ||
 | relational_isequal              | PASSED ||
 | relational_isnotequal           | PASSED ||
 | relational_isgreater            | PASSED ||
@@ -326,15 +326,14 @@ Run with work-size of 8
 | relational_isless               | PASSED ||
 | relational_islessequal          | PASSED ||
 | relational_islessgreater        | PASSED ||
-| shuffle_copy                    | FAILED | compilation error (uchar3 -> uchar3, uchar4 -> uchar4, etc.!), runs long |
-| shuffle_function_call           | FAILED | value mismatch (only uchar3 -> uchar3!), runs long |
-| shuffle_array_cast              | FAILED | value mismatch (to higher vectors, e.g. char2 -> char3, char3-> char4), register association error |
+| shuffle_copy                    | FAILED | Tests (u)char1 to (u)charN (N = 2, 3, 4, 8), upper parts are filled with random values, not previous value as expected. Works for most multi-byte types, fails for same reason for type3 to type2 (2nd element is not zeroed out) |
+| shuffle_function_call           | FAILED | Same as above, but also fails for uchar1 to uchar16 |
+| shuffle_array_cast              | PASSED | *takes some time* |
 | shuffle_built_in                | PASSED ||
-| shuffle_built_in_dual_input     | FAILED | value mismatch (char16 -> char2), compilation error (verification, writing to source of vector rotation in previous instruction)  |
+| shuffle_built_in_dual_input     | FAILED | value mismatch (uint2 -> uint4) |
 
 ### Thread Dimensions (thread_dimensions/test_thread_dimensions)
 Run with work-size of 8
-NOTE: There is an error in the CTS source, which is fixed in master (for OpenCL 2.0+)
 NOTE: Skips some tests for not finding "cl_khr_global_int32_base_atomics" device extension, but it is reported and correctly found by other tests ...
 
 | Test name                       | Status | Reason |
@@ -353,7 +352,6 @@ NOTE: Skips some tests for not finding "cl_khr_global_int32_base_atomics" device
 | full_3d_implicit_local
 
 ### Atomics (atomics/test_atomics)
-NOTE: Skips some tests for not finding "cl_khr_global_int32_base_atomics" device extension, but it is reported and correctly found by other tests ...
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
@@ -438,13 +436,12 @@ SKIPPED, OpenCL 2.0 feature
 | out_of_order_event_enqueue_marker_multi_queue_multi_device         | skipped ||
 | out_of_order_event_enqueue_barrier_single_queue                    | skipped ||
 | waitlists                                                          | skipped ||
-| test_userevents                                                    | FAILED | "clGetEventInfo 0 returned wrong status before user event" + hangs right after! |
+| userevents                                                         | PASSED ||
 | callbacks                                                          | PASSED ||
 | callbacks_simultaneous                                             | PASSED ||
 | userevents_multithreaded                                           | PASSED ||
 
 ### Allocations (allocations/test_allocations)
-NOTE: Hangs/Fails afterwards with terminate
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
 | single 5 all                    | PASSED ||
@@ -537,7 +534,7 @@ Run with work-size of 8
 | mem_copy_host_flags                     | PASSED ||
 | mem_alloc_ref_flags                     | not implemented |
 | array_info_size                         | PASSED ||
-| sub_buffers_read_write                  | FAILED | "Validation failure outside of a sub-buffer! (Shouldn't be possible, but it happened" |
+| sub_buffers_read_write                  | PASSED ||
 | sub_buffers_read_write_dual_devices     | skipped ||
 | sub_buffers_overlapping                 | PASSED ||
 | buffer_fill_int                         | PASSED ||
@@ -645,7 +642,7 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | select_double_long   |
 
 
-### Contractions (contractions/contractions)
+### Contractions (contractions/test_contractions)
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
 | contractions_float_0  | PASSED ||
@@ -671,7 +668,7 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 |---------------------------------|--------|--------|
 | -l (link check only)            | crashes | race condition changing logger for multi-threaded runs (disable with -m), emulator uses huge amounts of memory for "fma" test, native runs long/hangs on ldexp test *preventSleep not supported* |
 | -w (Wimpy mode, only check few) | crashes | corrupted doubly-linked list, preventSleep not supported |
-| (full)                          ||
+| (full)                          | hangs/takes very long executing first test (acosh) |
 
 ### Integer Ops (integer_ops/test_integer_ops)
 
@@ -691,8 +688,8 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | integer_upsample                | PASSED ||
 | integer_abs                     | PASSED ||
 | integer_abs_diff                | PASSED ||
-| integer_add_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded) |
-| integer_sub_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded) |
+| integer_add_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded; (int3) 0x97c4aa2f, (int3) 0xa91a356a) = *0x80000000 vs 0x40dedf99) |
+| integer_sub_sat                 | PASSED ||
 | integer_addAssign               | PASSED ||
 | integer_subtractAssign          | PASSED ||
 | integer_multiplyAssign          | PASSED ||
@@ -704,8 +701,8 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | unary_ops_increment             | PASSED ||
 | unary_ops_decrement             | PASSED ||
 | unary_ops_full                  | PASSED ||
-| integer_mul24                   | PASSED ||
-| integer_mad24                   | PASSED ||
+| integer_mul24                   | FAILED | "INT_MUL24 int test failed" |
+| integer_mad24                   | FAILED | value mismatch (0x007f0aac * 0xffea31bd + 0xc4d746b9 = *0x88e513b5 vs 0x34e513b5) |
 | long_math                       | skipped ||
 | long_logic                      | skipped ||
 | long_shift                      | skipped ||
@@ -714,7 +711,7 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | ulong_logic                     | skipped ||
 | ulong_shift                     | skipped ||
 | ulong_compare                   | skipped ||
-| int_math                        | error | "+" passed, "double free or corruption" in "-" test |
+| int_math                        | error | "+" passed, "double free or corruption" in "-" test; spawns clang processes which never terminate, hangs |
 | int_logic                       | SEGFAULT | in test code cleanup |
 | int_shift
 | int_compare
@@ -777,7 +774,7 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 ### Half Ops (half/test_half)
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
-| vload_half            | FAILED | compilation error, vload_half/vstore_half functions not implemented |
+| vload_half            | FAILED | result mismatch for denormal values, hangs whole system |
 | vloada_half
 | vstore_half
 | vstorea_half
@@ -815,10 +812,10 @@ SKIPPED
 | Test name                   | Status | Reason |
 |-----------------------------|--------|--------|
 | vec_align_array             | PASSED | *runs long* |
-| vec_align_struct            | FAILED | *runs very long* |
-| vec_align_packed_struct     | FAILED | *runs very long* |
-| vec_align_struct_arr        | FAILED | *runs very long* |
-| vec_align_packed_struct_arr | FAILED | TODO retest, clCreateArray failed for output, 64-bit parameter (long) |
+| vec_align_struct            | PASSED | *runs long* |
+| vec_align_packed_struct     | PASSED | *runs long* |
+| vec_align_struct_arr        | PASSED | *runs long* |
+| vec_align_packed_struct_arr | PASSED | *runs long* |
 
 
 ### Vector step (vec_step/test_vecstep)
@@ -835,14 +832,14 @@ Run with w32 option set
 
 | Test name                | Status | Reason |
 |--------------------------|--------|--------|
-| api                      | FAILED | Subtests: "const_vector3_d" in clSetKernelArg, "LLVM ERROR: Unexpected end of file" |
+| api                      | FAILED | Subtests: "const_vector3_d", "private_const_vector3_d", "private_vector3_d", "vector3_d" in clSetKernelArg |
 | api_double               | skipped ||
-| atomics                  | PASSED ||
+| atomics                  | FAILED | compilation error ("Failed to calculate dynamic parts of work-item specific offset") |
 | basic                    | FAILED | "Invalid local type for memory area" for vstore_local (e.g. <16 x f32>*); "Memory copy with non-constant size is not yet supported" (async_copy_xxx errors); Unhandled value (literal 0) in code generator ("register - = register elem_num, bool 0 (setf)") (runs a lot of tests) |
 | basic_double             | skipped ||
 | commonfns                | PASSED ||
 | commonfns_double         | skipped ||
-| conversions              | FAILED | "LLVM ERROR: Unexpected end of file" (PASSED on emulator) (runs a lot of tests) |
+| conversions              | PASSED ||
 | conversions_double       | skipped ||
 | geometrics               | PASSED ||
 | geometrics_double        | skipped ||
@@ -851,16 +848,16 @@ Run with w32 option set
 | kernel_image_methods     | skipped ||
 | images_kernel_read_write | skipped ||
 | images_samplerlessRead   | skipped ||
-| integer_ops              | FAILED | SEGFAULT in integer_mad_sat_char3 (runs a lot of tests) |
-| math_brute_force         | FAILED | "Error parsing LLVM module: Corrupted bitcode!" in half_exp10_float8 |
+| integer_ops              | FAILED | "the kernel parameter (2) is different between SPIR and CL version of the kernel" for test_add_sat_int |
+| math_brute_force         | PASSED ||
 | math_brute_force_double  | skipped ||
 | printf                   | FAILED | "Not normalized instruction found" (printf function) |
 | profiling                | skipped ||
-| relationals              | FAILED | "Error parsing LLVM module: Corrupted bitcode!" in sample_test.relational_bitselect_ushort2 |
+| relationals              | PASSED ||
 | relationals_double       | skipped ||
-| select                   | PASSED ||
+| select                   | FAILED | register allocations |
 | select_double            | skipped ||
-| vec_align                | PASSED ||
+| vec_align                | FAILED | "LLVM ERROR: Unexpected end of file" |
 | vec_align_double         | skipped ||
 | vec_step                 | PASSED ||
 | vec_step_double          | skipped ||

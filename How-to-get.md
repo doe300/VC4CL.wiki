@@ -15,7 +15,7 @@ Download the latest (stable) debian packages and install on your Raspbian via `s
 
 * Execute the following lines: 
 
-    curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C" --output /tmp/json
+    curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C?limit=100&filter=successful" --output /tmp/json
     
     curl "https://circleci.com/api/v1.1/project/github/doe300/VC4C/$(python ./build_num.py /tmp/json)/artifacts" --output /tmp/dump
     
@@ -23,7 +23,7 @@ Download the latest (stable) debian packages and install on your Raspbian via `s
     
     wget -O /tmp/vc4c.deb $(python get_url.py "vc4c-" "/tmp/dump")
     
-    curl "https://circleci.com/api/v1.1/project/github/doe300/VC4CL" --output /tmp/json
+    curl "https://circleci.com/api/v1.1/project/github/doe300/VC4CL?limit=100&filter=successful" --output /tmp/json
     
     curl "https://circleci.com/api/v1.1/project/github/doe300/VC4CL/$(python ./build_num.py /tmp/json)/artifacts" --output /tmp/dump
     
