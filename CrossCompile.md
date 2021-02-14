@@ -7,7 +7,7 @@ Configure CMake:
 * Set `CROSS_COMPILER_PATH` to the path containing the cross-compiler (e.g. `usr/bin`)
 * Set `CROSS_COMPILER_PREFIX` to the prefix all command of the cross-compiler have (e.g. `armv6-rpi-linux-gnueabihf-`) or set to empty for no prefix
 
-### Khronos SPIRV-LLVM
+### Khronos SPIRV-LLVM (deprecated)
 [Source](http://llvm.org/docs/HowToCrossCompileLLVM.html)
 
 Assumptions: 

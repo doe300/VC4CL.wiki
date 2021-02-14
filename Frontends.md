@@ -29,15 +29,14 @@ SPIRV-LLVM
 | Speed            | fast             | faster                           |
 | Supported LLVMs  | SPIRV            | Standard / SPIRV                 |
 | Runtime deps     | SPIRV-LLVM Translator / SPIRV-LLVM CLang | any CLang, matching LLVM library |
-| Development deps | SPIRV-Tools      | LLVM headers                     |
-| Configuration    | `SPIRV_FRONTEND` set, <br> `SPIRV_COMPILER_ROOT` found | `LLVMLIB_FRONTEND` set, <br> `LLVM_CONFIG_PATH` found |
+| Development deps | SPIRV-Headers (provided) | LLVM headers             |
+| Configuration    | always enabled   | `LLVMLIB_FRONTEND` set, <br> `LLVM_CONFIG_PATH` found |
 | Supports linking | yes              | yes                              |
 
 
 ### SPIR-V reader
-- Uses [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) to parse SPIR-V module, which is automatically downloaded/built and statically linked into VC4C
 - Requires additional pre-compilation step to convert LLVM IR (generated from OpenCL C source-code) to SPIR-V
-- Supports linking of SPIR-V modules via the SPIRV-Tools project
+- Supports linking of SPIR-V modules via the [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) project (either in-process by setting the `SPIRV_FRONTEND` CMake flag or by using the `spirv-link` executable)
 
 ### LLVM library
 - Uses the LLVM library to parse the LLVM IR module

@@ -97,10 +97,11 @@ Run with work-size of 8
 | kernel_call_kernel_function         | PASSED ||
 | host_numeric_constants              | PASSED ||
 | kernel_numeric_constants            | PASSED ||
-| kernel_limit_constants              | FAILED | "isnormal( MAXFLOAT ) = true (bitwise value is 0x7f7fffff)" |
+| kernel_limit_constants              | PASSED ||
 | kernel_preprocessor_macros          | PASSED ||
 | parameter_types                     | PASSED ||
 | vector_creation                     | PASSED | *8-element vectors take a lot longer than 1,2 ,3 or 4 to compile (both optimizer and code-generation)* |
+| vector_swizzle                      | PASSED ||
 | vec_type_hint                       | PASSED ||
 | kernel_memory_alignment_local       | PASSED ||
 | kernel_memory_alignment_global      | PASSED ||
@@ -128,7 +129,6 @@ Run with work-size of 8
 |-------------------------------------|--------|--------|
 | get_platform_info                   | PASSED ||
 | get_sampler_info                    | skipped ||
-| get_sampler_info_compatibility      | skipped ||
 | get_command_queue_info              | skipped ||
 | get_command_queue_info_compatibility| PASSED ||
 | get_context_info                    | PASSED ||
@@ -148,6 +148,7 @@ Run with work-size of 8
 | get_kernel_arg_info_compatibility   | PASSED ||
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
+| kernel_private_memory_size          | PASSED ||
 | execute_kernel_local_sizes          | PASSED ||
 | set_kernel_arg_by_index             | PASSED ||
 | set_kernel_arg_constant             | PASSED ||
@@ -194,6 +195,7 @@ Run with work-size of 8
 | retain_mem_object_multiple          | PASSED ||
 | retain_mem_object_set_kernel_arg    | PASSED ||
 | min_data_type_align_size_alignment  | PASSED ||
+| context_destructor_callback         | skipped||
 | mem_object_destructor_callback      | PASSED ||
 | null_buffer_arg                     | PASSED ||
 | get_buffer_info                     | PASSED ||
@@ -202,11 +204,33 @@ Run with work-size of 8
 | get_image1d_info                    | skipped ||
 | get_image1d_array_info              | skipped ||
 | get_image2d_array_info              | skipped ||
+| queue_flush_on_release              | PASSED ||
 | queue_hint                          | PASSED ||
 | queue_properties                    | PASSED ||
 | sub_group_dispatch                  | skipped ||
 | clone_kernel                        | skipped ||
 | zero_sized_enqueue                  | skipped ||
+| buffer_properties_queries           | skipped ||
+| image_properties_queries            | skipped ||
+| queue_properties_queries            | skipped ||
+| pipe_properties_queries             | skipped ||
+| consistency_svm                     | skipped ||
+| consistency_memory_model            | skipped ||
+| consistency_device_enqueue          | skipped ||
+| consistency_pipes                   | skipped ||
+| consistency_progvar                 | skipped ||
+| consistency_non_uniform_work_group  | skipped ||
+| consistency_read_write_images       | skipped ||
+| consistency_2d_image_from_buffer    | skipped ||
+| consistency_depth_images            | skipped ||
+| consistency_device_and_host_timer   | skipped ||
+| consistency_il_programs             | skipped ||
+| consistency_subgroups               | skipped ||
+| consistency_prog_ctor_dtor          | skipped ||
+| consistency_3d_image_writes         | skipped ||
+| min_image_formats                   | skipped ||
+| negative_get_platform_info          | PASSED ||
+| negative_get_platform_ids           | PASSED ||
 
 
 ### Compiler (compiler/test_compiler)
@@ -214,7 +238,7 @@ Run with work-size of 8
 | Test name                                              | Status | Reason |
 |--------------------------------------------------------|--------|--------|
 | load_program_source                                    | PASSED ||
-| load_multistring_source                                | SEGFAULT | passes on other Raspberry Pi... |
+| load_multistring_source                                | PASSED ||
 | load_two_kernel_source                                 | PASSED ||
 | load_null_terminated_source                            | PASSED ||
 | load_null_terminated_multi_line_source                 | PASSED ||
@@ -234,6 +258,7 @@ Run with work-size of 8
 | preprocessor_include                                   | PASSED ||
 | preprocessor_line_error                                | PASSED ||
 | preprocessor_pragma                                    | PASSED ||
+| opencl_c_versions                                      | PASSED ||
 | compiler_defines_for_extensions                        | PASSED ||
 | image_macro                                            | PASSED ||
 | simple_compile_only                                    | PASSED ||
@@ -261,14 +286,23 @@ Run with work-size of 8
 | simple_library_with_callback                           | PASSED ||
 | simple_library_with_link                               | PASSED ||
 | two_file_link                                          | PASSED ||
-| multi_file_libraries                                   | FAILED | hangs/deadlock at 128? very little activity on main/Command Queue threads, no QPU activity |
-| multiple_files                                         | FAILED | hangs/deadlock at 128? |
-| multiple_libraries                                     | FAILED ||
-| multiple_files_multiple_libraries                      | FAILED ||
+| multi_file_libraries                                   | PASSED ||
+| multiple_files                                         | PASSED ||
+| multiple_libraries                                     | PASSED ||
+| multiple_files_multiple_libraries                      | PASSED ||
 | multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILE_PROGRAM_FAILURE), uses include path with subdirectories |
 | program_binary_type                                    | FAILED | serialized CL_PROGRAM_BINARY_TYPE_LIBRARY is not deserialized as such |
-| compile_and_link_status_options_log                    | FAILED | hangs/deadlock? |
+| compile_and_link_status_options_log                    | PASSED ||
 | pragma_unroll                                          | skipped | *OpenCL 2.0 feature* |
+| features_macro                                         | skipped | *OpenCL 3.0 feature* |
+| unload_valid                                           | PASSED ||
+| unload_repeated                                        | FAILED | "clCompileProgram() == -59", for IL (SPIR-V) created program, output of spirv-link linked program is empty, but spirv-link command generates large but valid output |
+| unload_compile_unload_link                             | FAILED | "clCompileProgram() == -59" |
+| unload_build_unload_create_kernel                      | FAILED | "clCompileProgram() == -59" |
+| unload_link_different                                  | PASSED ||
+| unload_build_threaded                                  | FAILED | "clCompileProgram() == -59" |
+| unload_build_info                                      | PASSED ||
+| unload_program_binaries                                | PASSED ||
 
 ### Common Functions (commonfns/test_commonfns)
 Run with work-size of 8
@@ -301,9 +335,9 @@ Run with work-size of 8
 |-----------------------|--------|--------|
 | geom_cross            | PASSED ||
 | geom_dot              | PASSED ||
-| geom_distance         | FAILED | value mismatch (-Inf instead of 2^63 for first vector very large and second vector zero) |
+| geom_distance         | FAILED | value mismatch (Inf instead of 2^64 for first vector very large and second vector zero) |
 | geom_fast_distance    | PASSED ||
-| geom_length           | FAILED | value mismatch (-Inf instead of 2^63 for very large values) |
+| geom_length           | FAILED | value mismatch (Inf instead of 2^64 for very large values) |
 | geom_fast_length      | PASSED ||
 | geom_normalize        | PASSED ||
 | geom_fast_normalize   | PASSED ||
@@ -326,11 +360,11 @@ Run with work-size of 8
 | relational_isless               | PASSED ||
 | relational_islessequal          | PASSED ||
 | relational_islessgreater        | PASSED ||
-| shuffle_copy                    | FAILED | Tests (u)char1 to (u)charN (N = 2, 3, 4, 8), upper parts are filled with random values, not previous value as expected. Works for most multi-byte types, fails for same reason for type3 to type2 (2nd element is not zeroed out) |
-| shuffle_function_call           | FAILED | Same as above, but also fails for uchar1 to uchar16 |
+| shuffle_copy                    | PASSED ||
+| shuffle_function_call           | PASSED ||
 | shuffle_array_cast              | PASSED | *takes some time* |
 | shuffle_built_in                | PASSED ||
-| shuffle_built_in_dual_input     | FAILED | value mismatch (uint2 -> uint4) |
+| shuffle_built_in_dual_input     | PASSED ||
 
 ### Thread Dimensions (thread_dimensions/test_thread_dimensions)
 Run with work-size of 8
@@ -436,7 +470,7 @@ SKIPPED, OpenCL 2.0 feature
 | out_of_order_event_enqueue_marker_multi_queue_multi_device         | skipped ||
 | out_of_order_event_enqueue_barrier_single_queue                    | skipped ||
 | waitlists                                                          | skipped ||
-| userevents                                                         | PASSED ||
+| userevents                                                         | FLAKY ||
 | callbacks                                                          | PASSED ||
 | callbacks_simultaneous                                             | PASSED ||
 | userevents_multithreaded                                           | PASSED ||
@@ -453,6 +487,7 @@ Not supported
 
 ### Buffers (buffers/test_buffers)
 Run with work-size of 8
+FIXME: Recent changes in OpenCL-CTS broke every single test!
 
 | Test name                               | Status | Reason |
 |-----------------------------------------|--------|--------|
@@ -480,7 +515,7 @@ Run with work-size of 8
 | buffer_read_ulong                       | skipped ||
 | buffer_read_short                       | PASSED ||
 | buffer_read_ushort                      | PASSED ||
-| buffer_read_float                       | PASSED ||
+| buffer_read_float                       | FAILED | CL_OUT_OF_RESOURCES from /home/pi/OpenCL-CTS/test_conformance/buffers/test_buffer_read.cpp:685 |
 | buffer_read_half                        | not implemented ||
 | buffer_read_char                        | PASSED ||
 | buffer_read_uchar                       | PASSED ||
@@ -617,6 +652,12 @@ Selection tests (e.g. select_short_short) seem to be a very good benchmark,
 since they highly utilize the QPU and TMU. All tests run very long, since they
 test the whole range of possible values!
 NOTE: Completely hangs, so not even the reboot command works anymore!
+NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3 different buffers,
+      2 of these values are read via the same TMU. Due to the TMU cache associativity and the fact that
+      all buffers are 4KB aligned, the 2 reads from the positions B ALWAYS kick out the other value
+      resulting in a cache collision on every read!
+      If TMUs share their cache (1 TMU cache per slice), then even all 3 TMU reads collide on every
+      access!
 
 | Test name            | Status | Reason |
 |----------------------|--------|--------|
@@ -666,9 +707,109 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 
 | Test name                       | Status | Reason |
 |---------------------------------|--------|--------|
-| -l (link check only)            | crashes | race condition changing logger for multi-threaded runs (disable with -m), emulator uses huge amounts of memory for "fma" test, native runs long/hangs on ldexp test *preventSleep not supported* |
-| -w (Wimpy mode, only check few) | crashes | corrupted doubly-linked list, preventSleep not supported |
-| (full)                          | hangs/takes very long executing first test (acosh) |
+| -l (link check only)            | FAILED | takes long/hangs in "fract" test, *preventSleep not supported* |
+| -w (Wimpy mode, only check few) | FAILED | error allocating some array space, *preventSleep not supported* |
+| (full)                          ||
+| acos                            | FAILED ||
+| acosh                           | FAILED ||
+| acospi                          | FAILED ||
+| asin                            | FAILED ||
+| asinh                           | FAILED ||
+| asinpi                          | FAILED ||
+| atan                            | FAILED ||
+| atanh                           | FAILED ||
+| atanpi                          | FAILED ||
+| atan2                           | FAILED ||
+| atan2pi                         | FAILED ||
+| cbrt                            | FAILED ||
+| ceil                            | PASSED | "Wimp pass" |
+| copysign                        | PASSED | "Wimp pass" |
+| cos                             | FAILED ||
+| cosh                            | FAILED ||
+| cospi                           | FAILED ||
+| exp                             | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| exp2                            | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| exp10                           | FAILED ||
+| expm1                           | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x1p+0" |
+| fabs                            | PASSED | "Wimp pass" |
+| fdim                            | PASSED | "Wimp pass" |
+| floor                           | PASSED | "Wimp pass" |
+| fma                             | FAILED ||
+| fmax                            | FAILED ||
+| fmin                            | FAILED ||
+| fmod                            | FAILED ||
+| fract                           | PASSED | "Wimp pass" |
+| frexp                           | FAILED ||
+| hypot                           | FAILED ||
+| ilogb                           | PASSED | "Wimp pass" |
+| isequal                         | PASSED | "Wimp pass" |
+| isfinite                        | PASSED | "Wimp pass" |
+| isgreater                       | FAILED ||
+| isgreaterequal                  | FAILED ||
+| isinf                           | PASSED | "Wimp pass" |
+| isless                          | FAILED ||
+| islessequal                     | FAILED ||
+| islessgreater                   | PASSED | "Wimp pass" |
+| isnan                           | PASSED | "Wimp pass" |
+| isnormal                        | PASSED | "Wimp pass" |
+| isnotequal                      | PASSED | "Wimp pass" |
+| isordered                       | PASSED | "Wimp pass" |
+| isunordered                     | PASSED | "Wimp pass" |
+| ldexp                           | PASSED | "Wimp pass" |
+| lgamma                          | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. inf" |
+| lgamma_r                        | FAILED ||
+| log                             | FAILED ||
+| log2                            | FAILED ||
+| log10                           | FAILED ||
+| log1p                           | FAILED ||
+| logb                            | PASSED | "Wimp pass" |
+| mad                             | PASSED | "Wimp pass" |
+| maxmag                          | PASSED | "Wimp pass" |
+| minmag                          | FAILED ||
+| modf                            | PASSED | "Wimp pass" |
+| nan                             | PASSED | "Wimp pass" |
+| nextafer                        | FAILED | Implemented behavior is allowed by specification (7.5.3 Edge Case Behavior in Flush To Zero Mode) |
+| pow                             | FAILED ||
+| pown                            | FAILED ||
+| powr                            | FAILED ||
+| remainder                       | FAILED ||
+| remquo                          | FAILED ||
+| rint                            | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x1p+0" |
+| rootn                           | FAILED ||
+| round                           | PASSED | "Wimp pass" |
+| rsqrt                           | PASSED | "Wimp pass" |
+| signbit                         | PASSED | "Wimp pass" |
+| sin                             | FAILED ||
+| sincos                          | FAILED ||
+| sinh                            | FAILED ||
+| sinpi                           | FAILED ||
+| sqrt                            | PASSED | "Wimp pass" |
+| sqrt_cr                         | skipped ||
+| tan                             | FAILED ||
+| tanh                            | FAILED ||
+| tanpi                           | FAILED ||
+| trunc                           | PASSED | "Wimp pass" |
+| half_cos                        | FAILED | "nan ulp error at -inf (0xff800000): *nan vs. 0x0p+0" |
+| half_divide                     | FAILED ||
+| half_exp                        | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| half_exp2                       | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| half_exp10                      | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| half_log                        | FAILED ||
+| half_log2                       | FAILED ||
+| half_log10                      | FAILED ||
+| half_powr                       | FAILED ||
+| half_recip                      | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x0p+0" |
+| half_rsqrt                      | FAILED ||
+| half_sin                        | FAILED | "nan ulp error at -inf (0xff800000): *nan vs. 0x0p+0" |
+| half_sqrt                       | FAILED ||
+| half_tan                        | FAILED | "nan ulp error at -inf (0xff800000): *nan vs. 0x0p+0" |
+| add                             | PASSED | "Wimp pass" |
+| subtract                        | PASSED | "Wimp pass" |
+| divide                          | PASSED | "Wimp pass" |
+| divide_cr                       | skipped ||
+| multiply                        | PASSED | "Wimp pass" |
+| assignment                      | PASSED | "Wimp pass" |
+| not                             | PASSED | "Wimp pass" |
 
 ### Integer Ops (integer_ops/test_integer_ops)
 
@@ -688,12 +829,12 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | integer_upsample                | PASSED ||
 | integer_abs                     | PASSED ||
 | integer_abs_diff                | PASSED ||
-| integer_add_sat                 | FAILED | value mismatch (int test-cases; only for saturation exceeded; (int3) 0x97c4aa2f, (int3) 0xa91a356a) = *0x80000000 vs 0x40dedf99) |
+| integer_add_sat                 | PASSED ||
 | integer_sub_sat                 | PASSED ||
 | integer_addAssign               | PASSED ||
 | integer_subtractAssign          | PASSED ||
 | integer_multiplyAssign          | PASSED ||
-| integer_divideAssign            | FAILED | value mismatch (often for small numbers (0-2), actual result is negative) |
+| integer_divideAssign            | PASSED ||
 | integer_moduloAssign            | PASSED ||
 | integer_andAssign               | PASSED ||
 | integer_orAssign                | PASSED ||
@@ -701,7 +842,7 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | unary_ops_increment             | PASSED ||
 | unary_ops_decrement             | PASSED ||
 | unary_ops_full                  | PASSED ||
-| integer_mul24                   | FAILED | "INT_MUL24 int test failed" |
+| integer_mul24                   | PASSED ||
 | integer_mad24                   | FAILED | value mismatch (0x007f0aac * 0xffea31bd + 0xc4d746b9 = *0x88e513b5 vs 0x34e513b5) |
 | long_math                       | skipped ||
 | long_logic                      | skipped ||
@@ -711,14 +852,14 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | ulong_logic                     | skipped ||
 | ulong_shift                     | skipped ||
 | ulong_compare                   | skipped ||
-| int_math                        | error | "+" passed, "double free or corruption" in "-" test; spawns clang processes which never terminate, hangs |
-| int_logic                       | SEGFAULT | in test code cleanup |
-| int_shift
-| int_compare
-| uint_math
-| uint_logic
-| uint_shift
-| uint_compare
+| int_math                        | PASSED | *runs very long* |
+| int_logic                       | PASSED | *runs very long* |
+| int_shift                       | PASSED | *runs very long* |
+| int_compare                     | PASSED | *runs very long* |
+| uint_math                       | PASSED | *runs very long* |
+| uint_logic                      | PASSED | *runs very long* |
+| uint_shift                      | PASSED | *runs very long* |
+| uint_compare                    | PASSED | *runs very long* |
 | short_math
 | short_logic
 | short_shift
@@ -744,22 +885,22 @@ NOTE: Completely hangs, so not even the reboot command works anymore!
 | quick_ulong_logic               | skipped ||
 | quick_ulong_shift               | skipped ||
 | quick_ulong_compare             | skipped ||
-| quick_int_math                  | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
+| quick_int_math                  | PASSED ||
 | quick_int_logic                 | PASSED ||
 | quick_int_shift                 | PASSED ||
 | quick_int_compare               | PASSED ||
-| quick_uint_math                 | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
+| quick_uint_math                 | PASSED ||
 | quick_uint_logic                | PASSED ||
 | quick_uint_shift                | PASSED ||
 | quick_uint_compare              | PASSED ||
-| quick_short_math                | FAILED | passes "+", "-", "\*", fails in "/" and "%" (only for int3) |
+| quick_short_math                | PASSED ||
 | quick_short_logic               | PASSED ||
 | quick_short_shift               | PASSED ||
 | quick_short_compare             | PASSED ||
-| quick_ushort_math               | FAILED | passes "+", "-", "\*", "/", "fails in "%" |
+| quick_ushort_math               | PASSED ||
 | quick_ushort_logic              | PASSED ||
 | quick_ushort_shift              | PASSED ||
-| quick_ushort_compare            | PASSED |
+| quick_ushort_compare            | PASSED ||
 | quick_char_math                 | PASSED ||
 | quick_char_logic                | PASSED ||
 | quick_char_shift                | PASSED ||
@@ -799,45 +940,37 @@ SKIPPED
 
 | Test name                             | Status | Reason |
 |---------------------------------------|--------|--------|
-| context_multiple_contexts_same_device |        | takes long, hangs? |
+| context_multiple_contexts_same_device | PASSED ||
 | context_two_contexts_same_device      | PASSED ||
 | context_three_contexts_same_device    | PASSED ||
-| context_four_contexts_same_device     | PASSED ||
+| context_four_contexts_same_device     | PASSED | *takes very long* |
 | two_devices                           | SKIPPED | *no second device* |
 | max_devices                           | PASSED | *single device* |
 | hundred_queues                        | PASSED ||
 
-### Vector alignment (vec_align/test_vecalign)
+### Vectors (vectors/test_vectors)
 
 | Test name                   | Status | Reason |
 |-----------------------------|--------|--------|
+| step_type                   | PASSED ||
+| step_var                    | PASSED ||
+| step_typedef_type           | PASSED ||
+| step_typedef_var            | PASSED ||
 | vec_align_array             | PASSED | *runs long* |
 | vec_align_struct            | PASSED | *runs long* |
 | vec_align_packed_struct     | PASSED | *runs long* |
 | vec_align_struct_arr        | PASSED | *runs long* |
 | vec_align_packed_struct_arr | PASSED | *runs long* |
 
-
-### Vector step (vec_step/test_vecstep)
-corrupted double-linked list on exit/clean up
-| Test name         | Status | Reason |
-|-------------------|--------|--------|
-| step_type         | PASSED ||
-| step_var          | PASSED ||
-| step_typedef_type | PASSED ||
-| step_typedef_var  | PASSED ||
-
 ### SPIR IR (spir/test_spir)
-Run with w32 option set
-
 | Test name                | Status | Reason |
 |--------------------------|--------|--------|
-| api                      | FAILED | Subtests: "const_vector3_d", "private_const_vector3_d", "private_vector3_d", "vector3_d" in clSetKernelArg |
+| api                      | PASSED ||
 | api_double               | skipped ||
-| atomics                  | FAILED | compilation error ("Failed to calculate dynamic parts of work-item specific offset") |
-| basic                    | FAILED | "Invalid local type for memory area" for vstore_local (e.g. <16 x f32>*); "Memory copy with non-constant size is not yet supported" (async_copy_xxx errors); Unhandled value (literal 0) in code generator ("register - = register elem_num, bool 0 (setf)") (runs a lot of tests) |
+| atomics                  | PASSED ||
+| basic                    | FAILED | "Not normalized instruction found: async_work_group_strided_copy" (runs a lot of tests) |
 | basic_double             | skipped ||
-| commonfns                | PASSED ||
+| commonfns                | FAILED | test_smoothstep, test_smoothstep2, exception: mpark::bad_variant_access |
 | commonfns_double         | skipped ||
 | conversions              | PASSED ||
 | conversions_double       | skipped ||
@@ -870,16 +1003,16 @@ Run with w32 option set
 ### SPIR-V (spirv_new/test_spirv_new)
 | Test name                             | Status | Reason |
 |---------------------------------------|--------|--------|
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_int
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_int
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_int
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_int
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fnegate_int
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_uint
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_uint
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_uint
-| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_uint
-| decorate_restrict                         |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_int | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_int | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_int | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_int | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fnegate_int | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fadd_uint | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fsub_uint | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fmul_uint | PASSED on emulator |
+| ext_cl_khr_spirv_no_integer_wrap_decoration_fshiftleft_uint | PASSED on emulator |
+| decorate_restrict                         | compilation error | no (matching) llvm-spirv for LLVM 6.0 on Raspberry Pi  |
 | decorate_aliased                          |
 | decorate_alignment                        |
 | decorate_constant                         |
@@ -888,20 +1021,20 @@ Run with w32 option set
 | decorate_saturated_conversion_uchar       |
 | decorate_saturated_conversion_short       |
 | decorate_saturated_conversion_ushort      |
-| decorate_saturated_conversion_int         |
-| decorate_saturated_conversion_uint        |
-| decorate_volatile                         |
-| decorate_coherent                         |
-| decorate_nonwritable                      |
-| decorate_nonreadable                      |
+| decorate_saturated_conversion_int         | PASSED ||
+| decorate_saturated_conversion_uint        | PASSED ||
+| decorate_volatile                         | skipped ||
+| decorate_coherent                         | skipped ||
+| decorate_nonwritable                      | skipped ||
+| decorate_nonreadable                      | skipped ||
 | decorate_fp_rounding_mode_rte_float_int   |
 | decorate_fp_rounding_mode_rtz_float_int   |
 | decorate_fp_rounding_mode_rtp_float_int   |
 | decorate_fp_rounding_mode_rtn_float_int   |
-| decorate_fp_rounding_mode_rte_double_long |
-| decorate_fp_rounding_mode_rtz_double_long |
-| decorate_fp_rounding_mode_rtp_double_long |
-| decorate_fp_rounding_mode_rtn_double_long |
+| decorate_fp_rounding_mode_rte_double_long | skipped ||
+| decorate_fp_rounding_mode_rtz_double_long | skipped ||
+| decorate_fp_rounding_mode_rtp_double_long | skipped ||
+| decorate_fp_rounding_mode_rtn_double_long | skipped ||
 | linkage_export_function_compile           |
 | linkage_import_function_compile           |
 | linkage_import_function_link              |
@@ -925,13 +1058,13 @@ Run with w32 option set
 | op_constant_ulong_simple                  |
 | op_constant_short_simple                  |
 | op_constant_float_simple                  |
-| op_constant_double_simple                 |
+| op_constant_double_simple                 | skipped ||
 | op_constant_int4_simple                   |
 | op_constant_int3_simple                   |
 | op_constant_struct_int_float_simple       |
 | op_constant_struct_int_char_simple        |
 | op_constant_struct_struct_simple          |
-| op_constant_half_simple                   |
+| op_constant_half_simple                   | skipped ||
 | op_copy_int_simple                        |
 | op_copy_uint_simple                       |
 | op_copy_char_simple                       |
@@ -941,13 +1074,13 @@ Run with w32 option set
 | op_copy_ulong_simple                      |
 | op_copy_short_simple                      |
 | op_copy_float_simple                      |
-| op_copy_double_simple                     |
+| op_copy_double_simple                     | skipped ||
 | op_copy_int4_simple                       |
 | op_copy_int3_simple                       |
 | op_copy_struct_int_float_simple           |
 | op_copy_struct_int_char_simple            |
 | op_copy_struct_struct_simple              |
-| op_copy_half_simple                       |
+| op_copy_half_simple                       | skipped ||
 | op_fadd_float_regular                     |
 | op_fsub_float_regular                     |
 | op_fmul_float_regular                     |
@@ -960,18 +1093,18 @@ Run with w32 option set
 | op_fdiv_float_fast                        |
 | op_frem_float_fast                        |
 | op_fmod_float_fast                        |
-| op_fadd_double_regular                    |
-| op_fsub_double_regular                    |
-| op_fmul_double_regular                    |
-| op_fdiv_double_regular                    |
-| op_frem_double_regular                    |
-| op_fmod_double_regular                    |
-| op_fadd_double_fast                       |
-| op_fsub_double_fast                       |
-| op_fmul_double_fast                       |
-| op_fdiv_double_fast                       |
-| op_frem_double_fast                       |
-| op_fmod_double_fast                       |
+| op_fadd_double_regular                    | skipped ||
+| op_fsub_double_regular                    | skipped ||
+| op_fmul_double_regular                    | skipped ||
+| op_fdiv_double_regular                    | skipped ||
+| op_frem_double_regular                    | skipped ||
+| op_fmod_double_regular                    | skipped ||
+| op_fadd_double_fast                       | skipped ||
+| op_fsub_double_fast                       | skipped ||
+| op_fmul_double_fast                       | skipped ||
+| op_fdiv_double_fast                       | skipped ||
+| op_frem_double_fast                       | skipped ||
+| op_fmod_double_fast                       | skipped ||
 | op_fadd_float4_regular                    |
 | op_fsub_float4_regular                    |
 | op_fmul_float4_regular                    |
@@ -984,30 +1117,30 @@ Run with w32 option set
 | op_fdiv_float4_fast                       |
 | op_frem_float4_fast                       |
 | op_fmod_float4_fast                       |
-| op_fadd_double2_regular                   |
-| op_fsub_double2_regular                   |
-| op_fmul_double2_regular                   |
-| op_fdiv_double2_regular                   |
-| op_frem_double2_regular                   |
-| op_fmod_double2_regular                   |
-| op_fadd_double2_fast                      |
-| op_fsub_double2_fast                      |
-| op_fmul_double2_fast                      |
-| op_fdiv_double2_fast                      |
-| op_frem_double2_fast                      |
-| op_fmod_double2_fast                      |
-| op_fadd_half_regular                      |
-| op_fsub_half_regular                      |
-| op_fmul_half_regular                      |
-| op_fdiv_half_regular                      |
-| op_frem_half_regular                      |
-| op_fmod_half_regular                      |
-| op_fadd_half_fast                         |
-| op_fsub_half_fast                         |
-| op_fmul_half_fast                         |
-| op_fdiv_half_fast                         |
-| op_frem_half_fast                         |
-| op_fmod_half_fast                         |
+| op_fadd_double2_regular                   | skipped ||
+| op_fsub_double2_regular                   | skipped ||
+| op_fmul_double2_regular                   | skipped ||
+| op_fdiv_double2_regular                   | skipped ||
+| op_frem_double2_regular                   | skipped ||
+| op_fmod_double2_regular                   | skipped ||
+| op_fadd_double2_fast                      | skipped ||
+| op_fsub_double2_fast                      | skipped ||
+| op_fmul_double2_fast                      | skipped ||
+| op_fdiv_double2_fast                      | skipped ||
+| op_frem_double2_fast                      | skipped ||
+| op_fmod_double2_fast                      | skipped ||
+| op_fadd_half_regular                      | skipped ||
+| op_fsub_half_regular                      | skipped ||
+| op_fmul_half_regular                      | skipped ||
+| op_fdiv_half_regular                      | skipped ||
+| op_frem_half_regular                      | skipped ||
+| op_fmod_half_regular                      | skipped ||
+| op_fadd_half_fast                         | skipped ||
+| op_fsub_half_fast                         | skipped ||
+| op_fmul_half_fast                         | skipped ||
+| op_fdiv_half_fast                         | skipped ||
+| op_frem_half_fast                         | skipped ||
+| op_fmod_half_fast                         | skipped ||
 | function_none                             |
 | function_inline                           |
 | function_noinline                         |
@@ -1022,7 +1155,7 @@ Run with w32 option set
 | op_loop_merge_branch_conditional_unroll   |
 | op_loop_merge_branch_conditional_dont_unroll |
 | op_neg_float                              |
-| op_neg_double                             |
+| op_neg_double                             | skipped ||
 | op_neg_int                                |
 | op_neg_long                               |
 | op_not_int                                |
@@ -1042,6 +1175,15 @@ Run with w32 option set
 | op_selection_merge_swith_none             |
 | op_selection_merge_swith_flatten          |
 | op_selection_merge_swith_dont_flatten     |
+| op_spec_constant_uint_simple              |
+| op_spec_constant_uchar_simple             |
+| op_spec_constant_ushort_simple            |
+| op_spec_constant_ulong_simple             |
+| op_spec_constant_float_simple             |
+| op_spec_constant_half_simple              | skipped ||
+| op_spec_constant_double_simple            | skipped ||
+| op_spec_constant_true_simple              |
+| op_spec_constant_false_simple             |
 | op_undef_true_simple                      |
 | op_undef_false_simple                     |
 | op_undef_int_simple                       |
@@ -1053,25 +1195,25 @@ Run with w32 option set
 | op_undef_ulong_simple                     |
 | op_undef_short_simple                     |
 | op_undef_float_simple                     |
-| op_undef_double_simple                    |
+| op_undef_double_simple                    | skipped ||
 | op_undef_int4_simple                      |
 | op_undef_int3_simple                      |
 | op_undef_struct_int_float_simple          |
 | op_undef_struct_int_char_simple           |
 | op_undef_struct_struct_simple             |
-| op_undef_half_simple                      |
+| op_undef_half_simple                      | skipped ||
 | op_vector_int4_extract                    |
 | op_vector_float4_extract                  |
 | op_vector_long2_extract                   |
-| op_vector_double2_extract                 |
+| op_vector_double2_extract                 | skipped ||
 | op_vector_char16_extract                  |
 | op_vector_int4_insert                     |
 | op_vector_float4_insert                   |
 | op_vector_long2_insert                    |
-| op_vector_double2_insert                  |
+| op_vector_double2_insert                  | skipped ||
 | op_vector_char16_insert                   |
 | op_vector_times_scalar_float              |
-| op_vector_times_scalar_double             |
+| op_vector_times_scalar_double             | skipped ||
 
 
 ### Device execution (device_execution/test_device_execution)

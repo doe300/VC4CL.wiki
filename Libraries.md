@@ -12,9 +12,9 @@ Lists all (fully) working libraries, which have been tested in productive use.
 
 * [CLPeak](https://github.com/krrishnarraj/clpeak): OpenCL application to test GPU peak performance
 
-  *NOTE: `double`, `half` and `integer` benchmarks not supported*
+  *NOTE: `double` and `half` benchmarks not supported*
 
-*[sycl-gtx](https://github.com/ProGTX/sycl-gtx): Open-source implementation of SYCL 1.2
+* [sycl-gtx](https://github.com/ProGTX/sycl-gtx): Open-source implementation of SYCL 1.2
 
 ### Runs the tests
 Lists all libraries for which all OpenCL relevant test-cases run successfully. 
