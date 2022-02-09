@@ -39,9 +39,6 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
   *NOTE: clFFT uses too large work-group sizes*
   *NOTE: clRNG throws compilation errors: `#error "This code has only been tested on x86 and powerpc platforms."`*
   *NOTE: clBLAS fails to compile for some examples, rebuilds clBLAS on every make invokation. Kernel compilation fails with "unknown argument '-g'"*
-* [libCL](https://github.com/jochenstier/libcl)
-
-  *NOTE: Visual Studio only project*
 * [Advanced Simulation Library](https://github.com/AvtechScientific/ASL)
 * [OpenCV 3.x](https://github.com/opencv/opencv): OpenCV image manipulation
 
@@ -70,6 +67,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 * [hashcat](https://github.com/hashcat/hashcat): Password recovery util
 
   *NOTE: Some kernels require `long` to be supported*
+  https://hashcat.net/wiki/doku.php?id=example_hashes
 
 * [OpenCLIPP](https://github.com/CRVI/OpenCLIPP): image processing library
 
@@ -96,6 +94,7 @@ Lists all libraries for which all OpenCL relevant test-cases run successfully.
 * [SyclParallelSTL](https://github.com/KhronosGroup/SyclParallelSTL): OpenCL based implementation of parallel STL C++ Technical Specification
 * [OpenCL test-suite](https://github.com/elhigu/opencl-testsuite)
 * [parallelSTL](https://github.com/KhronosGroup/SyclParallelSTL): Parallel STL implementation based on SYCL
+* [GEGL](https://gitlab.gnome.org/GNOME/gegl/-/tree/master/opencl): GIMP's image processing library
 
 
 ### Won't work

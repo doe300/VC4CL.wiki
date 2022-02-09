@@ -1,12 +1,14 @@
-Lists all [OpenCL CTS 1.2](https://github.com/KhronosGroup/OpenCL-CTS) test-cases and their status of support.
+Lists all [OpenCL CTS](https://github.com/KhronosGroup/OpenCL-CTS) test-cases and their status of support.
 Entries without any status are still untested.
 
-### Computeinfo (computeinfo/computeinfo)
+### Computeinfo (computeinfo/test_computeinfo)
 | Test name            | Status | Reason |
 |----------------------|--------|--------|
 | computeinfo          | PASSED ||
 | extended_versioning  | PASSED ||
 | device_uuid          | skipped ||
+| conformance_version  | skipped | *Returns dummy date* |
+| pci_bus_info         | skipped | *Extension not implemented* |
 
 ### Basic (basic/test_basic)
 Run with work-size of 8
@@ -113,12 +115,12 @@ Run with work-size of 8
 | progvar_func_scope                  | skipped ||
 | global_work_offsets                 | PASSED ||
 | get_global_offset                   | PASSED ||
-| global_linear_id                    | skipped ||
-| local_linear_id                     | skipped ||
-| enqueued_local_size                 | skipped ||
+| global_linear_id                    | skipped | *Requires OpenCL C 3.0* |
+| local_linear_id                     | skipped | *Requires OpenCL C 3.0* |
+| enqueued_local_size                 | skipped | *Requires OpenCL C 3.0* |
 | simple_read_image_pitch             | skipped ||
 | simple_write_image_pitch            | skipped ||
-| get_linear_ids                      | skipped ||
+| get_linear_ids                      | skipped | *Requires OpenCL C 3.0* |
 | rw_image_access_qualifier           | skipped ||
 
 
@@ -129,7 +131,7 @@ Run with work-size of 8
 |-------------------------------------|--------|--------|
 | get_platform_info                   | PASSED ||
 | get_sampler_info                    | skipped ||
-| get_command_queue_info              | skipped ||
+| get_command_queue_info              | skipped | *Requires OpenCL C 3.0* |
 | get_command_queue_info_compatibility| PASSED ||
 | get_context_info                    | PASSED ||
 | get_device_info                     | PASSED ||
@@ -145,7 +147,6 @@ Run with work-size of 8
 | load_two_kernels_manually           | PASSED ||
 | get_program_info_kernel_names       | PASSED ||
 | get_kernel_arg_info                 | PASSED ||
-| get_kernel_arg_info_compatibility   | PASSED ||
 | create_kernels_in_program           | PASSED ||
 | get_kernel_info                     | PASSED ||
 | kernel_private_memory_size          | PASSED ||
@@ -154,6 +155,7 @@ Run with work-size of 8
 | set_kernel_arg_constant             | PASSED ||
 | set_kernel_arg_struct_array         | PASSED ||
 | kernel_global_constant              | PASSED ||
+| kernel_attributes                   | PASSED ||
 | min_max_thread_dimensions           | PASSED ||
 | min_max_work_items_sizes            | PASSED ||
 | min_max_work_group_size             | PASSED ||
@@ -195,7 +197,7 @@ Run with work-size of 8
 | retain_mem_object_multiple          | PASSED ||
 | retain_mem_object_set_kernel_arg    | PASSED ||
 | min_data_type_align_size_alignment  | PASSED ||
-| context_destructor_callback         | skipped||
+| context_destructor_callback         | skipped | *Requires OpenCL C 3.0* |
 | mem_object_destructor_callback      | PASSED ||
 | null_buffer_arg                     | PASSED ||
 | get_buffer_info                     | PASSED ||
@@ -208,26 +210,26 @@ Run with work-size of 8
 | queue_hint                          | PASSED ||
 | queue_properties                    | PASSED ||
 | sub_group_dispatch                  | skipped ||
-| clone_kernel                        | skipped ||
-| zero_sized_enqueue                  | skipped ||
-| buffer_properties_queries           | skipped ||
+| clone_kernel                        | skipped | *Requires OpenCL C 3.0* |
+| zero_sized_enqueue                  | skipped | *Requires OpenCL C 3.0* |
+| buffer_properties_queries           | skipped | *Requires OpenCL C 3.0* |
 | image_properties_queries            | skipped ||
-| queue_properties_queries            | skipped ||
+| queue_properties_queries            | skipped | *Requires OpenCL C 3.0* |
 | pipe_properties_queries             | skipped ||
-| consistency_svm                     | skipped ||
-| consistency_memory_model            | skipped ||
-| consistency_device_enqueue          | skipped ||
-| consistency_pipes                   | skipped ||
-| consistency_progvar                 | skipped ||
-| consistency_non_uniform_work_group  | skipped ||
-| consistency_read_write_images       | skipped ||
-| consistency_2d_image_from_buffer    | skipped ||
-| consistency_depth_images            | skipped ||
-| consistency_device_and_host_timer   | skipped ||
-| consistency_il_programs             | skipped ||
-| consistency_subgroups               | skipped ||
-| consistency_prog_ctor_dtor          | skipped ||
-| consistency_3d_image_writes         | skipped ||
+| consistency_svm                     | skipped | *Requires OpenCL C 3.0* |
+| consistency_memory_model            | skipped | *Requires OpenCL C 3.0* |
+| consistency_device_enqueue          | skipped | *Requires OpenCL C 3.0* |
+| consistency_pipes                   | skipped | *Requires OpenCL C 3.0* |
+| consistency_progvar                 | skipped | *Requires OpenCL C 3.0* |
+| consistency_non_uniform_work_group  | skipped | *Requires OpenCL C 3.0* |
+| consistency_read_write_images       | skipped | *Requires OpenCL C 3.0* |
+| consistency_2d_image_from_buffer    | skipped | *Requires OpenCL C 3.0* |
+| consistency_depth_images            | skipped | *Requires OpenCL C 3.0* |
+| consistency_device_and_host_timer   | skipped | *Requires OpenCL C 3.0* |
+| consistency_il_programs             | skipped | *Requires OpenCL C 3.0* |
+| consistency_subgroups               | skipped | *Requires OpenCL C 3.0* |
+| consistency_prog_ctor_dtor          | skipped | *Requires OpenCL C 3.0* |
+| consistency_3d_image_writes         | skipped | *Requires OpenCL C 3.0* |
 | min_image_formats                   | skipped ||
 | negative_get_platform_info          | PASSED ||
 | negative_get_platform_ids           | PASSED ||
@@ -293,14 +295,14 @@ Run with work-size of 8
 | multiple_embedded_headers                              | FAILED | Unable to compile a simple program! (CL_COMPILE_PROGRAM_FAILURE), uses include path with subdirectories |
 | program_binary_type                                    | FAILED | serialized CL_PROGRAM_BINARY_TYPE_LIBRARY is not deserialized as such |
 | compile_and_link_status_options_log                    | PASSED ||
-| pragma_unroll                                          | skipped | *OpenCL 2.0 feature* |
-| features_macro                                         | skipped | *OpenCL 3.0 feature* |
+| pragma_unroll                                          | skipped | *Requires OpenCL C 3.0 support* |
+| features_macro                                         | skipped | *Requires OpenCL C 3.0 support* |
 | unload_valid                                           | PASSED ||
-| unload_repeated                                        | FAILED | "clCompileProgram() == -59", for IL (SPIR-V) created program, output of spirv-link linked program is empty, but spirv-link command generates large but valid output |
-| unload_compile_unload_link                             | FAILED | "clCompileProgram() == -59" |
-| unload_build_unload_create_kernel                      | FAILED | "clCompileProgram() == -59" |
+| unload_repeated                                        | FAILED | "clLinkProgram() == -17", due to CTS code using SPIR-V binary and no SPIR-V VC4CLStdLib neither prcompiled module llvm-spirv executable present on CI system, thus cannot link (SPIR-V) in VC4CLStdLib into binary (Precompiler.cpp#linkSourceCode(...)) |
+| unload_compile_unload_link                             | FAILED | "clLinkProgram() == -17" |
+| unload_build_unload_create_kernel                      | FAILED | "clLinkProgram() == -17" |
 | unload_link_different                                  | PASSED ||
-| unload_build_threaded                                  | FAILED | "clCompileProgram() == -59" |
+| unload_build_threaded                                  | FAILED | "clLinkProgram() == -17" |
 | unload_build_info                                      | PASSED ||
 | unload_program_binaries                                | PASSED ||
 
@@ -335,9 +337,9 @@ Run with work-size of 8
 |-----------------------|--------|--------|
 | geom_cross            | PASSED ||
 | geom_dot              | PASSED ||
-| geom_distance         | FAILED | value mismatch (Inf instead of 2^64 for first vector very large and second vector zero) |
+| geom_distance         | PASSED ||
 | geom_fast_distance    | PASSED ||
-| geom_length           | FAILED | value mismatch (Inf instead of 2^64 for very large values) |
+| geom_length           | PASSED ||
 | geom_fast_length      | PASSED ||
 | geom_normalize        | PASSED ||
 | geom_fast_normalize   | PASSED ||
@@ -487,7 +489,6 @@ Not supported
 
 ### Buffers (buffers/test_buffers)
 Run with work-size of 8
-FIXME: Recent changes in OpenCL-CTS broke every single test!
 
 | Test name                               | Status | Reason |
 |-----------------------------------------|--------|--------|
@@ -515,8 +516,8 @@ FIXME: Recent changes in OpenCL-CTS broke every single test!
 | buffer_read_ulong                       | skipped ||
 | buffer_read_short                       | PASSED ||
 | buffer_read_ushort                      | PASSED ||
-| buffer_read_float                       | FAILED | CL_OUT_OF_RESOURCES from /home/pi/OpenCL-CTS/test_conformance/buffers/test_buffer_read.cpp:685 |
-| buffer_read_half                        | not implemented ||
+| buffer_read_float                       | PASSED ||
+| buffer_read_half                        | skipped ||
 | buffer_read_char                        | PASSED ||
 | buffer_read_uchar                       | PASSED ||
 | buffer_read_struct                      | PASSED ||
@@ -548,7 +549,7 @@ FIXME: Recent changes in OpenCL-CTS broke every single test!
 | buffer_write_char                       | PASSED ||
 | buffer_write_uchar                      | PASSED ||
 | buffer_write_float                      | PASSED ||
-| buffer_write_half                       | not implemented ||
+| buffer_write_half                       | skipped ||
 | buffer_write_long                       | skipped ||
 | buffer_write_ulong                      | skipped ||
 | buffer_write_struct                     | PASSED ||
@@ -591,46 +592,19 @@ SKIPPED
 ### Images (Kernel Methods) (images/kernel_image_methods/test_kernel_image_methods )
 SKIPPED
 
-### Images (Kernel) (images/kernel_read_write/test_image_streams CL_FILTER_NEAREST)
-SKIPPED
-
-### Images (Kernel pitch) (images/kernel_read_write/test_image_streams use_pitches CL_FILTER_NEAREST)
-SKIPPED
-
-### Images (Kernel max size) (images/kernel_read_write/test_image_streams max_images CL_FILTER_NEAREST)
+### Images (Kernel) (images/kernel_read_write/test_image_streams)
 SKIPPED
 
 ### Images (clCopyImage) (images/clCopyImage/test_cl_copy_images)
 SKIPPED
 
-### Images (clCopyImage max size) (images/clCopyImage/test_cl_copy_images max_images )
-SKIPPED
-
 ### Images (clReadWriteImage) (images/clReadWriteImage/test_cl_read_write_images )
-SKIPPED
-
-### Images (clReadWriteImage pitch) (images/clReadWriteImage/test_cl_read_write_images use_pitches )
-SKIPPED
-
-### Images (clReadWriteImage max size) (images/clReadWriteImage/test_cl_read_write_images max_images )
 SKIPPED
 
 ### Images (clFillImage) (images/clFillImage/test_cl_fill_images )
 SKIPPED
 
-### Images (clFillImage pitch) (images/clFillImage/test_cl_fill_images use_pitches )
-SKIPPED
-
-### Images (clFillImage max size) (images/clFillImage/test_cl_fill_images max_images )
-SKIPPED
-
 ### Images (Samplerless) (images/samplerlessReads/test_samplerless_reads )
-SKIPPED
-
-### Images (Samplerless pitch) (images/samplerlessReads/test_samplerless_reads use_pitches )
-SKIPPED
-
-### Images (Samplerless max size) (images/samplerlessReads/test_samplerless_reads max_images )
 SKIPPED
 
 ### Mem (Host Flags) (mem_host_flags/test_mem_host_flags)
@@ -716,7 +690,7 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | asin                            | FAILED ||
 | asinh                           | FAILED ||
 | asinpi                          | FAILED ||
-| atan                            | FAILED ||
+| atan                            | FAILED | >5 ULP error at <~ -0x1.0p+2 |
 | atanh                           | FAILED ||
 | atanpi                          | FAILED ||
 | atan2                           | FAILED ||
@@ -728,27 +702,27 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | cosh                            | FAILED ||
 | cospi                           | FAILED ||
 | exp                             | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
-| exp2                            | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. 0x0p+0" |
+| exp2                            | FAILED | 512 ULP error at <~ -0x1.0p+1 |
 | exp10                           | FAILED ||
 | expm1                           | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x1p+0" |
 | fabs                            | PASSED | "Wimp pass" |
 | fdim                            | PASSED | "Wimp pass" |
 | floor                           | PASSED | "Wimp pass" |
-| fma                             | FAILED ||
-| fmax                            | FAILED ||
-| fmin                            | FAILED ||
-| fmod                            | FAILED ||
+| fma                             | FAILED | ULP error, since our intermediate result is not infinite accurate |
+| fmax                            | FAILED | returns wrong value for both subnormal |
+| fmin                            | FAILED | returns wrong value for both subnormal |
+| fmod                            | FAILED | huge ULP error across the board |
 | fract                           | PASSED | "Wimp pass" |
-| frexp                           | FAILED ||
+| frexp                           | FAILED | "32 ULP error at 0x1.008p-140" (subnormal) |
 | hypot                           | FAILED ||
 | ilogb                           | PASSED | "Wimp pass" |
 | isequal                         | PASSED | "Wimp pass" |
 | isfinite                        | PASSED | "Wimp pass" |
-| isgreater                       | FAILED ||
-| isgreaterequal                  | FAILED ||
+| isgreater                       | FAILED | wrong result for subnormal |
+| isgreaterequal                  | FAILED | wrong result for subnormal |
 | isinf                           | PASSED | "Wimp pass" |
-| isless                          | FAILED ||
-| islessequal                     | FAILED ||
+| isless                          | FAILED | wrong result for subnormal |
+| islessequal                     | FAILED | wrong result for subnormal |
 | islessgreater                   | PASSED | "Wimp pass" |
 | isnan                           | PASSED | "Wimp pass" |
 | isnormal                        | PASSED | "Wimp pass" |
@@ -758,23 +732,23 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | ldexp                           | PASSED | "Wimp pass" |
 | lgamma                          | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. inf" |
 | lgamma_r                        | FAILED ||
-| log                             | FAILED ||
-| log2                            | FAILED ||
-| log10                           | FAILED ||
+| log                             | FAILED | "8 ULP error at 0x1.0002p+1" |
+| log2                            | FAILED | 5 (6) ULP error for 0x1.0002+1 (0x1.0006p-3) |
+| log10                           | FAILED | "-4 ULP error at 0x1.0038p+26" |
 | log1p                           | FAILED ||
 | logb                            | PASSED | "Wimp pass" |
 | mad                             | PASSED | "Wimp pass" |
 | maxmag                          | PASSED | "Wimp pass" |
-| minmag                          | FAILED ||
+| minmag                          | FAILED | wrong result for both subnormal |
 | modf                            | PASSED | "Wimp pass" |
 | nan                             | PASSED | "Wimp pass" |
-| nextafer                        | FAILED | Implemented behavior is allowed by specification (7.5.3 Edge Case Behavior in Flush To Zero Mode) |
+| nextafter                       | FAILED | Implemented behavior is allowed by specification (7.5.3 Edge Case Behavior in Flush To Zero Mode) |
 | pow                             | FAILED ||
 | pown                            | FAILED ||
 | powr                            | FAILED ||
 | remainder                       | FAILED ||
 | remquo                          | FAILED ||
-| rint                            | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x1p+0" |
+| rint                            | FAILED ||
 | rootn                           | FAILED ||
 | round                           | PASSED | "Wimp pass" |
 | rsqrt                           | PASSED | "Wimp pass" |
@@ -799,9 +773,9 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | half_log10                      | FAILED ||
 | half_powr                       | FAILED ||
 | half_recip                      | FAILED | "-nan ulp error at -nan (0xff800100): *-nan vs. -0x0p+0" |
-| half_rsqrt                      | FAILED ||
+| half_rsqrt                      | PASSED | "Wimp pass" |
 | half_sin                        | FAILED | "nan ulp error at -inf (0xff800000): *nan vs. 0x0p+0" |
-| half_sqrt                       | FAILED ||
+| half_sqrt                       | PASSED | "Wimp pass" |
 | half_tan                        | FAILED | "nan ulp error at -inf (0xff800000): *nan vs. 0x0p+0" |
 | add                             | PASSED | "Wimp pass" |
 | subtract                        | PASSED | "Wimp pass" |
@@ -842,7 +816,7 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | unary_ops_increment             | PASSED ||
 | unary_ops_decrement             | PASSED ||
 | unary_ops_full                  | PASSED ||
-| integer_mul24                   | PASSED ||
+| integer_mul24                   | FAILED ||
 | integer_mad24                   | FAILED | value mismatch (0x007f0aac * 0xffea31bd + 0xc4d746b9 = *0x88e513b5 vs 0x34e513b5) |
 | long_math                       | skipped ||
 | long_logic                      | skipped ||
@@ -860,22 +834,22 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | uint_logic                      | PASSED | *runs very long* |
 | uint_shift                      | PASSED | *runs very long* |
 | uint_compare                    | PASSED | *runs very long* |
-| short_math
-| short_logic
-| short_shift
-| short_compare
-| ushort_math
-| ushort_logic
-| ushort_shift
-| ushort_compare
-| char_math
-| char_logic
-| char_shift
-| char_compare
-| uchar_math
-| uchar_logic                     | error | "double free or corruption" in "&" test |
-| uchar_shift
-| uchar_compare
+| short_math                      | PASSED | *runs very long* |
+| short_logic                     | PASSED | *runs very long* |
+| short_shift                     | PASSED | *runs very long* |
+| short_compare                   | PASSED | *runs very long* |
+| ushort_math                     | PASSED | *runs very long* |
+| ushort_logic                    | PASSED | *runs very long* |
+| ushort_shift                    | PASSED | *runs very long* |
+| ushort_compare                  | PASSED | *runs very long* |
+| char_math                       | PASSED | *runs very long* |
+| char_logic                      | PASSED | *runs very long* |
+| char_shift                      | PASSED | *runs very long* |
+| char_compare                    | PASSED | *runs very long* |
+| uchar_math                      | PASSED | *runs very long* |
+| uchar_logic                     | PASSED | *runs very long* |
+| uchar_shift                     | PASSED | *runs very long* |
+| uchar_compare                   | PASSED | *runs very long* |
 | popcount                        | PASSED ||
 | quick_long_math                 | skipped ||
 | quick_long_logic                | skipped ||
@@ -909,25 +883,26 @@ NOTE: This is very bad on our TMU! Since we read 3 values from position N from 3
 | quick_uchar_logic               | PASSED ||
 | quick_uchar_shift               | PASSED ||
 | quick_uchar_compare             | PASSED ||
-| vector_scalar                   | FAILED | result value mismatch |
+| vector_scalar                   | FAILED | failed without message after finishing char16 tests |
+| integer_dot_product             | SKIPPED | *requires extension cl_khr_integer_dot_product* |
 
 
 ### Half Ops (half/test_half)
 | Test name             | Status | Reason |
 |-----------------------|--------|--------|
-| vload_half            | FAILED | result mismatch for denormal values, hangs whole system |
-| vloada_half
-| vstore_half
-| vstorea_half
-| vstore_half_rte
-| vstorea_half_rte
-| vstore_half_rtz
-| vstorea_half_rtz
-| vstore_half_rtp
-| vstorea_half_rtp
-| vstore_half_rtn
-| vstorea_half_rtn
-| roundTrip
+| vload_half            | FAILED | result mismatch __local vload_half3 (NaN vs. denormal) |
+| vloada_half           | FAILED | result mismatch __local vload_half3 (access alignment?)) |
+| vstore_half           | FAILED | result mismatch __local vstore_half2 (access alignment?) |
+| vstorea_half          | FAILED | rounding errors *runs long without -w* |
+| vstore_half_rte       | FAILED ||
+| vstorea_half_rte      | FAILED | rounding errors *runs long without -w* |
+| vstore_half_rtz       | FAILED ||
+| vstorea_half_rtz      | FAILED | rounding errors *runs long without -w* |
+| vstore_half_rtp       | FAILED ||
+| vstorea_half_rtp      | FAILED | rounding errors *runs long without -w* |
+| vstore_half_rtn       | FAILED ||
+| vstorea_half_rtn      | FAILED | rounding errors *runs long without -w* |
+| roundTrip             | PASSED ||
 
 
 ### Conversions (conversions/test_conversions)
@@ -968,9 +943,9 @@ SKIPPED
 | api                      | PASSED ||
 | api_double               | skipped ||
 | atomics                  | PASSED ||
-| basic                    | FAILED | "Not normalized instruction found: async_work_group_strided_copy" (runs a lot of tests) |
+| basic                    | FAILED | compilation error in test_fn.async_copy_global_to_local_char |
 | basic_double             | skipped ||
-| commonfns                | FAILED | test_smoothstep, test_smoothstep2, exception: mpark::bad_variant_access |
+| commonfns                | PASSED ||
 | commonfns_double         | skipped ||
 | conversions              | PASSED ||
 | conversions_double       | skipped ||
@@ -981,23 +956,23 @@ SKIPPED
 | kernel_image_methods     | skipped ||
 | images_kernel_read_write | skipped ||
 | images_samplerlessRead   | skipped ||
-| integer_ops              | FAILED | "the kernel parameter (2) is different between SPIR and CL version of the kernel" for test_add_sat_int |
+| integer_ops              | PASSED ||
 | math_brute_force         | PASSED ||
 | math_brute_force_double  | skipped ||
 | printf                   | FAILED | "Not normalized instruction found" (printf function) |
 | profiling                | skipped ||
 | relationals              | PASSED ||
 | relationals_double       | skipped ||
-| select                   | FAILED | register allocations |
+| select                   | PASSED ||
 | select_double            | skipped ||
-| vec_align                | FAILED | "LLVM ERROR: Unexpected end of file" |
+| vec_align                | PASSED ||
 | vec_align_double         | skipped ||
 | vec_step                 | PASSED ||
 | vec_step_double          | skipped ||
 | compile_and_link         | FAILED ||
 | sampler_enumeration      | skipped ||
 | enum_values              | skipped ||
-| kernel_attributes        | FAILED | "expected work_group_size_hint(64,1,1) attribute not found" |
+| kernel_attributes        | DISABLED in OpenCL-CTS | "expected work_group_size_hint(64,1,1) attribute not found" |
 | binary_type              | FAILED | "binary type is 1 as opposed to 16609 which is the expected value" |
 
 ### SPIR-V (spirv_new/test_spirv_new)
@@ -1237,4 +1212,28 @@ SKIPPED, OpenCL 2.0 feature
 SKIPPED
 
 ### Workgroups (workgroups/test_workgroups)
+| Test name                             | Status | Reason |
+|------------------------------------|--------|--------|
+| work_group_all                     | skipped | OpenCL 2.0 feature |
+| work_group_any                     | skipped | OpenCL 2.0 feature |
+| work_group_reduce_add              | skipped | OpenCL 2.0 feature |
+| work_group_reduce_min              | skipped | OpenCL 2.0 feature |
+| work_group_reduce_max              | skipped | OpenCL 2.0 feature |
+| work_group_scan_inclusive_add      | skipped | OpenCL 2.0 feature |
+| work_group_scan_inclusive_min      | skipped | OpenCL 2.0 feature |
+| work_group_scan_inclusive_max      | skipped | OpenCL 2.0 feature |
+| work_group_scan_exclusive_add      | skipped | OpenCL 2.0 feature |
+| work_group_scan_exclusive_min      | skipped | OpenCL 2.0 feature |
+| work_group_scan_exclusive_max      | skipped | OpenCL 2.0 feature |
+| work_group_broadcast_1D            | skipped | OpenCL 2.0 feature |
+| work_group_broadcast_2D            | skipped | OpenCL 2.0 feature |
+| work_group_broadcast_3D            | skipped | OpenCL 2.0 feature |
+| work_group_suggested_local_size_1D | FAILED | "work_group_suggested_local_size_1D for odds failed!" |
+| work_group_suggested_local_size_2D | FAILED | "work_group_suggested_local_size_2D for odds failed!" |
+| work_group_suggested_local_size_3D | FAILED | "work_group_suggested_local_size_3D for odds failed!" |
+
+### SVM (SVM/test_svm)
 SKIPPED, OpenCL 2.0 feature
+
+### C++ for OpenCL (extensions/cl_ext_cxx_for_opencl/test_cxx_for_opencl)
+SKIPPED, OpenCL 2.0 extension
